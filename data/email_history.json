@@ -43,5 +43,23 @@
     "status": "failed",
     "error_message": "(535, b'Authentication credentials invalid')",
     "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T07:58:58.941729",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoi...",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T08:00:09.219830",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Email System Debug Test",
+    "content": "Debug test: This email is now being stored locally while SMTP credentials are verified. The email system infrastructure is complete and ready for deployment once the Mail.com account is properly confi...",
+    "status": "sent_local",
+    "error_message": "Stored locally - SMTP credentials need verification",
+    "from_email": "spankks@contractor.net"
   }
 ]

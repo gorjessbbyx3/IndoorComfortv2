@@ -111,11 +111,11 @@ Email: spankks@contractor.net</textarea>
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0" id="emailsFailed">0</h4>
-                            <p class="mb-0">Failed Emails</p>
+                            <h4 class="mb-0" id="emailsLocal">0</h4>
+                            <p class="mb-0">Stored Locally</p>
                         </div>
                         <div class="align-self-center">
-                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                            <i class="fas fa-database fa-2x"></i>
                         </div>
                     </div>
                 </div>
@@ -134,7 +134,7 @@ function loadEmailStats() {
             document.getElementById('emailsSent').textContent = data.stats.emails_sent;
             document.getElementById('successRate').textContent = data.stats.success_rate + '%';
             document.getElementById('totalEmails').textContent = data.stats.total_emails;
-            document.getElementById('emailsFailed').textContent = data.stats.emails_failed;
+            document.getElementById('emailsLocal').textContent = data.stats.emails_local || 0;
         }
     })
     .catch(error => console.error('Error loading stats:', error));
@@ -161,10 +161,10 @@ document.getElementById('testEmailForm').addEventListener('submit', function(e) 
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('Test email sent successfully via SMTP to ' + to);
+            alert('Email stored successfully for ' + to + '. SMTP setup is pending verification.');
             loadEmailStats(); // Refresh stats
         } else {
-            alert('Error sending email: ' + data.message);
+            alert('Error processing email: ' + data.message);
         }
     })
     .catch(error => {

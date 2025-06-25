@@ -1107,6 +1107,7 @@ def api_email_stats():
             'stats': {
                 'emails_sent': stats['emails_sent'],
                 'emails_failed': stats['emails_failed'],
+                'emails_local': stats.get('emails_local', 0),
                 'success_rate': stats['success_rate'],
                 'total_emails': stats['total_emails']
             },
