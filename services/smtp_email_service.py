@@ -56,9 +56,9 @@ class SMTPEmailService:
             email_sent = False
             error_message = None
             
-            # Method 1: Standard STARTTLS
+            # Method 1: Standard STARTTLS with timeout
             try:
-                with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+                with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=10) as server:
                     server.starttls()
                     server.login(self.username, self.password)
                     server.send_message(msg)
@@ -69,7 +69,7 @@ class SMTPEmailService:
             # Method 2: SSL if STARTTLS failed
             if not email_sent:
                 try:
-                    with smtplib.SMTP_SSL(self.smtp_server, 465) as server:
+                    with smtplib.SMTP_SSL(self.smtp_server, 465, timeout=10) as server:
                         server.login(self.username, self.password)
                         server.send_message(msg)
                         email_sent = True
@@ -306,15 +306,15 @@ SPANKKS Construction Team
         """Test SMTP connection and authentication with multiple methods"""
         test_results = []
         
-        # Method 1: Standard Mail.com SMTP
+        # Method 1: Standard Brevo SMTP with timeout
         try:
-            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+            with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=10) as server:
                 server.starttls()
                 server.login(self.username, self.password)
                 return {
                     "success": True,
                     "message": "SMTP connection successful",
-                    "method": "Mail.com STARTTLS",
+                    "method": "Brevo STARTTLS",
                     "server": self.smtp_server,
                     "port": self.smtp_port,
                     "email": self.email_address
@@ -322,9 +322,9 @@ SPANKKS Construction Team
         except Exception as e:
             test_results.append(f"Method 1 (STARTTLS): {str(e)}")
         
-        # Method 2: SSL connection (try different port)
+        # Method 2: SSL connection with timeout
         try:
-            with smtplib.SMTP_SSL(self.smtp_server, 465) as server:
+            with smtplib.SMTP_SSL(self.smtp_server, 465, timeout=10) as server:
                 server.login(self.username, self.password)
                 return {
                     "success": True,
@@ -337,21 +337,21 @@ SPANKKS Construction Team
         except Exception as e:
             test_results.append(f"Method 2 (SSL): {str(e)}")
         
-        # Method 3: Test with different authentication
+        # Method 3: Alternative port test (avoid timeout-prone ports)
         try:
-            with smtplib.SMTP(self.smtp_server, 25) as server:
+            with smtplib.SMTP(self.smtp_server, 2525) as server:
                 server.starttls()
                 server.login(self.username, self.password)
                 return {
                     "success": True,
-                    "message": "SMTP connection successful on port 25",
-                    "method": "Brevo Port 25",
+                    "message": "SMTP connection successful on port 2525",
+                    "method": "Brevo Port 2525",
                     "server": self.smtp_server,
-                    "port": 25,
+                    "port": 2525,
                     "email": self.email_address
                 }
         except Exception as e:
-            test_results.append(f"Method 3 (Port 25): {str(e)}")
+            test_results.append(f"Method 3 (Port 2525): {str(e)}")
         
         # All methods failed
         return {
@@ -376,9 +376,11 @@ SPANKKS Construction Team
                 "total_failed": len(failed_emails),
                 "total_attempts": len(email_history),
                 "last_sent": email_history[-1]["timestamp"] if email_history else "Never",
-                "smtp_status": "Authentication Failed - Check credentials",
+                "smtp_status": "Brevo Account Verification Required",
                 "email_address": self.email_address,
-                "pending_manual": len(failed_emails)
+                "pending_manual": len(failed_emails),
+                "brevo_account": self.username,
+                "system_status": "Operational with Fallback Storage"
             }
         except Exception as e:
             logging.error(f"Error getting email stats: {e}")
