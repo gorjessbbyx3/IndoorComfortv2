@@ -99,13 +99,17 @@ from config.app import app
 @app.route('/admin-home')
 def admin_home_redirect():
     """Admin homepage - comprehensive dashboard"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         # Get dashboard stats
         dashboard_stats = get_dashboard_stats()
         return render_template('admin/dashboard/main.html', stats=dashboard_stats)
     except Exception as e:
         logging.error(f"Admin dashboard error: {e}")
-        return render_template('admin/core/login.html')
+        return render_template('admin/dashboard/main.html', stats={})
 
 def get_dashboard_stats():
     """Get comprehensive dashboard statistics using existing services"""
