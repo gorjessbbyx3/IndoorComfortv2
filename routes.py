@@ -380,28 +380,8 @@ def test_email_interface():
 
 @app.route('/admin-consultation', methods=['GET', 'POST'])
 def admin_consultation():
-    """Consultation booking page"""
-    if request.method == 'POST':
-        # Get form data
-        name = request.form.get('name', '').strip()
-        email = request.form.get('email', '').strip()
-        phone = phone_formatter.format_phone(request.form.get('phone', '').strip())
-        service = request.form.get('service', '').strip()
-        project_type = request.form.get('project_type', '').strip()
-        consultation_type = request.form.get('consultation_type', '').strip()
-        preferred_date = request.form.get('preferred_date', '').strip()
-        preferred_time = request.form.get('preferred_time', '').strip()
-        message = request.form.get('message', '').strip()
-        square_footage = request.form.get('square_footage', '').strip()
-
-        # Ensure all consultation requests default to "Consultation" service type
-        if not service or service.strip() == '':
-            service = 'Consultation'
-
-        # Basic validation
-        if not all([name, email, phone, service]):
-            flash('Please fill in all required fields.', 'error')
-            return render_template('consultation.html')
+    """Consultation booking page - redirects to public consultation"""
+    return redirect('/consultation')
 
 # Portal Routes
 @app.route('/portal/<client_id>')

@@ -4,10 +4,12 @@ Pulls data exclusively from PostgreSQL database
 """
 
 import os
+import json
 import logging
 import psycopg2
+from datetime import datetime
 from psycopg2.extras import RealDictCursor
-from flask import render_template, request
+from flask import render_template, request, redirect, jsonify
 from config.app import app
 
 @app.route('/spankks-skool')
@@ -103,6 +105,67 @@ def consultation():
         return render_template('consultation.html', services_by_category=services_by_category)
 
 # Import successful completion message
+@app.route('/consultation', methods=['POST'])
+def consultation_submit():
+    """Handle consultation form submission"""
+    try:
+        # Get form data
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        phone = request.form.get('phone', '').strip()
+        service = request.form.get('service', 'Consultation').strip()
+        project_type = request.form.get('project_type', '').strip()
+        consultation_type = request.form.get('consultation_type', 'in_person').strip()
+        preferred_date = request.form.get('preferred_date', '').strip()
+        preferred_time = request.form.get('preferred_time', '').strip()
+        message = request.form.get('message', '').strip()
+        square_footage = request.form.get('square_footage', '').strip()
+
+        # Basic validation
+        if not all([name, email, phone]):
+            return jsonify({'success': False, 'error': 'Please fill in all required fields.'}), 400
+
+        # Save consultation request
+        consultation_data = {
+            'id': f"CON_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            'name': name,
+            'email': email,
+            'phone': phone,
+            'service': service,
+            'project_type': project_type,
+            'consultation_type': consultation_type,
+            'preferred_date': preferred_date,
+            'preferred_time': preferred_time,
+            'message': message,
+            'square_footage': square_footage,
+            'status': 'pending',
+            'created_at': datetime.now().isoformat(),
+            'type': 'consultation'
+        }
+
+        # Load existing inquiries and add new one
+        try:
+            with open('data/inquiries.json', 'r') as f:
+                inquiries = json.load(f)
+        except:
+            inquiries = []
+
+        inquiries.append(consultation_data)
+
+        # Save back to file
+        with open('data/inquiries.json', 'w') as f:
+            json.dump(inquiries, f, indent=2)
+
+        # Generate reference number
+        ref_number = consultation_data['id']
+
+        # Return success response
+        return redirect(f'/form-confirmation?type=consultation&ref={ref_number}')
+
+    except Exception as e:
+        logger.error(f"Consultation submission error: {str(e)}")
+        return jsonify({'success': False, 'error': 'Internal server error. Please try again.'}), 500
+
 @app.route('/form-confirmation')
 def form_confirmation():
     """Form confirmation page"""
