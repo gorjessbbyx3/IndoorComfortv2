@@ -1,3 +1,4 @@
+
 """
 Admin routes for SPANKKS Construction - Clean version
 """
@@ -6,7 +7,7 @@ from datetime import datetime
 import logging
 
 # Create admin blueprint
-admin_bp = Blueprint('admin', __name__)
+admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 @admin_bp.route('/inbox')
 def admin_inbox():
@@ -15,7 +16,54 @@ def admin_inbox():
         return redirect('/admin/login')
     return render_template('admin/inbox.html')
 
+@admin_bp.route('/staff')
+def admin_staff():
+    """Staff management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/staff_management_section.html')
 
+@admin_bp.route('/calendar')
+def admin_calendar():
+    """Calendar management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/calendar_section.html')
+
+@admin_bp.route('/crm')
+def admin_crm():
+    """CRM management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/crm_section.html')
+
+@admin_bp.route('/jobs')
+def admin_jobs():
+    """Jobs management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/jobs_section.html')
+
+@admin_bp.route('/financial')
+def admin_financial():
+    """Financial management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/financial_section.html')
+
+@admin_bp.route('/analytics')
+def admin_analytics():
+    """Analytics page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/analytics_section.html')
+
+@admin_bp.route('/inventory')
+def admin_inventory():
+    """Inventory management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/inventory_section.html')
 
 @admin_bp.route('/sections/<section_name>')
 def admin_section(section_name):
