@@ -5,7 +5,8 @@ from config.app import app
 try:
     import routes
     import routes_public
-    import routes_admin
+    from routes_admin import register_admin_routes
+    register_admin_routes(app)
     import routes_api  # Add API routes
     print("All routes imported successfully")
 except ImportError as e:
