@@ -269,7 +269,8 @@ function createNewInvoice() {
 }
 
 function viewInvoice(invoiceId) {
-    alert('View invoice ' + invoiceId + ' functionality would be implemented here.');
+    // Open invoice in modal or new page
+    window.open(`/admin/invoices/${invoiceId}/view`, '_blank');
 }
 
 function downloadInvoice(invoiceId) {
@@ -277,23 +278,116 @@ function downloadInvoice(invoiceId) {
 }
 
 function emailInvoice(invoiceId) {
-    alert('Email invoice ' + invoiceId + ' functionality would be implemented here.');
+    if (confirm('Send invoice via email to client?')) {
+        fetch(`/api/invoices/${invoiceId}/email`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Invoice sent successfully!');
+            } else {
+                alert('Error sending invoice: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error sending invoice');
+        });
+    }
 }
 
 function sendReminder(invoiceId) {
-    alert('Send reminder for invoice ' + invoiceId + ' functionality would be implemented here.');
+    if (confirm('Send payment reminder to client?')) {
+        fetch(`/api/invoices/${invoiceId}/reminder`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Reminder sent successfully!');
+            } else {
+                alert('Error sending reminder: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error sending reminder');
+        });
+    }
 }
 
 function markOverdue(invoiceId) {
-    alert('Mark invoice ' + invoiceId + ' as overdue functionality would be implemented here.');
+    if (confirm('Mark this invoice as overdue?')) {
+        fetch(`/api/invoices/${invoiceId}/mark-overdue`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error marking invoice as overdue: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error updating invoice status');
+        });
+    }
 }
 
 function exportInvoices() {
-    alert('Export invoices functionality would be implemented here.');
+    const format = prompt('Export format (csv/pdf):', 'csv');
+    if (format && ['csv', 'pdf'].includes(format.toLowerCase())) {
+        window.open(`/api/invoices/export?format=${format}`, '_blank');
+    }
 }
 
 function bulkActions() {
-    alert('Bulk actions functionality would be implemented here.');
+    const selectedInvoices = Array.from(document.querySelectorAll('.invoice-checkbox:checked'))
+        .map(cb => cb.value);
+    
+    if (selectedInvoices.length === 0) {
+        alert('Please select invoices first');
+        return;
+    }
+    
+    const action = prompt('Bulk action (email/remind/export):', 'email');
+    if (action && ['email', 'remind', 'export'].includes(action.toLowerCase())) {
+        fetch('/api/invoices/bulk-action', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: action,
+                invoices: selectedInvoices
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(`Bulk ${action} completed successfully!`);
+                location.reload();
+            } else {
+                alert('Error performing bulk action: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error performing bulk action');
+        });
+    }
 }
 
 // Select all functionality

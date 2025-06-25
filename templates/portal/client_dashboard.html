@@ -489,8 +489,8 @@
         }
 
         function viewJobDetails(jobId) {
-            // Implementation for viewing job details
-            console.log('View job details:', jobId);
+            // Open job details in modal or navigate to job page
+            window.open(`/portal/jobs/${jobId}/details`, '_blank');
         }
 
         function downloadQuote(quoteNumber) {
@@ -503,14 +503,31 @@
 
         function acceptQuote(quoteNumber) {
             if (confirm('Are you sure you want to accept this quote?')) {
-                // Implementation for accepting quote
-                console.log('Accept quote:', quoteNumber);
+                fetch(`/api/quotes/${quoteNumber}/accept`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Quote accepted successfully! We will contact you to schedule the work.');
+                        location.reload();
+                    } else {
+                        alert('Error accepting quote: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error accepting quote');
+                });
             }
         }
 
         function payInvoice(invoiceNumber) {
-            // Implementation for invoice payment
-            console.log('Pay invoice:', invoiceNumber);
+            // Redirect to payment portal or open payment modal
+            window.open(`/portal/payments/${invoiceNumber}`, '_blank');
         }
     </script>
 </body>
