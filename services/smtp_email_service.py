@@ -87,6 +87,9 @@ class SMTPEmailService:
                 return {"success": False, "message": f"SMTP failed, email stored locally. {error_message}"}
             
             if email_sent:
+                # Success - store in history
+                self._store_email_history(to_email, subject, content, "sent")
+                return {"success": True, "message": "Email sent successfully"}
                 
                 logging.info(f"Email sent successfully to {to_email} via SMTP")
                 self._store_email_history(to_email, subject, content, "sent", "Successfully sent via SMTP")
@@ -541,10 +544,19 @@ Email: spankks@contractor.net"""
     def get_email_stats(self):
         """Get email statistics"""
         try:
-            history = self.get_email_history(1000)
-            total_sent = len([h for h in history if h['status'] == 'sent'])
-            total_failed = len([h for h in history if h['status'].startswith('failed')])
-            total_local = len([h for h in history if h['status'] == 'sent_local'])
+            email_history = self.get_email_history()
+            failed_emails = self.get_failed_emails()
+            successful_emails = [e for e in email_history if e.get("status") == "sent"]
+            
+            return {
+                "total_sent": len(successful_emails),
+                "total_failed": len(failed_emails),
+                "total_attempts": len(email_history),
+                "last_sent": email_history[-1]["timestamp"] if email_history else "Never",
+                "smtp_status": "Authentication Failed - Check credentials",
+                "email_address": self.email_address,
+                "pending_manual": len(failed_emails)
+            }
             total_auth_failed = len([h for h in history if h['status'] == 'failed_auth'])
             
             # Test current SMTP connection
