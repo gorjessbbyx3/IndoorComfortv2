@@ -133,5 +133,13 @@
     "status": "failed_auth",
     "error_message": "SMTP Auth failed: (535, b'Authentication credentials invalid')",
     "from_email": "spankks@contractor.net"
+  },
+  {
+    "to": "test@example.com",
+    "subject": "SPANKKS Construction Test",
+    "content": "Testing the rebuilt email system with fallback storage.",
+    "status": "failed",
+    "timestamp": "2025-06-25T08:29:16.189373",
+    "error": "STARTTLS failed: (535, b'Authentication credentials invalid'); SSL failed: (535, b'Authentication credentials invalid')"
   }
 ]

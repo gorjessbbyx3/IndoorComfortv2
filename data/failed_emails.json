@@ -1,0 +1,10 @@
+[
+  {
+    "to": "test@example.com",
+    "subject": "SPANKKS Construction Test",
+    "content": "Testing the rebuilt email system with fallback storage.",
+    "html_content": null,
+    "timestamp": "2025-06-25T08:29:16.188453",
+    "status": "pending_manual_send"
+  }
+]
