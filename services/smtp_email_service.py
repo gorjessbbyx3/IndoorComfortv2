@@ -20,7 +20,7 @@ class SMTPEmailService:
         self.smtp_server = "smtp-relay.brevo.com"
         self.smtp_port = 587  # STARTTLS as per Brevo documentation
         self.email_address = "spankks@contractor.net"  # Display email
-        self.username = "90768b001@smtp-brevo.com"  # Brevo SMTP login
+        self.username = "90768b002@smtp-brevo.com"  # Brevo SMTP login
         self.password = "MsDEZkJ2H3AxUmrv"  # Brevo master password
         self.company_name = "SPANKKS Construction"
         
