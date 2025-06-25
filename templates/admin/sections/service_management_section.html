@@ -717,7 +717,7 @@ window.addServiceType = function() {
     document.getElementById('serviceModalLabel').innerHTML = '<i class="fas fa-plus-circle me-2"></i>Add New Service Type';
     document.getElementById('serviceForm').reset();
     document.getElementById('serviceId').value = '';
-    
+
     const modal = document.getElementById('serviceModal');
     if (modal && typeof bootstrap !== 'undefined') {
         new bootstrap.Modal(modal).show();

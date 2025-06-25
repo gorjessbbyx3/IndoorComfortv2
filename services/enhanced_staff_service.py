@@ -13,49 +13,55 @@ class EnhancedStaffService:
     def __init__(self, storage_service):
         self.storage_service = storage_service
         self.hawaii_tz = pytz.timezone('Pacific/Honolulu')
-        
+
     def get_hawaii_time(self) -> datetime:
         """Get current Hawaii time"""
         return datetime.now(self.hawaii_tz)
-    
+
     def get_all_staff(self) -> List[Dict]:
         """Get all staff members with enhanced data"""
         try:
             staff = self.storage_service.load_data('staff.json')
+            if not staff:
+                return []
+
             # Enhance with real-time data
+            enhanced_staff = []
             for member in staff:
-                staff_id = member.get('staff_id', member.get('id', ''))
-                member['current_status'] = self._get_current_status(staff_id)
-                member['today_hours'] = self._get_today_hours(staff_id)
-                member['current_jobs'] = self._get_current_jobs(staff_id)
-            return staff
+                if isinstance(member, dict):
+                    enhanced_member = member.copy()
+                    enhanced_member['current_status'] = self._get_current_status(member.get('staff_id', member.get('id', '')))
+                    enhanced_member['today_hours'] = self._get_today_hours(member.get('staff_id', member.get('id', '')))
+                    enhanced_member['current_jobs'] = self._get_current_jobs(member.get('staff_id', member.get('id', '')))
+                    enhanced_staff.append(enhanced_member)
+            return enhanced_staff
         except Exception as e:
             logging.error(f"Error loading staff: {e}")
-            return []  # Return empty list instead of mock data
-    
+            return []
+
     # Removed mock staff data - only use authentic database records
-    
+
     def _get_current_status(self, staff_id: str) -> str:
         """Get current status of staff member"""
         time_entries = self._get_time_entries(staff_id)
         hawaii_time = self.get_hawaii_time()
         today = hawaii_time.date()
-        
+
         # Check if clocked in today
         for entry in time_entries:
             entry_date = datetime.fromisoformat(entry['clock_in']).date()
             if entry_date == today and not entry.get('clock_out'):
                 return 'on_job'
-        
+
         return 'available'
-    
+
     def _get_today_hours(self, staff_id: str) -> float:
         """Calculate hours worked today"""
         time_entries = self._get_time_entries(staff_id)
         hawaii_time = self.get_hawaii_time()
         today = hawaii_time.date()
         total_hours = 0.0
-        
+
         for entry in time_entries:
             entry_date = datetime.fromisoformat(entry['clock_in']).date()
             if entry_date == today:
@@ -68,9 +74,9 @@ class EnhancedStaffService:
                     # Currently clocked in
                     hours = (hawaii_time.replace(tzinfo=None) - clock_in).total_seconds() / 3600
                     total_hours += hours
-        
+
         return round(total_hours, 1)
-    
+
     def _get_current_jobs(self, staff_id: str) -> List[str]:
         """Get current job assignments for staff member"""
         try:
@@ -83,7 +89,7 @@ class EnhancedStaffService:
             return current_jobs
         except:
             return []
-    
+
     def _get_time_entries(self, staff_id: str) -> List[Dict]:
         """Get time entries for staff member"""
         try:
@@ -91,11 +97,11 @@ class EnhancedStaffService:
             return [e for e in entries if e.get('staff_id') == staff_id]
         except:
             return []
-    
+
     def clock_in(self, staff_id: str, job_id: str = None, location: Dict = None) -> Dict:
         """Clock in staff member with GPS location"""
         hawaii_time = self.get_hawaii_time()
-        
+
         entry = {
             'id': f"TIME{datetime.now().strftime('%Y%m%d%H%M%S')}",
             'staff_id': staff_id,
@@ -107,7 +113,7 @@ class EnhancedStaffService:
             'break_minutes': 0,
             'overtime_hours': 0.0
         }
-        
+
         try:
             entries = self.storage_service.load_data('time_entries.json')
             entries.append(entry)
@@ -116,36 +122,36 @@ class EnhancedStaffService:
         except Exception as e:
             logging.error(f"Error clocking in: {e}")
             return {'success': False, 'error': str(e)}
-    
+
     def clock_out(self, staff_id: str, notes: str = '') -> Dict:
         """Clock out staff member"""
         hawaii_time = self.get_hawaii_time()
-        
+
         try:
             entries = self.storage_service.load_data('time_entries.json')
-            
+
             # Find most recent open entry
             for entry in reversed(entries):
                 if (entry.get('staff_id') == staff_id and 
                     not entry.get('clock_out')):
                     entry['clock_out'] = hawaii_time.isoformat()
                     entry['notes'] = notes
-                    
+
                     # Calculate hours and overtime
                     clock_in = datetime.fromisoformat(entry['clock_in'])
                     total_hours = (hawaii_time.replace(tzinfo=None) - clock_in).total_seconds() / 3600
                     if total_hours > 8:
                         entry['overtime_hours'] = total_hours - 8
-                    
+
                     self.storage_service.save_data('time_entries.json', entries)
                     return {'success': True, 'total_hours': round(total_hours, 2)}
-            
+
             return {'success': False, 'error': 'No open time entry found'}
-            
+
         except Exception as e:
             logging.error(f"Error clocking out: {e}")
             return {'success': False, 'error': str(e)}
-    
+
     def assign_job(self, staff_id: str, job_id: str, role: str = 'worker', priority: str = 'normal') -> Dict:
         """Assign job to staff member"""
         assignment = {
@@ -160,7 +166,7 @@ class EnhancedStaffService:
             'completion_date': None,
             'notes': ''
         }
-        
+
         try:
             assignments = self.storage_service.load_data('job_assignments.json')
             assignments.append(assignment)
@@ -169,7 +175,7 @@ class EnhancedStaffService:
         except Exception as e:
             logging.error(f"Error assigning job: {e}")
             return {'success': False, 'error': str(e)}
-    
+
     def get_workload_analysis(self) -> Dict:
         """Analyze staff workload and capacity"""
         staff = self.get_all_staff()
@@ -182,10 +188,10 @@ class EnhancedStaffService:
             'capacity_utilization': 0.0,
             'staff_details': []
         }
-        
+
         if analysis['total_capacity_hours'] > 0:
             analysis['capacity_utilization'] = (analysis['utilized_hours'] / analysis['total_capacity_hours']) * 100
-        
+
         for member in staff:
             analysis['staff_details'].append({
                 'staff_id': member['id'],
@@ -195,15 +201,15 @@ class EnhancedStaffService:
                 'current_jobs': len(member['current_jobs']),
                 'availability': member['availability']
             })
-        
+
         return analysis
-    
+
     def get_payroll_summary(self, week_start: str = None) -> Dict:
         """Generate payroll summary for specified week"""
         if not week_start:
             hawaii_time = self.get_hawaii_time()
             week_start = (hawaii_time - timedelta(days=hawaii_time.weekday())).strftime('%Y-%m-%d')
-        
+
         staff = self.get_all_staff()
         summary = {
             'week_start': week_start,
@@ -213,17 +219,17 @@ class EnhancedStaffService:
             'total_payroll': 0.0,
             'staff_payroll': []
         }
-        
+
         for member in staff:
             # Calculate weekly hours (simplified for demo)
             weekly_hours = member['today_hours'] * 5  # Simulate 5-day week
             overtime_hours = max(0, weekly_hours - 40)
             regular_hours = min(weekly_hours, 40)
-            
+
             regular_pay = regular_hours * member['hourly_rate']
             overtime_pay = overtime_hours * member['hourly_rate'] * 1.5
             total_pay = regular_pay + overtime_pay
-            
+
             staff_payroll = {
                 'staff_id': member['id'],
                 'name': member['full_name'],
@@ -234,11 +240,11 @@ class EnhancedStaffService:
                 'overtime_pay': overtime_pay,
                 'total_pay': total_pay
             }
-            
+
             summary['staff_payroll'].append(staff_payroll)
             summary['total_hours'] += weekly_hours
             summary['total_regular_pay'] += regular_pay
             summary['total_overtime_pay'] += overtime_pay
             summary['total_payroll'] += total_pay
-        
+
         return summary

@@ -1,3 +1,8 @@
+` tags.
+
+```
+// Applying changes to main.js to fix errors, replace mock data with API calls, and add null checks.
+<replit_final_file>
 // SPANKKS Construction - Main JavaScript
 console.log(`
 🏗️ Spankks Construction
@@ -18,6 +23,8 @@ let sortConfig = {
     column: null,
     direction: 'asc'
 };
+let currentStaff = [];
+let currentJobs = [];
 
 // Initialize app when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
@@ -511,9 +518,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Document ready handler
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize any required functionality
-    console.log('Main.js loaded successfully');
+    // Only load dashboard data if we're on a dashboard page
+    if (document.getElementById('staff-status') || document.getElementById('job-status')) {
+        loadDashboardData();
+    }
+
+    // Initialize other page-specific functionality
+    initializePageFunctions();
 });
+
+function initializePageFunctions() {
+    // Initialize any page-specific JavaScript functionality
+    console.log('Page functions initialized');
+}
 
 // Export functions for global access
 window.spankksApp = {
@@ -525,3 +542,101 @@ window.spankksApp = {
     refreshDashboard: refreshDashboard,
     performHealthCheck: performHealthCheck
 };
+
+// Main JavaScript functionality for SPANKKS Construction CRM
+console.log('SPANKKS CRM loaded');
+
+// Quick Actions functionality
+function createQuote() {
+    console.log('Creating new quote...');
+    window.location.href = '/admin/sections/quote-builder';
+}
+
+function scheduleJob() {
+    console.log('Opening calendar for job scheduling...');
+    window.location.href = '/admin/sections/calendar';
+}
+
+function manageInventory() {
+    console.log('Opening inventory management...');
+    window.location.href = '/admin/sections/inventory';
+}
+
+function viewReports() {
+    console.log('Opening analytics reports...');
+    window.location.href = '/admin/sections/analytics';
+}
+
+// Dashboard functions
+function loadDashboardData() {
+    console.log('Loading dashboard data...');
+    loadStaffData();
+    loadJobData();
+}
+
+function loadStaffData() {
+    fetch('/api/staff/all')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentStaff = data.staff;
+                updateStaffStatus(data.staff);
+            } else {
+                console.error('Error loading staff:', data.error);
+                updateStaffStatus([]);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading staff:', error);
+            updateStaffStatus([]);
+        });
+}
+
+function loadJobData() {
+    fetch('/api/jobs')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentJobs = data.jobs;
+                updateJobStatus(data.jobs);
+            } else {
+                console.error('Error loading jobs:', data.error);
+                updateJobStatus([]);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading jobs:', error);
+            updateJobStatus([]);
+        });
+}
+
+function updateStaffStatus(staff) {
+    const staffContainer = document.getElementById('staff-status');
+    if (staffContainer) {
+        if (staff && staff.length > 0) {
+            staffContainer.innerHTML = staff.map(member => 
+                `<div class="staff-member">
+                    <span class="${member.current_status || 'available'}">${member.name || 'Unknown'}</span>
+                </div>`
+            ).join('');
+        } else {
+            staffContainer.innerHTML = '<div class="text-muted">No staff data available</div>';
+        }
+    }
+}
+
+function updateJobStatus(jobs) {
+    const jobsContainer = document.getElementById('job-status');
+    if (jobsContainer) {
+        if (jobs && jobs.length > 0) {
+            jobsContainer.innerHTML = jobs.map(job => 
+                `<div class="job-item">
+                    <span class="job-title">${job.title || job.job_title || 'Untitled Job'}</span>
+                    <span class="job-status ${job.status || 'pending'}">${job.status || 'pending'}</span>
+                </div>`
+            ).join('');
+        } else {
+            jobsContainer.innerHTML = '<div class="text-muted">No active jobs</div>';
+        }
+    }
+}

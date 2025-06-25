@@ -1,3 +1,8 @@
+from flask import request, jsonify
+from datetime import datetime
+import logging
+from config.app import app
+
 @app.route('/api/admin/staff/<staff_id>/toggle-status', methods=['POST'])
 def api_toggle_staff_status(staff_id):
     """Toggle staff member active status"""
@@ -243,6 +248,24 @@ def api_seed_all_data():
         logging.error(f"Error seeding data: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
+# Jobs API endpoints
+@app.route('/api/jobs', methods=['GET'])
+def api_get_jobs():
+    """Get all jobs"""
+    try:
+        from services.storage_service import StorageService
+        storage_service = StorageService()
+        jobs = storage_service.load_data('jobs.json')
+        
+        return jsonify({
+            'success': True,
+            'jobs': jobs or []
+        })
+    except Exception as e:
+        logging.error(f"Error loading jobs: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Staff API endpoints
 @app.route('/api/staff/all', methods=['GET'])
 def api_get_all_staff():
     """Get all staff members"""
@@ -260,6 +283,25 @@ def api_get_all_staff():
         })
     except Exception as e:
         logging.error(f"API get all staff error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/staff', methods=['GET'])
+def api_admin_staff_data():
+    """Admin staff data endpoint"""
+    try:
+        from services.enhanced_staff_service import EnhancedStaffService
+        from services.storage_service import StorageService
+
+        storage_service = StorageService()
+        staff_service = EnhancedStaffService(storage_service)
+        staff_data = staff_service.get_all_staff()
+
+        return jsonify({
+            'success': True,
+            'staff': staff_data
+        })
+    except Exception as e:
+        logging.error(f"API admin staff error: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
 # MailerLite API endpoints

@@ -467,10 +467,10 @@ input:checked + .slider:before {
         loadNotificationSettings();
         loadNotificationTemplates();
         loadNotificationLogs();
-        
+
         // Setup test form
         document.getElementById('testNotificationForm').addEventListener('submit', handleTestNotification);
-        
+
         // Setup variable insertion
         document.getElementById('availableVariables').addEventListener('click', function(e) {
             if (e.target.classList.contains('variable-tag')) {
@@ -515,7 +515,7 @@ input:checked + .slider:before {
 
     function displayNotificationSettings() {
         const container = document.getElementById('notificationSettings');
-        
+
         if (notificationSettings.length === 0) {
             container.innerHTML = `
                 <div class="text-center py-4">
@@ -537,7 +537,7 @@ input:checked + .slider:before {
 
         container.innerHTML = Object.entries(groupedSettings).map(([type, settings]) => {
             const typeName = type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-            
+
             return `
                 <div class="setting-toggle">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -581,7 +581,7 @@ input:checked + .slider:before {
 
     function displayNotificationTemplates() {
         const container = document.getElementById('notificationTemplates');
-        
+
         if (notificationTemplates.length === 0) {
             container.innerHTML = `
                 <div class="text-center py-4">
@@ -636,7 +636,7 @@ input:checked + .slider:before {
 
     function displayNotificationLogs(logs) {
         const tableBody = document.getElementById('notificationLogs');
-        
+
         if (logs.length === 0) {
             tableBody.innerHTML = `
                 <tr>
@@ -653,7 +653,7 @@ input:checked + .slider:before {
             const statusBadge = getStatusBadge(log.status);
             const channelBadge = `<span class="channel-badge ${log.channel}">${log.channel.toUpperCase()}</span>`;
             const sentDate = new Date(log.sent_at).toLocaleString();
-            
+
             return `
                 <tr>
                     <td>${log.recipient}</td>
@@ -673,7 +673,7 @@ input:checked + .slider:before {
 
     function handleTestNotification(e) {
         e.preventDefault();
-        
+
         const formData = new FormData(e.target);
         const testData = {
             recipient: document.getElementById('testRecipient').value,
@@ -780,4 +780,5 @@ input:checked + .slider:before {
         // Simple notification system
         alert(message);
     }
+    console.log('Email history loading - function needs to be implemented');
     </script>
