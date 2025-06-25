@@ -17,15 +17,16 @@ class SMTPEmailService:
     """Direct SMTP email service using Mail.com"""
     
     def __init__(self):
-        self.smtp_server = "smtp.mail.com"
-        self.smtp_port = 587  # STARTTLS as per Mail.com documentation
-        self.email_address = "spankks@contractor.net"
-        self.username = "spankks@contractor.net"  # Full email as username
-        self.password = "Camputer69!"
+        self.smtp_server = "smtp-relay.brevo.com"
+        self.smtp_port = 587  # STARTTLS as per Brevo documentation
+        self.email_address = "spankks@contractor.net"  # Display email
+        self.username = "90768b001@smtp-brevo.com"  # Brevo SMTP login
+        self.password = "MsDEZkJ2H3AxUmrv"  # Brevo master password
         self.company_name = "SPANKKS Construction"
         
         # Debug logging
         logging.info(f"SMTP Email Service initialized with {self.email_address} via {self.smtp_server}:{self.smtp_port}")
+        logging.info(f"Using username: {self.username} and password: {self.password[:3]}***")
         
     def send_email(self, to_email, subject, content, html_content=None, attachments=None):
         """Send email via Mail.com SMTP with proper authentication"""
@@ -68,7 +69,7 @@ class SMTPEmailService:
             # Method 2: SSL if STARTTLS failed
             if not email_sent:
                 try:
-                    with smtplib.SMTP_SSL("smtp.mail.com", 465) as server:
+                    with smtplib.SMTP_SSL(self.smtp_server, 465) as server:
                         server.login(self.username, self.password)
                         server.send_message(msg)
                         email_sent = True
@@ -321,36 +322,36 @@ SPANKKS Construction Team
         except Exception as e:
             test_results.append(f"Method 1 (STARTTLS): {str(e)}")
         
-        # Method 2: SSL connection
+        # Method 2: SSL connection (try different port)
         try:
-            with smtplib.SMTP_SSL("smtp.mail.com", 465) as server:
+            with smtplib.SMTP_SSL(self.smtp_server, 465) as server:
                 server.login(self.username, self.password)
                 return {
                     "success": True,
                     "message": "SMTP SSL connection successful",
-                    "method": "Mail.com SSL",
-                    "server": "smtp.mail.com",
+                    "method": "Brevo SSL",
+                    "server": self.smtp_server,
                     "port": 465,
                     "email": self.email_address
                 }
         except Exception as e:
             test_results.append(f"Method 2 (SSL): {str(e)}")
         
-        # Method 3: Username without domain
+        # Method 3: Test with different authentication
         try:
-            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+            with smtplib.SMTP(self.smtp_server, 25) as server:
                 server.starttls()
-                server.login("spankks", self.password)
+                server.login(self.username, self.password)
                 return {
                     "success": True,
-                    "message": "SMTP connection successful with alt username",
-                    "method": "Mail.com Alt Username",
+                    "message": "SMTP connection successful on port 25",
+                    "method": "Brevo Port 25",
                     "server": self.smtp_server,
-                    "port": self.smtp_port,
+                    "port": 25,
                     "email": self.email_address
                 }
         except Exception as e:
-            test_results.append(f"Method 3 (Alt Username): {str(e)}")
+            test_results.append(f"Method 3 (Port 25): {str(e)}")
         
         # All methods failed
         return {
