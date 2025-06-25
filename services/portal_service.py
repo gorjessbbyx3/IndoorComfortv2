@@ -42,7 +42,7 @@ class PortalService:
                     # Get jobs
                     cursor.execute("""
                         SELECT job_id, service_type, status, scheduled_date, 
-                               crew_assigned, completion_date, total_cost
+                               completion_date, total_cost
                         FROM jobs WHERE client_id = %s 
                         ORDER BY scheduled_date DESC
                     """, (client_id,))
