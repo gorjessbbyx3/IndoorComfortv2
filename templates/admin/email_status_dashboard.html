@@ -258,7 +258,22 @@
     function clearEmailQueue() {
         if (confirm('Are you sure you want to clear the email queue? This action cannot be undone.')) {
             // Implement queue clearing functionality
-            alert('Queue clearing functionality would be implemented here.');
+            if (confirm('Are you sure you want to clear the email queue? This will remove all pending emails.')) {
+            fetch('/api/admin/email/clear-queue', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Email queue cleared successfully');
+                        location.reload();
+                    } else {
+                        alert('Error clearing queue: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error clearing queue:', error);
+                    alert('Error clearing email queue');
+                });
+        }
         }
     }
 

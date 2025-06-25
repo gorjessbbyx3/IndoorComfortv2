@@ -182,6 +182,53 @@
     </div>
 </div>
 
+<!-- Schedule Job Modal -->
+<div class="modal fade" id="scheduleJobModal" tabindex="-1" aria-labelledby="scheduleJobModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="scheduleJobModalLabel">Schedule New Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Form fields for scheduling a job -->
+                <form id="scheduleJobForm">
+                    <div class="mb-3">
+                        <label for="jobTitle" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="jobTitle" name="job_title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="scheduledDate" class="form-label">Scheduled Date</label>
+                        <input type="date" class="form-control" id="scheduledDate" name="scheduled_date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="startTime" class="form-label">Start Time</label>
+                        <input type="time" class="form-control" id="startTime" name="start_time" required>
+                    </div>
+                     <div class="mb-3">
+                        <label for="endTime" class="form-label">End Time</label>
+                        <input type="time" class="form-control" id="endTime" name="end_time" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="assignedStaff" class="form-label">Assigned Staff</label>
+                        <select class="form-select" id="assignedStaff" name="assigned_staff" multiple required>
+                            <!-- Staff options will be loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jobDescription" class="form-label">Job Description</label>
+                        <textarea class="form-control" id="jobDescription" rows="3" name="job_description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="submitJobSchedule()">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <style>
 .schedule-item {
     border-left: 4px solid #0066cc;
@@ -207,9 +254,9 @@
 // Initialize FullCalendar and load staff data
 document.addEventListener('DOMContentLoaded', function() {
     loadStaffAvailability();
-    
+
     var calendarEl = document.getElementById('calendar');
-    
+
     var calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
         height: 'auto',
@@ -255,13 +302,21 @@ document.addEventListener('DOMContentLoaded', function() {
             scheduleNewJob(info.dateStr);
         }
     });
-    
+
     calendar.render();
     window.spankksCalendar = calendar;
+
+        // Load staff options into the select element
+        loadStaffOptions();
 });
 
 function scheduleNewJob(date) {
-    alert('Schedule new job functionality would be implemented here' + (date ? ' for ' + date : ''));
+    // Open job scheduling modal with pre-filled date
+    const modal = new bootstrap.Modal(document.getElementById('scheduleJobModal'));
+    if (date) {
+        document.querySelector('[name="scheduled_date"]').value = date;
+    }
+    modal.show();
 }
 
 function changeView(viewType) {
@@ -274,7 +329,7 @@ function changeView(viewType) {
         };
         window.spankksCalendar.changeView(viewMap[viewType]);
     }
-    
+
     // Update active button
     document.querySelectorAll('.btn-group button').forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
@@ -317,16 +372,16 @@ function loadStaffAvailability() {
 
 function updateStaffAvailability(staff) {
     const container = document.getElementById('staffAvailabilityList');
-    
+
     if (!staff || staff.length === 0) {
         showNoStaffMessage();
         return;
     }
-    
+
     container.innerHTML = staff.map(member => {
         const statusBadge = getStatusBadge(member.current_status || 'available');
         const utilizationPercent = calculateUtilization(member);
-        
+
         return `
             <div class="staff-availability mb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -349,7 +404,7 @@ function updateStaffAvailableCount(staff) {
     const availableCount = staff.filter(member => 
         (member.current_status || 'available') === 'available'
     ).length;
-    
+
     document.getElementById('staffAvailableCount').textContent = availableCount;
 }
 
@@ -387,12 +442,59 @@ function showNoStaffMessage() {
             </a>
         </div>
     `;
-    
+
     document.getElementById('staffAvailableCount').textContent = '0';
 }
 
 function manageStaffSchedule() {
     window.location.href = '/admin/sections/staff#availability';
+}
+
+function loadStaffOptions() {
+    fetch('/api/staff/all')
+        .then(response => response.json())
+        .then(data => {
+            const selectElement = document.getElementById('assignedStaff');
+            selectElement.innerHTML = ''; // Clear existing options
+
+            data.staff.forEach(staffMember => {
+                const option = document.createElement('option');
+                option.value = staffMember.id;
+                option.textContent = staffMember.name;
+                selectElement.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error loading staff options:', error));
+}
+
+function submitJobSchedule() {
+    // Collect form data
+    const formData = new FormData(document.getElementById('scheduleJobForm'));
+
+    // Convert FormData to JSON
+    const formDataJSON = Object.fromEntries(formData.entries());
+
+    // Send data to the server
+    fetch('/api/jobs/schedule', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formDataJSON)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Job scheduled successfully!');
+            // Optionally, refresh the calendar or update the schedule view
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('scheduleJobModal'));
+            modal.hide();
+        } else {
+            alert('Failed to schedule job: ' + data.message);
+        }
+    })
+    .catch(error => console.error('Error scheduling job:', error));
 }
 </script>
 {% endblock %}

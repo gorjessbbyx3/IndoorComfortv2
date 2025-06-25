@@ -18,7 +18,7 @@ import os
 template_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'templates'))
 static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static'))
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
-app.secret_key = os.environ.get("SESSION_SECRET", "triton-concrete-coating-secret-key-2025")
+app.secret_key = os.environ.get("SESSION_SECRET", "spankks-construction-secret-key-2025")
 
 # Configure database
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
