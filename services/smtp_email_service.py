@@ -357,7 +357,7 @@ SPANKKS Construction Team
         return {
             "success": False,
             "error_type": "auth",
-            "message": "All authentication methods failed. Please verify: 1) Email account exists and is active, 2) Password is correct, 3) SMTP access is enabled in Mail.com settings, 4) Two-factor authentication may be required",
+            "message": "All authentication methods failed. Please verify: 1) Brevo account is activated, 2) SMTP credentials are correct, 3) Account verification is complete",
             "server": self.smtp_server,
             "port": self.smtp_port,
             "email": self.email_address,
