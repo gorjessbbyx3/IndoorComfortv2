@@ -41,7 +41,14 @@ def admin_jobs():
     """Jobs management page"""
     if not session.get('admin_logged_in'):
         return redirect('/admin/login')
-    return render_template('admin/sections/jobs_section.html')
+    
+    try:
+        from services.job_tracking_service import job_tracking_service
+        jobs = job_tracking_service.get_job_records()
+        return render_template('admin/sections/jobs_section.html', jobs=jobs)
+    except Exception as e:
+        logging.error(f"Error loading jobs: {e}")
+        return render_template('admin/sections/jobs_section.html', jobs=[])
 
 @admin_bp.route('/financial')
 def admin_financial():
@@ -123,7 +130,17 @@ def admin_section(section_name):
 
     template = section_templates.get(section_name)
     if template:
-        return render_template(template)
+        # Handle special cases that need data
+        if section_name == 'jobs':
+            try:
+                from services.job_tracking_service import job_tracking_service
+                jobs = job_tracking_service.get_job_records()
+                return render_template(template, jobs=jobs)
+            except Exception as e:
+                logging.error(f"Error loading jobs: {e}")
+                return render_template(template, jobs=[])
+        else:
+            return render_template(template)
     else:
         return redirect('/admin-home')
 
