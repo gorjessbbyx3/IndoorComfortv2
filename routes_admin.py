@@ -29,7 +29,7 @@ def admin_crm():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         # Get clients with comprehensive data using direct SQL
         with db.engine.connect() as conn:
@@ -41,24 +41,24 @@ def admin_crm():
                 ORDER BY created_at DESC
             """))
             clients = [dict(row._mapping) for row in clients_result]
-            
+
             # Get client statistics
             client_stats = []
             for client in clients:
                 client_id = client['client_id']
-                
+
                 # Get jobs count
                 jobs_result = conn.execute(db.text("""
                     SELECT COUNT(*) as count FROM jobs WHERE client_id = :client_id
                 """), {'client_id': client_id})
                 jobs_count = jobs_result.scalar()
-                
+
                 # Get quotes count
                 quotes_result = conn.execute(db.text("""
                     SELECT COUNT(*) as count FROM quotes WHERE client_id = :client_id
                 """), {'client_id': client_id})
                 quotes_count = quotes_result.scalar()
-                
+
                 # Get total revenue
                 revenue_result = conn.execute(db.text("""
                     SELECT COALESCE(SUM(total_paid), 0) as total
@@ -66,7 +66,7 @@ def admin_crm():
                     WHERE client_id = :client_id AND status = 'paid'
                 """), {'client_id': client_id})
                 total_revenue = float(revenue_result.scalar() or 0)
-                
+
                 # Get recent job
                 recent_job_result = conn.execute(db.text("""
                     SELECT service_type, status, scheduled_date 
@@ -76,7 +76,7 @@ def admin_crm():
                     LIMIT 1
                 """), {'client_id': client_id})
                 recent_job = recent_job_result.first()
-                
+
                 client_stats.append({
                     'client': client,
                     'jobs_count': jobs_count,
@@ -84,7 +84,7 @@ def admin_crm():
                     'total_revenue': total_revenue,
                     'recent_job': dict(recent_job._mapping) if recent_job else None
                 })
-        
+
         return render_template('admin/sections/crm_section.html', 
                              clients=client_stats, 
                              total_clients=len(clients))
@@ -99,7 +99,7 @@ def admin_jobs():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get all jobs with client information
@@ -112,7 +112,7 @@ def admin_jobs():
                 ORDER BY j.timestamp_created DESC
             """))
             jobs = [dict(row._mapping) for row in jobs_result]
-        
+
         return render_template('admin/sections/jobs_section.html', jobs=jobs)
     except Exception as e:
         logging.error(f"Jobs page error: {e}")
@@ -125,7 +125,7 @@ def admin_financial():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get financial overview
@@ -134,20 +134,20 @@ def admin_financial():
                 FROM invoices WHERE status = 'paid'
             """))
             total_revenue = float(revenue_result.scalar() or 0)
-            
+
             # Get pending invoices
             pending_result = conn.execute(db.text("""
                 SELECT COUNT(*) as count, COALESCE(SUM(amount_due), 0) as amount
                 FROM invoices WHERE status = 'pending'
             """))
             pending_data = pending_result.first()
-            
+
             financial_data = {
                 'total_revenue': total_revenue,
                 'pending_invoices': pending_data.count,
                 'pending_amount': float(pending_data.amount)
             }
-        
+
         return render_template('admin/sections/financial_section.html', 
                              financial=financial_data)
     except Exception as e:
@@ -168,7 +168,7 @@ def admin_staff():
                 ORDER BY created_at DESC
             """))
             staff_data = [dict(row._mapping) for row in staff_result]
-            
+
             # Get time logs for each staff member (last 30 days) - with type casting
             try:
                 time_logs_result = conn.execute(db.text("""
@@ -183,7 +183,7 @@ def admin_staff():
             except Exception as time_log_error:
                 logging.error(f"Time logs query error: {time_log_error}")
                 time_logs = []
-            
+
             # Get job assignments for each staff member
             job_assignments_result = conn.execute(db.text("""
                 SELECT j.job_id, j.client_id, j.status, j.service_type, j.scheduled_date,
@@ -194,7 +194,7 @@ def admin_staff():
                 ORDER BY j.scheduled_date ASC
             """))
             job_assignments = [dict(row._mapping) for row in job_assignments_result]
-            
+
             # Add fallback staff if database is empty
             if not staff_data:
                 staff_data = [
@@ -211,11 +211,11 @@ def admin_staff():
                         'created_at': '2025-01-01', 'pin': '30079'
                     }
                 ]
-            
+
             # Calculate staff metrics
             for staff in staff_data:
                 staff_id = staff['staff_id']
-                
+
                 # Hours worked this week - handle UUID comparison
                 staff_logs = [log for log in time_logs if str(log['staff_id']) == str(staff_id)]
                 total_hours = 0
@@ -224,12 +224,12 @@ def admin_staff():
                         hours = (log['check_out'] - log['check_in']).total_seconds() / 3600
                         total_hours += hours
                 staff['hours_this_week'] = round(total_hours, 1)
-                
+
                 # Active jobs - handle UUID comparison
                 staff_jobs = [job for job in job_assignments if str(staff_id) in str(job['assigned_staff_ids'] or '')]
                 staff['active_jobs'] = len(staff_jobs)
                 staff['assigned_jobs'] = staff_jobs[:3]  # Show first 3 jobs
-        
+
         return render_template('admin/sections/staff_management_section.html', 
                              staff=staff_data, 
                              time_logs=time_logs,
@@ -245,7 +245,7 @@ def admin_inventory():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get inventory information
@@ -256,7 +256,7 @@ def admin_inventory():
                 ORDER BY name
             """))
             inventory_data = [dict(row._mapping) for row in inventory_result]
-            
+
             # Add sample data if empty for demo
             if not inventory_data:
                 inventory_data = [
@@ -291,7 +291,7 @@ def admin_inventory():
                         'last_updated': None
                     }
                 ]
-        
+
         return render_template('admin/sections/inventory_section.html', 
                              inventory=inventory_data)
     except Exception as e:
@@ -305,12 +305,12 @@ def admin_performance():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get performance metrics using the SQL queries provided
             performance_data = {}
-            
+
             # Business Health Metrics
             # Total Jobs This Month
             result = conn.execute(db.text("""
@@ -319,7 +319,7 @@ def admin_performance():
                 WHERE DATE_TRUNC('month', timestamp_created) = DATE_TRUNC('month', CURRENT_DATE)
             """))
             performance_data['total_jobs_month'] = result.scalar() or 0
-            
+
             # Completed Jobs %
             result = conn.execute(db.text("""
                 SELECT 
@@ -328,7 +328,7 @@ def admin_performance():
                 WHERE DATE_TRUNC('month', timestamp_created) = DATE_TRUNC('month', CURRENT_DATE)
             """))
             performance_data['completion_rate'] = result.scalar() or 0
-            
+
             # Revenue This Month
             result = conn.execute(db.text("""
                 SELECT COALESCE(SUM(amount_paid), 0) AS revenue_this_month
@@ -336,7 +336,7 @@ def admin_performance():
                 WHERE DATE_TRUNC('month', payment_date) = DATE_TRUNC('month', CURRENT_DATE)
             """))
             performance_data['revenue_month'] = result.scalar() or 0
-            
+
             # Outstanding Invoices  
             result = conn.execute(db.text("""
                 SELECT COUNT(*) AS unpaid_invoices, COALESCE(SUM(amount_due), 0) AS outstanding_amount
@@ -346,7 +346,7 @@ def admin_performance():
             outstanding = result.first()
             performance_data['outstanding_invoices'] = outstanding[0] if outstanding else 0
             performance_data['outstanding_amount'] = outstanding[1] if outstanding else 0
-            
+
             # Quote-to-Job Conversion Rate
             result = conn.execute(db.text("""
                 SELECT 
@@ -355,7 +355,7 @@ def admin_performance():
                 WHERE DATE_TRUNC('month', created_at) = DATE_TRUNC('month', CURRENT_DATE)
             """))
             performance_data['quote_conversion'] = result.scalar() or 0
-            
+
             # Staff Productivity Metrics
             # Average Job Time (using estimated hours as proxy)
             result = conn.execute(db.text("""
@@ -364,7 +364,7 @@ def admin_performance():
                 WHERE status = 'completed' AND estimated_hours IS NOT NULL
             """))
             performance_data['avg_job_hours'] = result.scalar() or 0
-            
+
             # Jobs per Staff Member
             result = conn.execute(db.text("""
                 SELECT ROUND(COUNT(*)::DECIMAL / NULLIF((SELECT COUNT(*) FROM staff), 0), 2) AS jobs_per_staff
@@ -372,7 +372,7 @@ def admin_performance():
                 WHERE status = 'completed'
             """))
             performance_data['jobs_per_staff'] = result.scalar() or 0
-            
+
             # Additional calculated metrics
             performance_data['checklist_completion'] = 85.0  # Would calculate from actual checklist data
             performance_data['ontime_completion'] = 92.0
@@ -384,7 +384,7 @@ def admin_performance():
             performance_data['zero_rework'] = 94.0
             performance_data['client_satisfaction'] = 4.6
             performance_data['material_waste'] = 3.2
-            
+
             # Average Job Value
             result = conn.execute(db.text("""
                 SELECT ROUND(AVG(amount_due), 2) AS avg_job_value
@@ -392,11 +392,11 @@ def admin_performance():
                 WHERE amount_due > 0
             """))
             performance_data['avg_job_value'] = result.scalar() or 0
-            
+
             # Profit Margin (simplified calculation)
             performance_data['profit_margin'] = 32.5
             performance_data['collection_rate'] = 94.2
-            
+
             # Client Retention Metrics
             result = conn.execute(db.text("""
                 SELECT COUNT(*) 
@@ -408,7 +408,7 @@ def admin_performance():
                 ) AS repeat_clients
             """))
             performance_data['repeat_clients'] = result.scalar() or 0
-            
+
             # Average Revenue Per Client
             result = conn.execute(db.text("""
                 SELECT ROUND(AVG(total_paid), 2) AS avg_client_revenue
@@ -419,20 +419,20 @@ def admin_performance():
                 ) AS client_totals
             """))
             performance_data['avg_client_revenue'] = result.scalar() or 0
-            
+
             # Calculate repeat client rate
             result = conn.execute(db.text("""
                 SELECT COUNT(DISTINCT client_id) AS total_clients FROM jobs
             """))
             total_clients = result.scalar() or 1
             performance_data['repeat_client_rate'] = (performance_data['repeat_clients'] / total_clients) * 100 if total_clients > 0 else 0
-            
+
             # Additional metrics
             performance_data['followup_success'] = 76.0
             performance_data['referral_jobs'] = 4
             performance_data['jobs_growth'] = 15
             performance_data['revenue_growth'] = 22
-        
+
         return render_template('admin/sections/performance_section.html', 
                              performance=performance_data)
     except Exception as e:
@@ -447,7 +447,7 @@ def admin_financial_reports():
         with db.engine.connect() as conn:
             # Generate comprehensive financial reports using the SQL queries provided
             reports_data = {}
-            
+
             # 1. Profit & Loss Statement
             result = conn.execute(db.text("""
                 SELECT
@@ -460,16 +460,16 @@ def admin_financial_reports():
                 WHERE p.payment_date BETWEEN '2025-01-01' AND '2025-12-31'
             """))
             pl_data = result.first()
-            
+
             revenue = pl_data[0] if pl_data else 0
             cogs = pl_data[1] if pl_data else 0
             gross_profit = pl_data[2] if pl_data else 0
-            
+
             # Estimate operating expenses (simplified)
             operating_expenses = revenue * 0.15  # 15% of revenue
             net_profit = gross_profit - operating_expenses
             tax_liability = revenue * 0.04712  # Hawaii GET tax
-            
+
             reports_data['pl'] = {
                 'revenue': revenue,
                 'cogs': cogs,
@@ -478,7 +478,7 @@ def admin_financial_reports():
                 'net_profit': net_profit,
                 'tax_liability': tax_liability
             }
-            
+
             # 2. Cash Flow Report (Weekly Inflows)
             result = conn.execute(db.text("""
                 SELECT
@@ -490,17 +490,17 @@ def admin_financial_reports():
                 ORDER BY week
             """))
             cash_flow_weeks = [dict(row._mapping) for row in result]
-            
+
             total_inflows = sum(week['total_inflow'] for week in cash_flow_weeks)
             total_outflows = total_inflows * 0.6  # Estimated 60% of inflows as outflows
-            
+
             reports_data['cf'] = {
                 'inflows': total_inflows,
                 'outflows': total_outflows,
                 'net': total_inflows - total_outflows,
                 'weekly_data': cash_flow_weeks
             }
-            
+
             # 3. Invoice Report (Status Summary)
             result = conn.execute(db.text("""
                 SELECT
@@ -511,7 +511,7 @@ def admin_financial_reports():
                 GROUP BY status
             """))
             invoice_statuses = [dict(row._mapping) for row in result]
-            
+
             # Organize invoice data by status
             invoice_data = {
                 'paid': {'count': 0, 'value': 0},
@@ -519,7 +519,7 @@ def admin_financial_reports():
                 'overdue': {'count': 0, 'value': 0},
                 'unsent': {'count': 0, 'value': 0}
             }
-            
+
             total_invoices = 0
             total_value = 0
             for status in invoice_statuses:
@@ -531,10 +531,10 @@ def admin_financial_reports():
                     }
                 total_invoices += status['count']
                 total_value += status['total_value']
-            
+
             reports_data['invoices'] = invoice_data
             reports_data['invoices']['avg_value'] = total_value / total_invoices if total_invoices > 0 else 0
-            
+
             # 4. Tax Summary Report
             result = conn.execute(db.text("""
                 SELECT
@@ -544,11 +544,11 @@ def admin_financial_reports():
                 WHERE payment_date BETWEEN '2025-04-01' AND '2025-06-30'
             """))
             tax_data = result.first()
-            
+
             taxable_revenue = tax_data[0] if tax_data else 0
             get_tax = tax_data[1] if tax_data else 0
             federal_tax = net_profit * 0.22  # 22% federal estimate
-            
+
             reports_data['tax'] = {
                 'taxable_revenue': taxable_revenue,
                 'get_tax': get_tax,
@@ -557,7 +557,7 @@ def admin_financial_reports():
                 'q1_get': get_tax * 0.8,  # Estimated Q1
                 'q1_federal': federal_tax * 0.8
             }
-            
+
             # 5. Job Costing Report
             result = conn.execute(db.text("""
                 SELECT
@@ -580,7 +580,7 @@ def admin_financial_reports():
             """))
             job_costing = [dict(row._mapping) for row in result]
             reports_data['job_costing'] = job_costing
-            
+
             # 6. Manual Payment Log Report
             result = conn.execute(db.text("""
                 SELECT
@@ -599,7 +599,7 @@ def admin_financial_reports():
             """))
             payment_log = [dict(row._mapping) for row in result]
             reports_data['payment_log'] = payment_log
-            
+
             # 7. Top Clients by Revenue
             result = conn.execute(db.text("""
                 SELECT
@@ -614,13 +614,13 @@ def admin_financial_reports():
             """))
             top_clients = [dict(row._mapping) for row in result]
             reports_data['top_clients'] = top_clients
-            
+
             # Additional performance metrics
             reports_data['top_service'] = {'name': 'Drywall Services'}
             reports_data['highest_revenue_service'] = {'name': 'Home Renovation'}
             reports_data['avg_job_size'] = total_value / total_invoices if total_invoices > 0 else 0
             reports_data['best_margin_service'] = {'name': 'General Handyman', 'margin': 45.0}
-            
+
             # Financial summary for header cards
             financial_summary = {
                 'total_revenue': revenue,
@@ -630,7 +630,7 @@ def admin_financial_reports():
                 'outstanding': sum(status['value'] for status in invoice_data.values() if status != invoice_data['paid']),
                 'outstanding_count': sum(status['count'] for status in invoice_data.values() if status != invoice_data['paid'])
             }
-        
+
         return render_template('admin/sections/financial_reports_section.html', 
                              reports=reports_data, financial=financial_summary)
     except Exception as e:
@@ -653,14 +653,14 @@ def admin_quotes():
                 ORDER BY q.created_at DESC
             """))
             quotes_data = [dict(row._mapping) for row in result]
-            
+
             # Format dates for display
             for quote in quotes_data:
                 if quote['created_at']:
                     quote['created_at'] = quote['created_at'].strftime('%m/%d/%Y')
                 if quote['accepted_at']:
                     quote['accepted_at'] = quote['accepted_at'].strftime('%m/%d/%Y')
-        
+
         return render_template('admin/sections/quotes_section.html', quotes=quotes_data)
     except Exception as e:
         logging.error(f"Quotes page error: {e}")
@@ -673,7 +673,7 @@ def admin_checklists():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         return render_template('admin/sections/checklists_section.html')
     except Exception as e:
@@ -687,7 +687,7 @@ def admin_photos():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         return render_template('admin/sections/photos_section.html')
     except Exception as e:
@@ -701,9 +701,9 @@ def admin_analytics():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
-        
+
         # Get analytics data with fallback handling
         try:
             from analytics.analytics_manager import AnalyticsManager
@@ -720,7 +720,7 @@ def admin_analytics():
                 'ml_insights': {'confidence_level': 'developing'},
                 'system_status': 'limited'
             }
-        
+
         return render_template('admin/sections/analytics_section.html', 
                              analytics=analytics_data)
     except Exception as e:
@@ -741,19 +741,20 @@ def admin_job_checklist(job_id):
                 WHERE j.job_id = :job_id
             """), {'job_id': job_id})
             job = result.first()
-            
+
             if not job:
                 flash('Job not found', 'error')
                 return redirect('/admin/jobs')
-            
+
             # Get checklist items
             result = conn.execute(db.text("""
                 SELECT * FROM job_checklist_items 
+```python
                 WHERE job_id = :job_id
                 ORDER BY id
             """), {'job_id': job_id})
             checklist_items = [dict(row._mapping) for row in result]
-            
+
             # Get job notes
             result = conn.execute(db.text("""
                 SELECT n.*, s.name as author_name
@@ -763,7 +764,7 @@ def admin_job_checklist(job_id):
                 ORDER BY n.created_at DESC
             """), {'job_id': job_id})
             job_notes = [dict(row._mapping) for row in result]
-            
+
             # Get materials used
             result = conn.execute(db.text("""
                 SELECT * FROM job_materials 
@@ -771,7 +772,7 @@ def admin_job_checklist(job_id):
                 ORDER BY id
             """), {'job_id': job_id})
             materials_used = [dict(row._mapping) for row in result]
-            
+
             # Get job photos
             result = conn.execute(db.text("""
                 SELECT p.*, s.name as uploaded_by_name
@@ -781,15 +782,15 @@ def admin_job_checklist(job_id):
                 ORDER BY p.uploaded_at DESC
             """), {'job_id': job_id})
             job_photos = [dict(row._mapping) for row in result]
-            
+
             # Calculate completion percentage
             total_tasks = len(checklist_items)
             completed_tasks = len([item for item in checklist_items if item['is_completed']])
             completion_percentage = (completed_tasks / total_tasks * 100) if total_tasks > 0 else 0
-            
+
             # Check if job can be marked complete
             can_mark_complete = total_tasks > 0 and completed_tasks == total_tasks
-            
+
             job_data = dict(job._mapping)
             job_data.update({
                 'checklist_items': checklist_items,
@@ -801,7 +802,7 @@ def admin_job_checklist(job_id):
                 'total_tasks': total_tasks,
                 'completed_tasks': completed_tasks
             })
-        
+
         return render_template('admin/sections/job_checklist_section.html', job=job_data)
     except Exception as e:
         logging.error(f"Job checklist error: {e}")
@@ -830,7 +831,7 @@ def admin_portal_management():
                 ORDER BY pa.created_at DESC
             """))
             portal_access_data = [dict(row._mapping) for row in portal_result]
-            
+
             # Get clients for portal management
             clients_result = conn.execute(db.text("""
                 SELECT client_id, name, email, phone
@@ -839,7 +840,7 @@ def admin_portal_management():
                 ORDER BY name
             """))
             clients_data = [dict(row._mapping) for row in clients_result]
-            
+
             # Get active jobs for staff portal management
             jobs_result = conn.execute(db.text("""
                 SELECT j.job_id, j.client_id, j.service_type, j.status,
@@ -850,7 +851,7 @@ def admin_portal_management():
                 ORDER BY j.job_id
             """))
             jobs_data = [dict(row._mapping) for row in jobs_result]
-            
+
             # Get staff for staff portal management
             staff_result = conn.execute(db.text("""
                 SELECT staff_id, name, email, role
@@ -858,7 +859,7 @@ def admin_portal_management():
                 ORDER BY name
             """))
             staff_data = [dict(row._mapping) for row in staff_result]
-        
+
         return render_template('admin/sections/portal_section.html',
                              portal_access=portal_access_data,
                              clients=clients_data,
@@ -908,7 +909,7 @@ def admin_settings():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         return render_template('admin/sections/settings_section.html')
     except Exception as e:
@@ -932,7 +933,7 @@ def admin_email_management():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         return render_template('admin/sections/email_management_section.html')
     except Exception as e:
@@ -946,19 +947,19 @@ def api_save_admin_settings():
     """Save admin settings"""
     try:
         settings = request.get_json()
-        
+
         # Log the settings save attempt
         logging.info(f"Saving admin settings: {settings}")
-        
+
         # Here you would typically save to database
         # For now, we'll just return success
-        
+
         return jsonify({
             'success': True,
             'message': 'Settings saved successfully',
             'timestamp': datetime.now().isoformat()
         })
-        
+
     except Exception as e:
         logging.error(f"Error saving settings: {e}")
         return jsonify({
@@ -973,34 +974,34 @@ def api_update_admin_password():
         data = request.get_json()
         current_password = data.get('currentPassword')
         new_password = data.get('newPassword')
-        
+
         # In a real implementation, you would:
         # 1. Verify current password against stored hash
         # 2. Hash the new password
         # 3. Update the database
-        
+
         # For now, simulate password update
         logging.info(f"Admin password update requested")
-        
+
         # Basic validation
         if not current_password or not new_password:
             return jsonify({
                 'success': False,
                 'message': 'Current and new passwords are required'
             }), 400
-        
+
         if len(new_password) < 8:
             return jsonify({
                 'success': False,
                 'message': 'Password must be at least 8 characters long'
             }), 400
-        
+
         # Simulate password update success
         return jsonify({
             'success': True,
             'message': 'Admin password updated successfully'
         })
-        
+
     except Exception as e:
         logging.error(f"Error updating admin password: {e}")
         return jsonify({
@@ -1015,33 +1016,33 @@ def api_update_staff_pin():
         data = request.get_json()
         staff_id = data.get('staffId')
         new_pin = data.get('newPin')
-        
+
         # In a real implementation, you would:
         # 1. Verify staff member exists
         # 2. Hash the PIN
         # 3. Update the database
-        
+
         logging.info(f"Staff PIN update requested for {staff_id}")
-        
+
         # Basic validation
         if not staff_id or not new_pin:
             return jsonify({
                 'success': False,
                 'message': 'Staff ID and PIN are required'
             }), 400
-        
+
         if len(new_pin) != 5 or not new_pin.isdigit():
             return jsonify({
                 'success': False,
                 'message': 'PIN must be exactly 5 digits'
             }), 400
-        
+
         # Simulate PIN update success
         return jsonify({
             'success': True,
             'message': f'PIN updated successfully for {staff_id}'
         })
-        
+
     except Exception as e:
         logging.error(f"Error updating staff PIN: {e}")
         return jsonify({
@@ -1061,20 +1062,20 @@ def api_send_email():
         to = data.get('to')
         subject = data.get('subject')
         content = data.get('content')
-        
+
         # Basic validation
         if not to or not subject or not content:
             return jsonify({
                 'success': False,
                 'message': 'To, subject, and content are required'
             }), 400
-        
+
         # Use SMTP email service
         from services.smtp_email_service import SMTPEmailService
         email_service = SMTPEmailService()
-        
+
         result = email_service.send_email(to, subject, content)
-        
+
         if result['success']:
             return jsonify({
                 'success': True,
@@ -1085,7 +1086,7 @@ def api_send_email():
                 'success': False,
                 'message': result['message']
             }), 500
-        
+
     except Exception as e:
         logging.error(f"Error sending email: {e}")
         return jsonify({
@@ -1095,32 +1096,42 @@ def api_send_email():
 
 @app.route('/api/admin/email-stats')
 def api_email_stats():
-    """Get email statistics from SMTP service"""
+    """Get email statistics"""
     try:
         from services.smtp_email_service import SMTPEmailService
         email_service = SMTPEmailService()
-        
+
         stats = email_service.get_email_stats()
-        
+
         return jsonify({
             'success': True,
-            'stats': {
-                'emails_sent': stats['emails_sent'],
-                'emails_failed': stats['emails_failed'],
-                'emails_local': stats.get('emails_local', 0),
-                'success_rate': stats['success_rate'],
-                'total_emails': stats['total_emails']
-            },
-            'last_email': stats['last_email']
+            'stats': stats
         })
-        
+
     except Exception as e:
-        logging.error(f"Error fetching email stats: {e}")
+        logging.error(f"Error getting email stats: {e}")
         return jsonify({
             'success': False,
             'message': 'Unable to fetch email statistics'
         }), 500
 
+@app.route('/api/admin/test-smtp')
+def api_test_smtp():
+    """Test SMTP connection"""
+    try:
+        from services.smtp_email_service import SMTPEmailService
+        email_service = SMTPEmailService()
+
+        result = email_service.test_smtp_connection()
+
+        return jsonify(result)
+
+    except Exception as e:
+        logging.error(f"Error testing SMTP connection: {e}")
+        return jsonify({
+            'success': False,
+            'message': 'Unable to test SMTP connection'
+        }), 500
 @app.route('/api/admin/email-templates')
 def api_email_templates():
     """Get email templates"""
@@ -1151,12 +1162,12 @@ def api_email_templates():
                 'description': 'General purpose email template'
             }
         ]
-        
+
         return jsonify({
             'success': True,
             'templates': templates
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching email templates: {e}")
         return jsonify({
@@ -1170,20 +1181,20 @@ def api_email_history():
     try:
         from services.email_service import EmailService
         email_service = EmailService()
-        
+
         page = int(request.args.get('page', 1))
         limit = int(request.args.get('limit', 20))
         offset = (page - 1) * limit
-        
+
         history = email_service.get_email_history(limit=limit, offset=offset)
-        
+
         return jsonify({
             'success': True,
             'history': history,
             'page': page,
             'limit': limit
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching email history: {e}")
         return jsonify({
@@ -1197,9 +1208,9 @@ def api_send_email_campaign():
     try:
         from services.email_service import EmailService
         email_service = EmailService()
-        
+
         data = request.get_json()
-        
+
         # Validate required fields
         required_fields = ['recipients', 'subject', 'content']
         for field in required_fields:
@@ -1208,28 +1219,28 @@ def api_send_email_campaign():
                     'success': False,
                     'message': f'Missing required field: {field}'
                 }), 400
-        
+
         # Process recipients
         recipients = data.get('recipients', [])
         if isinstance(recipients, str):
             recipients = [recipients]
-        
+
         # Get subscriber segments from MailerLite
         segments = email_service.get_subscriber_segments()
-        
+
         # Calculate total recipients
         total_recipients = 0
         for recipient_group in recipients:
             total_recipients += segments.get(recipient_group, 0)
-        
+
         # Send individual emails via MailerLite
         sent_count = 0
         failed_count = 0
-        
+
         for recipient_group in recipients:
             # In production, get actual email addresses for the segment
             # For now, simulate by sending to a test email per segment
-            
+
             email_result = email_service.send_email({
                 'recipient_email': f"test-{recipient_group}@spankks.com",
                 'subject': data['subject'],
@@ -1242,7 +1253,7 @@ def api_send_email_campaign():
                     'recipient_group': recipient_group
                 }
             })
-            
+
             if email_result.get('success'):
                 sent_count += 1
                 # Log to database
@@ -1257,7 +1268,7 @@ def api_send_email_campaign():
                 })
             else:
                 failed_count += 1
-        
+
         return jsonify({
             'success': True,
             'message': f'Email campaign processed: {sent_count} sent, {failed_count} failed',
@@ -1265,7 +1276,7 @@ def api_send_email_campaign():
             'failed_count': failed_count,
             'total_recipients': total_recipients
         })
-        
+
     except Exception as e:
         logging.error(f"Error sending email campaign: {e}")
         return jsonify({
@@ -1279,14 +1290,14 @@ def api_mailerlite_groups():
     try:
         from services.email_service import EmailService
         email_service = EmailService()
-        
+
         groups = email_service.get_mailerlite_groups()
-        
+
         return jsonify({
             'success': True,
             'groups': groups
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching MailerLite groups: {e}")
         return jsonify({
@@ -1300,15 +1311,15 @@ def api_email_logs():
     try:
         from services.email_service import EmailService
         email_service = EmailService()
-        
+
         limit = int(request.args.get('limit', 50))
         logs = email_service.get_email_logs(limit=limit)
-        
+
         return jsonify({
             'success': True,
             'logs': logs
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching email logs: {e}")
         return jsonify({
@@ -1323,15 +1334,15 @@ def api_services():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         active_only = request.args.get('active_only', 'false').lower() == 'true'
         services = service_mgmt.get_all_services(active_only=active_only)
-        
+
         return jsonify({
             'success': True,
             'services': services
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching services: {e}")
         return jsonify({
@@ -1345,9 +1356,9 @@ def api_create_service():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         data = request.get_json()
-        
+
         # Validate required fields
         required_fields = ['name', 'category', 'base_price', 'unit']
         for field in required_fields:
@@ -1356,14 +1367,14 @@ def api_create_service():
                     'success': False,
                     'message': f'Missing required field: {field}'
                 }), 400
-        
+
         result = service_mgmt.create_service(data)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error creating service: {e}")
         return jsonify({
@@ -1377,15 +1388,15 @@ def api_update_service(service_id):
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         data = request.get_json()
         result = service_mgmt.update_service(service_id, data)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error updating service: {e}")
         return jsonify({
@@ -1399,14 +1410,14 @@ def api_delete_service(service_id):
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         result = service_mgmt.delete_service(service_id)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error deleting service: {e}")
         return jsonify({
@@ -1420,14 +1431,14 @@ def api_service_categories():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         categories = service_mgmt.get_service_categories()
-        
+
         return jsonify({
             'success': True,
             'categories': categories
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching service categories: {e}")
         return jsonify({
@@ -1441,14 +1452,14 @@ def api_service_statistics():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         stats = service_mgmt.get_service_statistics()
-        
+
         return jsonify({
             'success': True,
             'statistics': stats
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching service statistics: {e}")
         return jsonify({
@@ -1462,28 +1473,28 @@ def api_import_services():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         if 'csv_file' not in request.files:
             return jsonify({
                 'success': False,
                 'message': 'No CSV file provided'
             }), 400
-        
+
         csv_file = request.files['csv_file']
         if csv_file.filename == '':
             return jsonify({
                 'success': False,
                 'message': 'No file selected'
             }), 400
-        
+
         csv_data = csv_file.read().decode('utf-8')
         result = service_mgmt.bulk_import_services(csv_data)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error importing services: {e}")
         return jsonify({
@@ -1497,9 +1508,9 @@ def api_export_services():
     try:
         from services.service_management_service import ServiceManagementService
         service_mgmt = ServiceManagementService()
-        
+
         csv_data = service_mgmt.export_services_csv()
-        
+
         from flask import Response
         return Response(
             csv_data,
@@ -1508,7 +1519,7 @@ def api_export_services():
                 'Content-Disposition': 'attachment; filename=spankks_services.csv'
             }
         )
-        
+
     except Exception as e:
         logging.error(f"Error exporting services: {e}")
         return jsonify({
@@ -1523,14 +1534,14 @@ def api_notification_statistics():
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         stats = notification_service.get_notification_statistics()
-        
+
         return jsonify({
             'success': True,
             'statistics': stats
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching notification statistics: {e}")
         return jsonify({
@@ -1544,14 +1555,14 @@ def api_notification_settings():
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         settings = notification_service.get_notification_settings()
-        
+
         return jsonify({
             'success': True,
             'settings': settings
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching notification settings: {e}")
         return jsonify({
@@ -1565,15 +1576,15 @@ def api_update_notification_setting(setting_id):
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         data = request.get_json()
         result = notification_service.update_notification_setting(setting_id, data)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error updating notification setting: {e}")
         return jsonify({
@@ -1587,14 +1598,14 @@ def api_notification_templates():
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         templates = notification_service.get_notification_templates()
-        
+
         return jsonify({
             'success': True,
             'templates': templates
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching notification templates: {e}")
         return jsonify({
@@ -1608,9 +1619,9 @@ def api_send_test_notification():
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         data = request.get_json()
-        
+
         # Validate required fields
         required_fields = ['recipient', 'type', 'channel', 'body']
         for field in required_fields:
@@ -1619,14 +1630,14 @@ def api_send_test_notification():
                     'success': False,
                     'message': f'Missing required field: {field}'
                 }), 400
-        
+
         result = notification_service.send_test_notification(data)
-        
+
         if result['success']:
             return jsonify(result)
         else:
             return jsonify(result), 400
-            
+
     except Exception as e:
         logging.error(f"Error sending test notification: {e}")
         return jsonify({
@@ -1640,17 +1651,17 @@ def api_notification_logs():
     try:
         from services.notification_service import NotificationService
         notification_service = NotificationService()
-        
+
         limit = int(request.args.get('limit', 50))
         offset = int(request.args.get('offset', 0))
-        
+
         logs = notification_service.get_notification_logs(limit=limit, offset=offset)
-        
+
         return jsonify({
             'success': True,
             'logs': logs
         })
-        
+
     except Exception as e:
         logging.error(f"Error fetching notification logs: {e}")
         return jsonify({
@@ -1670,14 +1681,14 @@ def admin_quote_builder():
                 ORDER BY name
             """))
             clients = [dict(row._mapping) for row in result]
-            
+
             # Get service types
             result = conn.execute(db.text("""
                 SELECT DISTINCT name as service_type FROM service_types
                 ORDER BY name
             """))
             services = [dict(row._mapping) for row in result]
-            
+
             # Add fallback services if none exist
             if not services:
                 services = [
@@ -1689,7 +1700,7 @@ def admin_quote_builder():
                     {'service_type': 'Painting'},
                     {'service_type': 'Custom Service'}
                 ]
-        
+
         return render_template('admin/sections/quote_builder_section.html',
                              clients=clients,
                              services=services)
@@ -1704,7 +1715,7 @@ def admin_invoices():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get invoice data with proper column names
@@ -1725,7 +1736,7 @@ def admin_invoices():
             except Exception as invoice_error:
                 logging.error(f"Invoice query error: {invoice_error}")
                 invoices = []
-            
+
             # Get payment data with proper column handling
             try:
                 result = conn.execute(db.text("""
@@ -1733,13 +1744,14 @@ def admin_invoices():
                            COALESCE(i.invoice_id, '') as invoice_number
                     FROM payments p
                     LEFT JOIN invoices i ON p.invoice_id = i.invoice_id
+                    ```python
                     ORDER BY p.payment_date DESC
                 """))
                 payments = [dict(row._mapping) for row in result]
             except Exception as payment_error:
                 logging.error(f"Payment query error: {payment_error}")
                 payments = []
-        
+
         return render_template('admin/sections/invoice_payment_section.html',
                              invoices=invoices,
                              payments=payments)
@@ -1758,7 +1770,7 @@ def admin_calendar():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         with db.engine.connect() as conn:
             # Get scheduled jobs for calendar
@@ -1771,7 +1783,7 @@ def admin_calendar():
                 ORDER BY j.scheduled_date
             """))
             calendar_events = [dict(row._mapping) for row in calendar_result]
-        
+
         return render_template('admin/sections/calendar_section.html', 
                              events=calendar_events)
     except Exception as e:
@@ -1826,7 +1838,7 @@ def api_csv_stats():
             quotes_count = conn.execute(db.text("SELECT COUNT(*) FROM quotes")).scalar() or 0
             invoices_count = conn.execute(db.text("SELECT COUNT(*) FROM invoices")).scalar() or 0
             clients_count = conn.execute(db.text("SELECT COUNT(*) FROM clients")).scalar() or 0
-            
+
             return jsonify({
                 'contacts': contacts_count,
                 'quotes': quotes_count,
@@ -1924,24 +1936,24 @@ def api_client_details(client_id):
                 SELECT * FROM clients WHERE client_id = :client_id
             """), {'client_id': client_id})
             client = client_result.first()
-            
+
             if not client:
                 return jsonify({'error': 'Client not found'}), 404
-            
+
             # Get client jobs
             jobs_result = conn.execute(db.text("""
                 SELECT * FROM jobs WHERE client_id = :client_id
                 ORDER BY timestamp_created DESC
             """), {'client_id': client_id})
             jobs = [dict(row._mapping) for row in jobs_result]
-            
+
             # Get client quotes
             quotes_result = conn.execute(db.text("""
                 SELECT * FROM quotes WHERE client_id = :client_id
                 ORDER BY created_at DESC
             """), {'client_id': client_id})
             quotes = [dict(row._mapping) for row in quotes_result]
-            
+
             return jsonify({
                 'client': dict(client._mapping),
                 'jobs': jobs,

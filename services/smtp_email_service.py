@@ -26,24 +26,70 @@ class SMTPEmailService:
         logging.info(f"SMTP Email Service initialized with {self.email_address} via {self.smtp_server}:{self.smtp_port}")
         
     def send_email(self, to_email, subject, content, html_content=None, attachments=None):
-        """Send email via Mail.com SMTP - temporarily storing locally until credentials verified"""
+        """Send email via Mail.com SMTP with proper authentication"""
         try:
-            # For now, store emails locally since SMTP credentials need verification
-            logging.info(f"Storing email locally for {to_email} - Subject: {subject}")
-            self._store_email_history(to_email, subject, content, "sent_local", "Stored locally - SMTP credentials need verification")
+            # Create the email message
+            msg = MIMEMultipart('alternative')
+            msg['From'] = f"{self.company_name} <{self.email_address}>"
+            msg['To'] = to_email
+            msg['Subject'] = subject
             
-            return {
-                'success': True,
-                'message': 'Email stored locally (SMTP setup pending)',
-                'timestamp': datetime.now().isoformat()
-            }
+            # Add text content
+            text_part = MIMEText(content, 'plain')
+            msg.attach(text_part)
+            
+            # Add HTML content if provided
+            if html_content:
+                html_part = MIMEText(html_content, 'html')
+                msg.attach(html_part)
+            
+            # Add attachments if provided
+            if attachments:
+                for attachment_path in attachments:
+                    if os.path.exists(attachment_path):
+                        self._add_attachment(msg, attachment_path)
+            
+            # Try to send via SMTP
+            try:
+                with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+                    server.starttls()  # Enable TLS encryption
+                    server.login(self.email_address, self.password)
+                    server.send_message(msg)
+                
+                logging.info(f"Email sent successfully to {to_email} via SMTP")
+                self._store_email_history(to_email, subject, content, "sent", "Successfully sent via SMTP")
+                
+                return {
+                    'success': True,
+                    'message': 'Email sent successfully via SMTP',
+                    'timestamp': datetime.now().isoformat()
+                }
+                
+            except smtplib.SMTPAuthenticationError as e:
+                logging.error(f"SMTP Authentication failed: {e}")
+                # Fall back to local storage with specific error
+                self._store_email_history(to_email, subject, content, "failed_auth", f"SMTP Auth failed: {str(e)}")
+                return {
+                    'success': False,
+                    'message': f'SMTP Authentication failed. Please check email credentials: {str(e)}',
+                    'timestamp': datetime.now().isoformat()
+                }
+                
+            except smtplib.SMTPException as e:
+                logging.error(f"SMTP error: {e}")
+                self._store_email_history(to_email, subject, content, "failed_smtp", f"SMTP error: {str(e)}")
+                return {
+                    'success': False,
+                    'message': f'SMTP error: {str(e)}',
+                    'timestamp': datetime.now().isoformat()
+                }
             
         except Exception as e:
-            logging.error(f"Error storing email for {to_email}: {e}")
+            logging.error(f"Error sending email to {to_email}: {e}")
             self._store_email_history(to_email, subject, content, "failed", str(e))
             return {
                 'success': False,
-                'message': f'Failed to store email: {str(e)}',
+                'message': f'Failed to send email: {str(e)}',
                 'timestamp': datetime.now().isoformat()
             }
     
@@ -204,7 +250,7 @@ Email: spankks@contractor.net"""
         return self.send_email(client_email, subject, content)
     
     def send_test_email(self, to_email, message="This is a test email from SPANKKS Construction admin portal."):
-        """Send test email with fallback to mock mode if SMTP fails"""
+        """Send test email with full SMTP functionality"""
         subject = "SPANKKS Construction - Test Email"
         
         content = f"""Hello!
@@ -220,14 +266,37 @@ SPANKKS Construction Team
 Phone: (808) 778-9132
 Email: spankks@contractor.net"""
 
-        # For now, store emails locally since SMTP credentials need verification
-        logging.info(f"Storing email locally for testing: {to_email}")
-        self._store_email_history(to_email, subject, content, "sent_local", "Stored locally - SMTP setup pending")
-        return {
-            'success': True,
-            'message': 'Email stored locally (SMTP setup pending)',
-            'timestamp': datetime.now().isoformat()
-        }
+        html_content = f"""
+        <html>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                <h2 style="color: #2c5282;">SPANKKS Construction</h2>
+                <h3 style="color: #4a5568;">Test Email</h3>
+                
+                <p>Hello!</p>
+                
+                <p>{message}</p>
+                
+                <p>This email was sent via our direct SMTP system using <strong>spankks@contractor.net</strong>.</p>
+                
+                <p>If you received this email, our notification system is working properly.</p>
+                
+                <div style="margin: 30px 0; padding: 15px; background-color: #f7fafc; border-radius: 5px;">
+                    <strong>Contact Information:</strong><br>
+                    Phone: (808) 778-9132<br>
+                    Email: spankks@contractor.net
+                </div>
+                
+                <p style="margin-top: 30px;">
+                    Best regards,<br>
+                    <strong>SPANKKS Construction Team</strong>
+                </p>
+            </div>
+        </body>
+        </html>
+        """
+
+        return self.send_email(to_email, subject, content, html_content)
     
     def _add_attachment(self, msg, attachment_path):
         """Add file attachment to email"""
@@ -295,21 +364,70 @@ Email: spankks@contractor.net"""
             logging.error(f"Error reading email history: {e}")
             return []
     
+    def test_smtp_connection(self):
+        """Test SMTP connection and authentication"""
+        try:
+            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+                server.starttls()
+                server.login(self.email_address, self.password)
+                
+            return {
+                'success': True,
+                'message': 'SMTP connection successful',
+                'server': self.smtp_server,
+                'port': self.smtp_port,
+                'email': self.email_address
+            }
+            
+        except smtplib.SMTPAuthenticationError as e:
+            return {
+                'success': False,
+                'message': f'Authentication failed: {str(e)}',
+                'error_type': 'auth',
+                'server': self.smtp_server,
+                'port': self.smtp_port,
+                'email': self.email_address
+            }
+            
+        except smtplib.SMTPException as e:
+            return {
+                'success': False,
+                'message': f'SMTP error: {str(e)}',
+                'error_type': 'smtp',
+                'server': self.smtp_server,
+                'port': self.smtp_port
+            }
+            
+        except Exception as e:
+            return {
+                'success': False,
+                'message': f'Connection error: {str(e)}',
+                'error_type': 'connection',
+                'server': self.smtp_server,
+                'port': self.smtp_port
+            }
+
     def get_email_stats(self):
         """Get email statistics"""
         try:
             history = self.get_email_history(1000)
-            total_sent = len([h for h in history if h['status'] in ['sent', 'sent_local']])
-            total_failed = len([h for h in history if h['status'] == 'failed'])
+            total_sent = len([h for h in history if h['status'] == 'sent'])
+            total_failed = len([h for h in history if h['status'].startswith('failed')])
             total_local = len([h for h in history if h['status'] == 'sent_local'])
+            total_auth_failed = len([h for h in history if h['status'] == 'failed_auth'])
+            
+            # Test current SMTP connection
+            smtp_status = self.test_smtp_connection()
             
             return {
                 'total_emails': len(history),
                 'emails_sent': total_sent,
                 'emails_failed': total_failed,
                 'emails_local': total_local,
+                'auth_failures': total_auth_failed,
                 'success_rate': round((total_sent / len(history) * 100), 2) if history else 0,
-                'last_email': history[-1] if history else None
+                'last_email': history[-1] if history else None,
+                'smtp_status': smtp_status
             }
         except Exception as e:
             logging.error(f"Error getting email stats: {e}")
@@ -318,6 +436,8 @@ Email: spankks@contractor.net"""
                 'emails_sent': 0,
                 'emails_failed': 0,
                 'emails_local': 0,
+                'auth_failures': 0,
                 'success_rate': 0,
-                'last_email': None
+                'last_email': None,
+                'smtp_status': {'success': False, 'message': 'Unable to test connection'}
             }

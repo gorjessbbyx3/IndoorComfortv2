@@ -59,6 +59,32 @@ Email: spankks@contractor.net</textarea>
         </div>
     </div>
 
+    <!-- SMTP Connection Status -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-server me-2"></i>SMTP Connection Status
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="smtpStatus" class="mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="spinner-border spinner-border-sm me-2" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <span>Testing SMTP connection...</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline-info" onclick="testSmtpConnection()">
+                        <i class="fas fa-plug me-2"></i>Test Connection
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Email Statistics -->
     <div class="row">
         <div class="col-lg-3 col-md-6 mb-3">
@@ -131,22 +157,78 @@ function loadEmailStats() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            document.getElementById('emailsSent').textContent = data.stats.emails_sent;
-            document.getElementById('successRate').textContent = data.stats.success_rate + '%';
-            document.getElementById('totalEmails').textContent = data.stats.total_emails;
-            document.getElementById('emailsLocal').textContent = data.stats.emails_local || 0;
+            updateEmailStatsDisplay(data.stats);
+            updateSmtpStatus(data.stats.smtp_status);
         }
     })
-    .catch(error => console.error('Error loading stats:', error));
+    .catch(error => {
+        console.error('Error loading email stats:', error);
+    });
+}
+
+function testSmtpConnection() {
+    const statusDiv = document.getElementById('smtpStatus');
+    statusDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm me-2" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <span>Testing SMTP connection...</span>
+        </div>
+    `;
+
+    fetch('/api/admin/test-smtp')
+    .then(response => response.json())
+    .then(data => {
+        updateSmtpStatus(data);
+    })
+    .catch(error => {
+        console.error('Error testing SMTP:', error);
+        updateSmtpStatus({
+            success: false,
+            message: 'Error testing connection',
+            error_type: 'network'
+        });
+    });
+}
+
+function updateSmtpStatus(status) {
+    const statusDiv = document.getElementById('smtpStatus');
+
+    if (status.success) {
+        statusDiv.innerHTML = `
+            <div class="alert alert-success mb-0">
+                <i class="fas fa-check-circle me-2"></i>
+                <strong>Connected:</strong> ${status.message}
+                <br><small>Server: ${status.server}:${status.port} | Email: ${status.email}</small>
+            </div>
+        `;
+    } else {
+        let alertClass = 'alert-danger';
+        let icon = 'fas fa-times-circle';
+
+        if (status.error_type === 'auth') {
+            alertClass = 'alert-warning';
+            icon = 'fas fa-exclamation-triangle';
+        }
+
+        statusDiv.innerHTML = `
+            <div class="alert ${alertClass} mb-0">
+                <i class="${icon} me-2"></i>
+                <strong>Connection Failed:</strong> ${status.message}
+                ${status.server ? `<br><small>Server: ${status.server}:${status.port || 'N/A'}</small>` : ''}
+            </div>
+        `;
+    }
 }
 
 document.getElementById('testEmailForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     const to = document.getElementById('testEmailTo').value;
     const subject = document.getElementById('testEmailSubject').value;
     const content = document.getElementById('testEmailContent').value;
-    
+
     fetch('/api/admin/send-email', {
         method: 'POST',
         headers: {
@@ -174,6 +256,10 @@ document.getElementById('testEmailForm').addEventListener('submit', function(e) 
 });
 
 // Load stats on page load
-document.addEventListener('DOMContentLoaded', loadEmailStats);
+document.addEventListener('DOMContentLoaded', function() {
+    loadEmailStats();
+    loadEmailHistory();
+    testSmtpConnection(); // Test SMTP connection on page load
+});
 </script>
 {% endblock %}
