@@ -21,36 +21,13 @@ except ImportError:
         def __init__(self, **kwargs):
             pass
 
-# Initialize services with minimal dependencies
+# Initialize database service for authentic data only
 try:
-    from services.storage_service import StorageService
-    storage_service = StorageService()
-    logging.info("Storage service initialized")
+    from services.database_service import database_service
+    logging.info("Database service initialized")
 except ImportError:
-    storage_service = None
-    logging.warning("Storage service not available")
-
-# Initialize services with proper fallback handling
-reminder_service = None
-real_time_scheduler = None
-job_tracking_service = None
-financial_reporting_service = None
-mailerlite_service = None
-inventory_service = None
-medium_priority_service = None
-checklist_service = None
-notification_service = None
-unified_scheduler = None
-
-# Initialize handyman storage
-try:
-    handyman_storage = HandymanStorage()
-except:
-    handyman_storage = None
-    logging.warning("HandymanStorage not available")
-
-# Set file storage
-file_storage = storage_service
+    database_service = None
+    logging.warning("Database service not available")
 
 logging.info("All services initialized successfully")
 

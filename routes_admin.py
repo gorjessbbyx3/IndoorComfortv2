@@ -13,7 +13,7 @@ def admin_inbox():
     """Inbox page for notifications"""
     if not session.get('admin_logged_in'):
         return redirect('/admin/login')
-    return render_template('admin/inbox.html')
+    return render_template('admin/inbox_clean.html')
 
 @admin_bp.route('/staff')
 def admin_staff():

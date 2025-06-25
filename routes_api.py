@@ -51,14 +51,11 @@ def api_toggle_staff_status(staff_id):
 # Service Management API endpoints
 @app.route('/api/service-types', methods=['GET'])
 def api_get_service_types():
-    """Get all service types"""
+    """Get all service types from PostgreSQL"""
     try:
-        from services.storage_service import StorageService
-        storage = StorageService()
-        service_types = storage.load_data('service_types.json')
-        if service_types is None:
-            service_types = []
-        return jsonify(service_types)
+        from services.database_service import database_service
+        services = database_service.get_all_services()
+        return jsonify(services)
     except Exception as e:
         logging.error(f"Error loading service types: {e}")
         return jsonify([])
@@ -409,11 +406,16 @@ def api_health_check():
 
 @app.route('/api/notifications', methods=['GET'])
 def api_get_notifications():
-    """Get all notifications"""
+    """Get all notifications from PostgreSQL database"""
     try:
-        from services.storage_service import StorageService
-        storage = StorageService()
-        notifications = storage.load_data('system_notifications.json') or []
+        from services.database_service import database_service
+        
+        import psycopg2.extras
+        with database_service.get_connection() as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                cur.execute("SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50")
+                notifications = [dict(row) for row in cur.fetchall()]
+        
         return jsonify({'success': True, 'notifications': notifications})
     except Exception as e:
         logging.error(f"Error loading notifications: {e}")
@@ -481,11 +483,10 @@ def api_update_job_status(job_id):
 
 @app.route('/api/admin/clients/list', methods=['GET'])
 def api_get_clients_list():
-    """Get list of clients for dropdowns"""
+    """Get list of clients for dropdowns from PostgreSQL"""
     try:
-        from services.storage_service import StorageService
-        storage = StorageService()
-        contacts = storage.get_all_contacts()
+        from services.database_service import database_service
+        contacts = database_service.get_all_clients()
         
         clients = [{'client_id': c.get('id'), 'name': c.get('name')} for c in contacts]
         return jsonify(clients)
