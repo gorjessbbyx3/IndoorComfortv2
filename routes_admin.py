@@ -1055,17 +1055,6 @@ def api_update_staff_pin():
 # Service management route moved to avoid conflicts
 
 @app.route('/api/admin/send-email', methods=['POST'])
-def api_send_email():
-    """Send email via direct SMTP"""
-    try:
-        data = request.get_json()
-        to = data.get('to')
-        subject = data.get('subject')
-        content = data.get('content')
-
-        # Basic validation
-        if not to or not subject or not content:
-            return jsonify({
                 'success': False,
                 'message': 'To, subject, and content are required'
             }), 400
@@ -1095,15 +1084,6 @@ def api_send_email():
         }), 500
 
 @app.route('/api/admin/email-stats')
-def api_email_stats():
-    """Get email statistics"""
-    try:
-        from services.smtp_email_service import SMTPEmailService
-        email_service = SMTPEmailService()
-
-        stats = email_service.get_email_stats()
-
-        return jsonify({
             'success': True,
             'stats': stats
         })
@@ -1116,15 +1096,6 @@ def api_email_stats():
         }), 500
 
 @app.route('/api/admin/test-smtp')
-def api_test_smtp():
-    """Test SMTP connection"""
-    try:
-        from services.smtp_email_service import SMTPEmailService
-        email_service = SMTPEmailService()
-
-        result = email_service.test_smtp_connection()
-
-        return jsonify(result)
 
     except Exception as e:
         logging.error(f"Error testing SMTP connection: {e}")
@@ -1203,19 +1174,6 @@ def api_email_history():
         }), 500
 
 @app.route('/api/admin/send-email-campaign', methods=['POST'])
-def api_send_email_campaign():
-    """Send email campaign via MailerLite"""
-    try:
-        from services.email_service import EmailService
-        email_service = EmailService()
-
-        data = request.get_json()
-
-        # Validate required fields
-        required_fields = ['recipients', 'subject', 'content']
-        for field in required_fields:
-            if not data.get(field):
-                return jsonify({
                     'success': False,
                     'message': f'Missing required field: {field}'
                 }), 400
