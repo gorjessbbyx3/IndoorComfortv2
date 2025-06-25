@@ -15,47 +15,7 @@ def admin_inbox():
         return redirect('/admin/login')
     return render_template('admin/inbox.html')
 
-@admin_bp.route('/admin/crm')
-def admin_crm():
-    """Customer CRM page"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/crm.html')
 
-@admin_bp.route('/admin/jobs')
-def admin_jobs():
-    """Job management page"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/jobs.html')
-
-@admin_bp.route('/admin/financial')
-def admin_financial():
-    """Financial reports page"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/financial.html')
-
-@admin_bp.route('/admin/analytics')
-def admin_analytics():
-    """Analytics dashboard"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/analytics.html')
-
-@admin_bp.route('/admin/quotes')
-def admin_quotes():
-    """Quote management page"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/quotes.html')
-
-@admin_bp.route('/admin/settings')
-def admin_settings():
-    """Admin settings page"""
-    if not session.get('admin_logged_in'):
-        return redirect('/admin/login')
-    return render_template('admin/settings.html')
 
 @admin_bp.route('/sections/<section_name>')
 def admin_section(section_name):
