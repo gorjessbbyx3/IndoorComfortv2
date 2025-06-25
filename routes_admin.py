@@ -667,9 +667,41 @@ def admin_quotes():
         flash('Error loading quotes data', 'error')
         return redirect('/admin-home')
 
+@app.route('/admin/checklists')
+def admin_checklists():
+    """Job checklists management page"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
+    try:
+        return render_template('admin/sections/checklists_section.html')
+    except Exception as e:
+        logging.error(f"Checklists page error: {e}")
+        flash('Error loading checklists page', 'error')
+        return redirect('/admin-home')
+
+@app.route('/admin/photos')
+def admin_photos():
+    """Photo management page"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
+    try:
+        return render_template('admin/sections/photos_section.html')
+    except Exception as e:
+        logging.error(f"Photos page error: {e}")
+        flash('Error loading photos page', 'error')
+        return redirect('/admin-home')
+
 @app.route('/admin/analytics')
 def admin_analytics():
     """Business analytics dashboard with authentic data"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         
         # Get analytics data with fallback handling
@@ -1635,6 +1667,10 @@ def admin_quote_builder():
 @app.route('/admin/invoices')
 def admin_invoices():
     """Invoice management page"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get invoice data with proper column names
@@ -1685,6 +1721,10 @@ def admin_invoices():
 @app.route('/admin/calendar')
 def admin_calendar():
     """Calendar and scheduling page"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get scheduled jobs for calendar

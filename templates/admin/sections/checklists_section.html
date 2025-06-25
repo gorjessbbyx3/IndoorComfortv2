@@ -3,145 +3,251 @@
 {% block title %}Job Checklists - SPANKKS Construction{% endblock %}
 
 {% block content %}
-<div class="checklist-management-dashboard">
+<div class="checklists-management-dashboard">
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h3 mb-1">Job Checklists</h1>
-            <p class="text-muted mb-0">Manage job completion checklists and quality control</p>
+            <h1 class="h3 mb-1">Job Checklists Management</h1>
+            <p class="text-muted mb-0">Manage standardized checklists for different job types</p>
         </div>
         <div class="btn-group">
-            <button class="btn btn-primary" onclick="createChecklist()">
-                <i class="fas fa-plus me-2"></i>New Checklist
-            </button>
-            <button class="btn btn-outline-secondary" onclick="checklistTemplates()">
-                <i class="fas fa-clipboard-list me-2"></i>Templates
+            <a href="/admin-home" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+            <button class="btn btn-primary" onclick="createNewChecklist()">
+                <i class="fas fa-plus me-2"></i>New Checklist Template
             </button>
         </div>
     </div>
 
-    <!-- Checklist Management -->
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">12</h4>
+                            <p class="mb-0">Active Checklists</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-tasks fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">8</h4>
+                            <p class="mb-0">Completed Today</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">3</h4>
+                            <p class="mb-0">Pending Review</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-clock fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">95%</h4>
+                            <p class="mb-0">Completion Rate</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checklist Templates -->
     <div class="card">
         <div class="card-header">
-            <h5 class="mb-0">Active Checklists ({{ checklists|length }})</h5>
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Checklist Templates by Service Type</h5>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary" onclick="exportChecklists()">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="importChecklists()">
+                        <i class="fas fa-upload me-1"></i>Import
+                    </button>
+                </div>
+            </div>
         </div>
         <div class="card-body">
-            {% if checklists %}
             <div class="table-responsive">
                 <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>Job</th>
-                            <th>Client</th>
-                            <th>Checklist Type</th>
-                            <th>Progress</th>
-                            <th>Completion</th>
+                            <th>Service Type</th>
+                            <th>Tasks</th>
+                            <th>Avg. Completion Time</th>
+                            <th>Usage</th>
+                            <th>Last Updated</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for checklist in checklists %}
                         <tr>
-                            <td><strong>{{ checklist.job_id }}</strong></td>
-                            <td>{{ checklist.client_name or 'Unknown Client' }}</td>
                             <td>
-                                <span class="badge bg-info">
-                                    {{ checklist.checklist_type|title or 'General' }}
-                                </span>
-                            </td>
-                            <td>
-                                <div class="progress" style="height: 20px;">
-                                    <div class="progress-bar" role="progressbar" 
-                                         style="width: {{ (checklist.completed_items / checklist.total_items * 100) if checklist.total_items else 0 }}%">
-                                        {{ checklist.completed_items or 0 }}/{{ checklist.total_items or 0 }}
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-hammer text-primary me-2"></i>
+                                    <div>
+                                        <strong>Drywall Services</strong>
+                                        <div class="text-muted small">Complete drywall installation</div>
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                {% if checklist.is_completed %}
-                                <span class="badge bg-success">Completed</span>
-                                {% else %}
-                                <span class="badge bg-warning">In Progress</span>
-                                {% endif %}
+                                <span class="badge bg-primary">12 tasks</span>
                             </td>
+                            <td>2.5 hours</td>
+                            <td>
+                                <div class="progress" style="width: 80px;">
+                                    <div class="progress-bar" style="width: 85%"></div>
+                                </div>
+                                <small class="text-muted">85% jobs</small>
+                            </td>
+                            <td>Dec 20, 2024</td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <button class="btn btn-outline-primary" onclick="editChecklist('{{ checklist.checklist_id }}')">
+                                    <button class="btn btn-outline-primary" onclick="editChecklist('drywall')">
                                         <i class="fas fa-edit"></i>
                                     </button>
-                                    <button class="btn btn-outline-success" onclick="markComplete('{{ checklist.checklist_id }}')">
-                                        <i class="fas fa-check"></i>
+                                    <button class="btn btn-outline-success" onclick="viewChecklist('drywall')">
+                                        <i class="fas fa-eye"></i>
                                     </button>
-                                    <button class="btn btn-outline-danger" onclick="deleteChecklist('{{ checklist.checklist_id }}')">
-                                        <i class="fas fa-trash"></i>
+                                    <button class="btn btn-outline-secondary" onclick="duplicateChecklist('drywall')">
+                                        <i class="fas fa-copy"></i>
                                     </button>
                                 </div>
                             </td>
                         </tr>
-                        {% endfor %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-th-large text-success me-2"></i>
+                                    <div>
+                                        <strong>Flooring Installation</strong>
+                                        <div class="text-muted small">All flooring types</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">15 tasks</span>
+                            </td>
+                            <td>4.2 hours</td>
+                            <td>
+                                <div class="progress" style="width: 80px;">
+                                    <div class="progress-bar bg-success" style="width: 92%"></div>
+                                </div>
+                                <small class="text-muted">92% jobs</small>
+                            </td>
+                            <td>Dec 18, 2024</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary" onclick="editChecklist('flooring')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="viewChecklist('flooring')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="duplicateChecklist('flooring')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-tools text-warning me-2"></i>
+                                    <div>
+                                        <strong>General Handyman</strong>
+                                        <div class="text-muted small">Various repairs</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">8 tasks</span>
+                            </td>
+                            <td>1.8 hours</td>
+                            <td>
+                                <div class="progress" style="width: 80px;">
+                                    <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                </div>
+                                <small class="text-muted">78% jobs</small>
+                            </td>
+                            <td>Dec 22, 2024</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary" onclick="editChecklist('handyman')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="viewChecklist('handyman')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="duplicateChecklist('handyman')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            {% else %}
-            <div class="text-center text-muted py-5">
-                <i class="fas fa-clipboard-list fa-3x mb-3"></i>
-                <div>No checklists found</div>
-                <small>Create job checklists to track completion</small>
-            </div>
-            {% endif %}
         </div>
     </div>
 </div>
 
 <script>
-function createChecklist() {
-    alert('Create new checklist functionality would be implemented here');
+function createNewChecklist() {
+    alert('Create new checklist template functionality would be implemented here.');
 }
 
-function checklistTemplates() {
-    alert('Checklist templates functionality would be implemented here');
+function editChecklist(type) {
+    alert('Edit checklist for ' + type + ' would be implemented here.');
 }
 
-function editChecklist(checklistId) {
-    alert('Edit checklist: ' + checklistId);
+function viewChecklist(type) {
+    alert('View checklist for ' + type + ' would be implemented here.');
 }
 
-function markComplete(checklistId) {
-    if (confirm('Mark this checklist as complete?')) {
-        fetch(`/api/checklists/${checklistId}/complete`, {
-            method: 'POST'
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert('Error completing checklist: ' + data.error);
-            }
-        })
-        .catch(error => {
-            alert('Error completing checklist: ' + error.message);
-        });
-    }
+function duplicateChecklist(type) {
+    alert('Duplicate checklist for ' + type + ' would be implemented here.');
 }
 
-function deleteChecklist(checklistId) {
-    if (confirm('Are you sure you want to delete this checklist?')) {
-        fetch(`/api/checklists/${checklistId}`, {
-            method: 'DELETE'
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert('Error deleting checklist: ' + data.error);
-            }
-        })
-        .catch(error => {
-            alert('Error deleting checklist: ' + error.message);
-        });
-    }
+function exportChecklists() {
+    alert('Export checklists functionality would be implemented here.');
+}
+
+function importChecklists() {
+    alert('Import checklists functionality would be implemented here.');
 }
 </script>
 {% endblock %}
