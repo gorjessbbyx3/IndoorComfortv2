@@ -57,7 +57,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0">2</h4>
+                            <h4 class="mb-0" id="staffAvailableCount">0</h4>
                             <p class="mb-0">Staff Available</p>
                         </div>
                         <div class="align-self-center">
@@ -165,31 +165,11 @@
                     <h5 class="mb-0">Staff Availability</h5>
                 </div>
                 <div class="card-body">
-                    <div class="staff-availability mb-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <h6 class="mb-1">John Spank</h6>
-                                <small class="text-muted">Owner/Lead Contractor</small>
-                            </div>
-                            <span class="badge bg-warning">Busy</span>
+                    <div id="staffAvailabilityList">
+                        <div class="text-center py-4">
+                            <i class="fas fa-spinner fa-spin fa-2x text-muted mb-3"></i>
+                            <p class="text-muted">Loading staff availability...</p>
                         </div>
-                        <div class="progress mt-2" style="height: 8px;">
-                            <div class="progress-bar bg-warning" style="width: 85%"></div>
-                        </div>
-                        <small class="text-muted">85% booked today</small>
-                    </div>
-                    <div class="staff-availability mb-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <h6 class="mb-1">Maria Spank</h6>
-                                <small class="text-muted">Co-Owner/Admin</small>
-                            </div>
-                            <span class="badge bg-success">Available</span>
-                        </div>
-                        <div class="progress mt-2" style="height: 8px;">
-                            <div class="progress-bar bg-success" style="width: 45%"></div>
-                        </div>
-                        <small class="text-muted">45% booked today</small>
                     </div>
                     <div class="text-center mt-3">
                         <button class="btn btn-outline-primary btn-sm" onclick="manageStaffSchedule()">
@@ -224,8 +204,10 @@
 </style>
 
 <script>
-// Initialize FullCalendar
+// Initialize FullCalendar and load staff data
 document.addEventListener('DOMContentLoaded', function() {
+    loadStaffAvailability();
+    
     var calendarEl = document.getElementById('calendar');
     
     var calendar = new FullCalendar.Calendar(calendarEl, {
@@ -316,8 +298,101 @@ function goToToday() {
     }
 }
 
+function loadStaffAvailability() {
+    fetch('/api/staff/all')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.staff) {
+                updateStaffAvailability(data.staff);
+                updateStaffAvailableCount(data.staff);
+            } else {
+                showNoStaffMessage();
+            }
+        })
+        .catch(error => {
+            console.error('Error loading staff:', error);
+            showNoStaffMessage();
+        });
+}
+
+function updateStaffAvailability(staff) {
+    const container = document.getElementById('staffAvailabilityList');
+    
+    if (!staff || staff.length === 0) {
+        showNoStaffMessage();
+        return;
+    }
+    
+    container.innerHTML = staff.map(member => {
+        const statusBadge = getStatusBadge(member.current_status || 'available');
+        const utilizationPercent = calculateUtilization(member);
+        
+        return `
+            <div class="staff-availability mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">${member.name || 'Unknown'}</h6>
+                        <small class="text-muted">${member.role || 'Staff Member'}</small>
+                    </div>
+                    ${statusBadge}
+                </div>
+                <div class="progress mt-2" style="height: 8px;">
+                    <div class="progress-bar ${getProgressBarClass(utilizationPercent)}" style="width: ${utilizationPercent}%"></div>
+                </div>
+                <small class="text-muted">${utilizationPercent}% booked today (${member.today_hours || 0} hours)</small>
+            </div>
+        `;
+    }).join('');
+}
+
+function updateStaffAvailableCount(staff) {
+    const availableCount = staff.filter(member => 
+        (member.current_status || 'available') === 'available'
+    ).length;
+    
+    document.getElementById('staffAvailableCount').textContent = availableCount;
+}
+
+function getStatusBadge(status) {
+    const statusMap = {
+        'available': '<span class="badge bg-success">Available</span>',
+        'busy': '<span class="badge bg-warning">Busy</span>',
+        'on_job': '<span class="badge bg-primary">On Job</span>',
+        'off_duty': '<span class="badge bg-secondary">Off Duty</span>'
+    };
+    return statusMap[status] || '<span class="badge bg-secondary">Unknown</span>';
+}
+
+function getProgressBarClass(percent) {
+    if (percent >= 80) return 'bg-danger';
+    if (percent >= 60) return 'bg-warning';
+    if (percent >= 40) return 'bg-info';
+    return 'bg-success';
+}
+
+function calculateUtilization(member) {
+    // Calculate based on today's hours (assuming 8-hour workday)
+    const todayHours = member.today_hours || 0;
+    return Math.min(Math.round((todayHours / 8) * 100), 100);
+}
+
+function showNoStaffMessage() {
+    const container = document.getElementById('staffAvailabilityList');
+    container.innerHTML = `
+        <div class="text-center py-4">
+            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+            <p class="text-muted">No staff members found.</p>
+            <a href="/admin/sections/staff" class="btn btn-primary btn-sm">
+                <i class="fas fa-plus me-1"></i>Add Staff Members
+            </a>
+        </div>
+    `;
+    
+    document.getElementById('staffAvailableCount').textContent = '0';
+}
+
 function manageStaffSchedule() {
-    alert('Staff schedule management functionality would be implemented here.');
+    window.location.href = '/admin/sections/staff#availability';
 }
 </script>
 {% endblock %}

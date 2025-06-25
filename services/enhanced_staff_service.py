@@ -24,9 +24,10 @@ class EnhancedStaffService:
             staff = self.storage_service.load_data('staff.json')
             # Enhance with real-time data
             for member in staff:
-                member['current_status'] = self._get_current_status(member['id'])
-                member['today_hours'] = self._get_today_hours(member['id'])
-                member['current_jobs'] = self._get_current_jobs(member['id'])
+                staff_id = member.get('staff_id', member.get('id', ''))
+                member['current_status'] = self._get_current_status(staff_id)
+                member['today_hours'] = self._get_today_hours(staff_id)
+                member['current_jobs'] = self._get_current_jobs(staff_id)
             return staff
         except Exception as e:
             logging.error(f"Error loading staff: {e}")
