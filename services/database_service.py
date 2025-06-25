@@ -10,6 +10,8 @@ class DatabaseService:
     
     def __init__(self):
         self.connection_string = os.environ.get('DATABASE_URL')
+        if not self.connection_string:
+            raise ValueError("DATABASE_URL environment variable not set")
         
     def get_connection(self):
         """Get database connection"""

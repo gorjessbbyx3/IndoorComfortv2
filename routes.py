@@ -91,42 +91,60 @@ def admin_home_redirect():
 def get_dashboard_stats():
     """Get comprehensive dashboard statistics from PostgreSQL only"""
     try:
-        from services.database_service import database_service
+        import psycopg2
+        import psycopg2.extras
         
-        # Get authentic metrics from database
-        metrics = database_service.get_dashboard_metrics()
-        clients = database_service.get_all_clients()
-        jobs = database_service.get_all_jobs()
-        quotes = database_service.get_all_quotes()
-        invoices = database_service.get_all_invoices()
-        
-        # Calculate overview from authentic data
-        stats = {
-            'overview': {
-                'total_revenue': metrics['total_revenue'],
-                'active_jobs': metrics['active_jobs'],
-                'pending_quotes': len([q for q in quotes if q.get('status') == 'pending']),
-                'overdue_invoices': len([i for i in invoices if i.get('status') == 'overdue'])
-            },
-            'recent_activity': [],
-            'upcoming_jobs': [j for j in jobs if j.get('status') == 'scheduled'][:5],
-            'kpis': {
-                'conversion_rate': 0,
-                'avg_job_value': 0,
-                'customer_satisfaction': 0,
-                'staff_utilization': 0
-            },
-            'quick_actions': [
-                {'title': 'Generate Quote', 'url': '/generate-quote', 'icon': 'fas fa-file-invoice'},
-                {'title': 'View Calendar', 'url': '/admin/calendar', 'icon': 'fas fa-calendar-plus'},
-                {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-user-plus'},
-                {'title': 'Staff Management', 'url': '/admin/staff', 'icon': 'fas fa-users'},
-                {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'},
-                {'title': 'Job Tracking', 'url': '/admin/jobs', 'icon': 'fas fa-tasks'},
-                {'title': 'Inventory', 'url': '/admin/inventory', 'icon': 'fas fa-boxes'},
-                {'title': 'Analytics', 'url': '/admin/analytics', 'icon': 'fas fa-analytics'}
-            ]
-        }
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get authentic data from database
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM quotes")
+                total_quotes = cur.fetchone()['count']
+                
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                total_revenue = float(cur.fetchone()['revenue'])
+                
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
+                active_jobs = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM quotes WHERE status = 'pending'")
+                pending_quotes = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM invoices WHERE status = 'overdue'")
+                overdue_invoices = cur.fetchone()['count']
+                
+                # Get upcoming jobs
+                cur.execute("SELECT * FROM jobs WHERE status = 'scheduled' ORDER BY created_at DESC LIMIT 5")
+                upcoming_jobs = [dict(row) for row in cur.fetchall()]
+                
+                stats = {
+                    'overview': {
+                        'total_revenue': total_revenue,
+                        'active_jobs': active_jobs,
+                        'pending_quotes': pending_quotes,
+                        'overdue_invoices': overdue_invoices
+                    },
+                    'recent_activity': [],
+                    'upcoming_jobs': upcoming_jobs,
+                    'kpis': {
+                        'conversion_rate': 0,
+                        'avg_job_value': 0,
+                        'customer_satisfaction': 0,
+                        'staff_utilization': 0
+                    },
+                    'quick_actions': [
+                        {'title': 'Generate Quote', 'url': '/generate-quote', 'icon': 'fas fa-file-invoice'},
+                        {'title': 'View Calendar', 'url': '/admin/calendar', 'icon': 'fas fa-calendar-plus'},
+                        {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-user-plus'},
+                        {'title': 'Staff Management', 'url': '/admin/staff', 'icon': 'fas fa-users'},
+                        {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'},
+                        {'title': 'Job Tracking', 'url': '/admin/jobs', 'icon': 'fas fa-tasks'},
+                        {'title': 'Inventory', 'url': '/admin/inventory', 'icon': 'fas fa-boxes'},
+                        {'title': 'Analytics', 'url': '/admin/analytics', 'icon': 'fas fa-analytics'}
+                    ]
+                }
 
         # Load authentic business data from PostgreSQL database
         if use_database:

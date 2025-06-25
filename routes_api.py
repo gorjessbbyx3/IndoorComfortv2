@@ -375,16 +375,28 @@ def api_admin_create_staff():
 def api_dashboard_metrics():
     """Get dashboard metrics for real-time updates - authentic data only"""
     try:
-        from services.database_service import database_service
-        metrics = database_service.get_dashboard_metrics()
+        import psycopg2
+        import psycopg2.extras
         
-        return jsonify({
-            'success': True,
-            'total_requests': metrics['total_quotes'],
-            'pending_requests': metrics['total_quotes'],  # All quotes are potential requests
-            'total_messages': metrics['total_clients'],
-            'week_appointments': metrics['active_jobs']
-        })
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get metrics from authentic database
+                cur.execute("SELECT COUNT(*) as count FROM quotes")
+                total_quotes = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
+                active_jobs = cur.fetchone()['count']
+                
+                return jsonify({
+                    'success': True,
+                    'total_requests': total_quotes,
+                    'pending_requests': total_quotes,
+                    'total_messages': total_clients,
+                    'week_appointments': active_jobs
+                })
     except Exception as e:
         logging.error(f"Dashboard metrics error: {e}")
         return jsonify({
@@ -550,18 +562,40 @@ def api_export_jobs():
 def api_dashboard_metrics_main():
     """Get dashboard metrics for real-time updates - authentic data only"""
     try:
-        from services.database_service import database_service
-        metrics = database_service.get_dashboard_metrics()
+        import psycopg2
+        import psycopg2.extras
         
-        return jsonify({
-            'success': True,
-            'total_contacts': metrics['total_clients'],
-            'total_quotes': metrics['total_quotes'],
-            'total_revenue': metrics['total_revenue'],
-            'active_jobs': metrics['active_jobs'],
-            'recent_contacts': metrics['recent_contacts'],
-            'last_updated': datetime.now().isoformat()
-        })
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get total clients
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+                
+                # Get total quotes
+                cur.execute("SELECT COUNT(*) as count FROM quotes")
+                total_quotes = cur.fetchone()['count']
+                
+                # Get total revenue from paid invoices
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                total_revenue = float(cur.fetchone()['revenue'])
+                
+                # Get active jobs
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('in_progress', 'scheduled')")
+                active_jobs = cur.fetchone()['count']
+                
+                # Get recent contacts (last 7 days)
+                cur.execute("SELECT COUNT(*) as count FROM clients WHERE created_at >= NOW() - INTERVAL '7 days'")
+                recent_contacts = cur.fetchone()['count']
+                
+                return jsonify({
+                    'success': True,
+                    'total_contacts': total_clients,
+                    'total_quotes': total_quotes,
+                    'total_revenue': total_revenue,
+                    'active_jobs': active_jobs,
+                    'recent_contacts': recent_contacts,
+                    'last_updated': datetime.now().isoformat()
+                })
                 
     except Exception as e:
         logging.error(f"Error fetching dashboard metrics: {e}")
