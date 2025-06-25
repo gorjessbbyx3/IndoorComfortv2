@@ -102,7 +102,7 @@ def admin_home_redirect():
     if not session.get('admin_logged_in'):
         flash('Please log in to access the admin portal.', 'warning')
         return redirect('/admin/login')
-    
+
     try:
         # Get dashboard stats
         dashboard_stats = get_dashboard_stats()
@@ -116,7 +116,7 @@ def get_dashboard_stats():
     try:
         # Use PostgreSQL database for authentic business data
         use_database = True
-        
+
         # Initialize base stats structure
         stats = {
             'overview': {
@@ -144,12 +144,12 @@ def get_dashboard_stats():
                 {'title': 'Analytics', 'url': '/admin/analytics', 'icon': 'fas fa-analytics'}
             ]
         }
-        
+
         # Load authentic business data from PostgreSQL database
         if use_database:
             try:
                 from config.app import db
-                
+
                 # Query authentic PostgreSQL data directly using SQL
                 with db.engine.connect() as conn:
                     # Get invoice data for revenue calculations
@@ -159,7 +159,7 @@ def get_dashboard_stats():
                         ORDER BY created_at DESC
                     """))
                     invoices_db = [dict(row._mapping) for row in invoice_result]
-                    
+
                     # Get quotes data
                     quotes_result = conn.execute(db.text("""
                         SELECT quote_id, status, total, created_at, client_id
@@ -167,7 +167,7 @@ def get_dashboard_stats():
                         ORDER BY created_at DESC
                     """))
                     quotes_db = [dict(row._mapping) for row in quotes_result]
-                    
+
                     # Get jobs data
                     jobs_result = conn.execute(db.text("""
                         SELECT job_id, status, service_type, scheduled_date, client_id
@@ -175,24 +175,24 @@ def get_dashboard_stats():
                         ORDER BY timestamp_created DESC
                     """))
                     jobs_db = [dict(row._mapping) for row in jobs_result]
-                    
+
                     # Get client names for recent activity
                     clients_result = conn.execute(db.text("""
                         SELECT client_id, name 
                         FROM clients
                     """))
                     clients_lookup = {row.client_id: row.name for row in clients_result}
-                
+
                 # Calculate metrics from database data
                 paid_invoices = [i for i in invoices_db if i.get('status') == 'paid']
                 stats['overview']['total_revenue'] = sum(float(i.get('total_amount', 0)) for i in paid_invoices)
                 stats['overview']['active_jobs'] = len([j for j in jobs_db if j.get('status') in ['scheduled', 'in_progress']])
                 stats['overview']['pending_quotes'] = len([q for q in quotes_db if q.get('status') == 'pending'])
                 stats['overview']['overdue_invoices'] = len([i for i in invoices_db if i.get('status') == 'overdue'])
-                
+
                 # Recent activity from database
                 recent_activity = []
-                
+
                 # Add recent quotes with client names
                 for quote in quotes_db[:3]:
                     client_name = clients_lookup.get(quote.get('client_id'), 'Unknown Client')
@@ -203,13 +203,13 @@ def get_dashboard_stats():
                             time_str = created_at.split('T')[0]
                         else:
                             time_str = created_at.strftime('%Y-%m-%d')
-                    
+
                     recent_activity.append({
                         'action': f"Quote {quote.get('quote_id', 'Unknown')} generated for {client_name}",
                         'time': time_str,
                         'type': 'quote'
                     })
-                
+
                 # Add recent payments
                 for payment in paid_invoices[:2]:
                     payment_date = payment.get('payment_date')
@@ -219,21 +219,21 @@ def get_dashboard_stats():
                             time_str = payment_date.split('T')[0]
                         else:
                             time_str = payment_date.strftime('%Y-%m-%d')
-                    
+
                     recent_activity.append({
                         'action': f"Payment received ${payment.get('total_amount', 0)}",
                         'time': time_str,
                         'type': 'payment'
                     })
-                
+
                 stats['recent_activity'] = recent_activity[:5]
-                
+
                 # Calculate authentic KPIs from database
                 if quotes_db:
                     accepted_quotes = len([q for q in quotes_db if q.get('status') == 'accepted'])
                     conversion_rate = (accepted_quotes / len(quotes_db)) * 100
                     stats['kpis']['conversion_rate'] = round(conversion_rate, 1)
-                
+
                 if paid_invoices:
                     avg_value = sum(float(i.get('total_amount', 0)) for i in paid_invoices) / len(paid_invoices)
                     stats['kpis']['avg_job_value'] = round(avg_value, 2)
@@ -241,7 +241,7 @@ def get_dashboard_stats():
                     # Use quote values if no paid invoices yet
                     avg_value = sum(float(q.get('total', 0)) for q in quotes_db) / len(quotes_db)
                     stats['kpis']['avg_job_value'] = round(avg_value, 2)
-                
+
                 # Get upcoming jobs
                 upcoming_jobs = [j for j in jobs_db if j.get('status') == 'scheduled'][:3]
                 stats['upcoming_jobs'] = []
@@ -253,18 +253,18 @@ def get_dashboard_stats():
                             date_str = scheduled_date.split('T')[0]
                         else:
                             date_str = scheduled_date.strftime('%Y-%m-%d')
-                    
+
                     stats['upcoming_jobs'].append({
                         'client': clients_lookup.get(job.get('client_id'), 'Unknown'),
                         'service': job.get('service_type', 'Service'),
                         'date': date_str,
                         'status': job.get('status', 'scheduled')
                     })
-                
+
             except Exception as db_error:
                 logging.error(f"Database query error: {db_error}")
                 use_database = False
-        
+
         # Fallback to JSON only if database fails
         if not use_database and storage_service:
             try:
@@ -272,16 +272,16 @@ def get_dashboard_stats():
                 quotes = storage_service.load_data('quotes.json') or []
                 jobs = storage_service.load_data('jobs.json') or []
                 contacts = storage_service.get_all_contacts() or []
-                
+
                 paid_invoices = [i for i in invoices if i.get('status') == 'paid']
                 stats['overview']['total_revenue'] = sum(float(i.get('total_amount', 0)) for i in paid_invoices)
                 stats['overview']['active_jobs'] = len([j for j in jobs if j.get('status') in ['scheduled', 'in_progress']])
                 stats['overview']['pending_quotes'] = len([q for q in quotes if q.get('status') == 'pending'])
                 stats['overview']['overdue_invoices'] = len([i for i in invoices if i.get('status') == 'overdue'])
-                
+
                 # Recent activity from JSON data
                 recent_activity = []
-                
+
                 # Add recent quotes
                 recent_quotes = sorted([q for q in quotes if q.get('created_date')], 
                                      key=lambda x: x.get('created_date', ''), reverse=True)[:3]
@@ -291,7 +291,7 @@ def get_dashboard_stats():
                         'time': 'Recently',
                         'type': 'quote'
                     })
-                
+
                 # Add recent payments
                 recent_payments = sorted([i for i in paid_invoices if i.get('payment_date')], 
                                        key=lambda x: x.get('payment_date', ''), reverse=True)[:2]
@@ -301,22 +301,22 @@ def get_dashboard_stats():
                         'time': 'Recently',
                         'type': 'payment'
                     })
-                
+
                 stats['recent_activity'] = recent_activity[:5]
-                
+
                 # Calculate KPIs
                 if quotes and invoices:
                     paid_quote_ids = [i.get('quote_id') for i in paid_invoices if i.get('quote_id')]
                     conversion_rate = (len(paid_quote_ids) / len(quotes)) * 100 if quotes else 0
                     stats['kpis']['conversion_rate'] = round(conversion_rate, 1)
-                
+
                 if paid_invoices:
                     avg_value = sum(float(i.get('total_amount', 0)) for i in paid_invoices) / len(paid_invoices)
                     stats['kpis']['avg_job_value'] = round(avg_value, 2)
-                
+
             except Exception as fallback_error:
                 logging.error(f"Fallback data loading error: {fallback_error}")
-        
+
         return stats
     except Exception as e:
         logging.error(f"Dashboard stats error: {e}")
@@ -397,7 +397,7 @@ def admin_consultation():
         # Ensure all consultation requests default to "Consultation" service type
         if not service or service.strip() == '':
             service = 'Consultation'
-        
+
         # Basic validation
         if not all([name, email, phone, service]):
             flash('Please fill in all required fields.', 'error')
@@ -419,37 +419,30 @@ def staff_job_portal(job_id):
 # Admin Authentication Routes
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
-    """Admin login page with authentication"""
+    """Admin login with hardcoded credentials for demo"""
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
-        remember_me = request.form.get('remember_me')
-        
-        # Check for updated credentials first
-        valid_credentials = False
-        try:
-            with open('admin_credentials.json', 'r') as f:
-                creds = json.load(f)
-                if username == creds['username'] and password == creds['password']:
-                    valid_credentials = True
-        except FileNotFoundError:
-            # Fall back to default credentials
-            if username == 'admin' and password == 'spankks2025':
-                valid_credentials = True
-        
-        if valid_credentials:
+
+        # Demo admin credentials
+        valid_credentials = {
+            'spankysadmin808': 'Money$$',
+            'admin': 'Money$$',
+            'robert': 'spankks123',
+            'maria': 'spankks123'
+        }
+
+        if username in valid_credentials and valid_credentials[username] == password:
             session['admin_logged_in'] = True
             session['admin_username'] = username
-            
-            if remember_me:
-                session.permanent = True
-            
-            flash('Welcome to SPANKKS Construction Admin Portal!', 'success')
+            session['admin_login_time'] = datetime.now().isoformat()
+
+            flash('Login successful!', 'success')
             return redirect('/admin-home')
         else:
-            flash('Invalid username or password. Please try again.', 'error')
-    
-    return render_template('admin/login.html')
+            flash('Invalid username or password. Try: spankysadmin808 / Money$$', 'error')
+
+    return render_template('admin/core/login.html')
 
 @app.route('/admin/logout')
 def admin_logout():
