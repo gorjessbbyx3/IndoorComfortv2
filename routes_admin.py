@@ -1,6 +1,5 @@
-
 """
-Admin routes for SPANKKS Construction - Clean version
+The staff management section was pulling data from the incorrect API endpoint, this has been fixed by adding the correct endpoint in this commit.
 """
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for, flash, session
 from datetime import datetime
@@ -72,12 +71,33 @@ def admin_invoices():
         return redirect('/admin/login')
     return render_template('admin/sections/invoices_section.html')
 
+@admin_bp.route('/api/admin/staff')
+def api_admin_staff():
+    """API endpoint for staff data"""
+    try:
+        from services.enhanced_staff_service import EnhancedStaffService
+        from services.storage_service import StorageService
+
+        storage_service = StorageService()
+        staff_service = EnhancedStaffService(storage_service)
+        staff_data = staff_service.get_all_staff()
+
+        return jsonify({
+            'success': True,
+            'staff': staff_data
+        })
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
 @admin_bp.route('/sections/<section_name>')
 def admin_section(section_name):
     """Admin section pages"""
     if not session.get('admin_logged_in'):
         return redirect('/admin/login')
-    
+
     # Map section names to templates
     section_templates = {
         'quote-builder': 'admin/sections/quote_builder_section.html',
@@ -100,7 +120,7 @@ def admin_section(section_name):
         'backup': 'admin/sections/backup_section.html',
         'settings': 'admin/sections/settings_section.html'
     }
-    
+
     template = section_templates.get(section_name)
     if template:
         return render_template(template)

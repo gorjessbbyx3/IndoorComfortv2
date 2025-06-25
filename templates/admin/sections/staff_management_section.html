@@ -128,7 +128,7 @@
                             </ul>
                         </div>
                     </div>
-                    
+
                     <div class="table-responsive">
                         <table class="table table-hover" id="staffTable">
                             <thead>
@@ -181,8 +181,7 @@
                                         <strong>{{ member.hours_this_week or 0 }}h</strong>
                                     </td>
                                     <td>
-                                        <span class="badge bg-info">{{ member.active_jobs or 0 }}</span>
-                                    </td>
+                                        <span class="badge bg-info">{{ member.active_jobs or 0 }}</span>                                    </td>
                                     <td>
                                         <span class="badge bg-{{ 'success' if member.active else 'danger' }}">
                                             {{ 'Active' if member.active else 'Inactive' }}
@@ -221,7 +220,7 @@
                             <i class="fas fa-download me-2"></i>Export Logs
                         </button>
                     </div>
-                    
+
                     <div class="table-responsive">
                         <table class="table table-sm">
                             <thead>
@@ -293,23 +292,26 @@
                         </div>
                         <div class="col-md-4">
                             <h5>Quick Availability</h5>
-                            {% for member in staff %}
-                            <div class="card mb-2">
-                                <div class="card-body py-2">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div>
-                                            <strong>{{ member.name }}</strong><br>
-                                            <small class="text-muted">{{ member.role }}</small>
+                            {% if staff and staff|length > 0 %}
+                                        {% for member in staff %}
+                                        <div class="card mb-2">
+                                            <div class="card-body py-2">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <strong>{{ member.name if member.name else member.get('full_name', 'Unknown') }}</strong><br>
+                                                        <small class="text-muted">{{ member.role }}</small>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <span class="badge bg-{{ 'success' if member.availability == 'Full-time' else 'warning' }}">
-                                                {{ member.availability or 'Not set' }}
-                                            </span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <div class="text-center text-muted py-3">
+                                            <i class="fas fa-users fa-2x mb-2"></i><br>
+                                            No staff members found.<br>
+                                            <small>Staff data may not be loading correctly.</small>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
+                                    {% endif %}
                         </div>
                     </div>
                 </div>
@@ -322,7 +324,7 @@
                             <i class="fas fa-plus me-2"></i>Assign Job
                         </button>
                     </div>
-                    
+
                     <div class="row">
                         {% for job in job_assignments %}
                         <div class="col-md-6 mb-3">
@@ -530,7 +532,7 @@
 document.getElementById('staffSearch').addEventListener('input', function(e) {
     const searchTerm = e.target.value.toLowerCase();
     const rows = document.querySelectorAll('#staffTable tbody tr');
-    
+
     rows.forEach(row => {
         const text = row.textContent.toLowerCase();
         row.style.display = text.includes(searchTerm) ? '' : 'none';
@@ -540,7 +542,7 @@ document.getElementById('staffSearch').addEventListener('input', function(e) {
 // Filter functionality
 function filterStaff(role) {
     const rows = document.querySelectorAll('#staffTable tbody tr');
-    
+
     rows.forEach(row => {
         if (role === 'all') {
             row.style.display = '';
@@ -624,7 +626,7 @@ function viewJobDetails(jobId) {
 // Form submission
 document.getElementById('staffForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     const formData = new FormData(this);
     const staffData = {
         name: formData.get('name'),
@@ -636,7 +638,7 @@ document.getElementById('staffForm').addEventListener('submit', function(e) {
         skills: formData.get('skills'),
         active: formData.has('active')
     };
-    
+
     fetch('/api/admin/staff', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -656,5 +658,20 @@ document.getElementById('staffForm').addEventListener('submit', function(e) {
         alert('Error saving staff member');
     });
 });
+
+function loadStaffData() {
+            fetch('/api/admin/staff')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Staff data loaded:', data);
+                    if (data.success && data.staff) {
+                    } else {
+                        console.log('No staff data available or API error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading staff:', error);
+                });
+        }
 </script>
 {% endblock %}
