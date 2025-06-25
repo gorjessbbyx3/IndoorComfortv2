@@ -561,7 +561,13 @@
 
 <script>
 let currentView = 'table';
-let jobsData = {{ (jobs or [])|tojson }};
+let jobsData = [];
+try {
+    jobsData = {{ (jobs or [])|tojson|safe }};
+} catch(e) {
+    console.error('Error loading jobs data:', e);
+    jobsData = [];
+}
 
 // Search functionality
 document.getElementById('jobSearch').addEventListener('input', function() {

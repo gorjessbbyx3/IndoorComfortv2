@@ -318,25 +318,7 @@ def api_admin_create_job():
         logging.error(f"Error creating job: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
-# Staff API endpoints
-@app.route('/api/staff/all', methods=['GET'])
-def api_get_all_staff():
-    """Get all staff members"""
-    try:
-        from services.enhanced_staff_service import EnhancedStaffService
-        from services.storage_service import StorageService
-
-        storage_service = StorageService()
-        staff_service = EnhancedStaffService(storage_service)
-        staff_data = staff_service.get_all_staff()
-
-        return jsonify({
-            'success': True,
-            'staff': staff_data
-        })
-    except Exception as e:
-        logging.error(f"API get all staff error: {e}")
-        return jsonify({'success': False, 'error': str(e)}), 500
+# Additional Staff API endpoints
 
 @app.route('/api/admin/staff', methods=['GET'])
 def api_admin_staff_data():
@@ -466,6 +448,112 @@ def api_complete_notification(notification_id):
         return jsonify({'success': True})
     except Exception as e:
         logging.error(f"Error completing notification: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/jobs/<job_id>', methods=['GET'])
+def api_get_job_details(job_id):
+    """Get job details by ID"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        jobs = storage.load_data('jobs.json') or []
+        
+        job = next((j for j in jobs if j.get('job_id') == job_id), None)
+        if job:
+            return jsonify({'success': True, 'job': job})
+        else:
+            return jsonify({'success': False, 'error': 'Job not found'}), 404
+    except Exception as e:
+        logging.error(f"Error getting job details: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/jobs/<job_id>/status', methods=['PUT'])
+def api_update_job_status(job_id):
+    """Update job status"""
+    try:
+        data = request.get_json()
+        new_status = data.get('status')
+        
+        from services.storage_service import StorageService
+        storage = StorageService()
+        jobs = storage.load_data('jobs.json') or []
+        
+        for job in jobs:
+            if job.get('job_id') == job_id:
+                job['status'] = new_status
+                job['updated_at'] = datetime.now().isoformat()
+                break
+        
+        storage.save_data('jobs.json', jobs)
+        return jsonify({'success': True})
+    except Exception as e:
+        logging.error(f"Error updating job status: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/clients/list', methods=['GET'])
+def api_get_clients_list():
+    """Get list of clients for dropdowns"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        contacts = storage.get_all_contacts()
+        
+        clients = [{'client_id': c.get('id'), 'name': c.get('name')} for c in contacts]
+        return jsonify(clients)
+    except Exception as e:
+        logging.error(f"Error getting clients list: {e}")
+        return jsonify([])
+
+@app.route('/api/admin/staff/list', methods=['GET'])
+def api_get_staff_list():
+    """Get list of staff for dropdowns"""
+    try:
+        from services.enhanced_staff_service import EnhancedStaffService
+        from services.storage_service import StorageService
+        
+        storage_service = StorageService()
+        staff_service = EnhancedStaffService(storage_service)
+        staff_data = staff_service.get_all_staff()
+        
+        staff_list = [{'staff_id': s.get('staff_id'), 'name': s.get('name')} for s in staff_data]
+        return jsonify(staff_list)
+    except Exception as e:
+        logging.error(f"Error getting staff list: {e}")
+        return jsonify([])
+
+@app.route('/api/admin/jobs/export', methods=['GET'])
+def api_export_jobs():
+    """Export jobs to CSV"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        jobs = storage.load_data('jobs.json') or []
+        
+        # Create CSV content
+        import csv
+        import io
+        
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=['job_id', 'client_name', 'service_type', 'status', 'scheduled_date', 'location'])
+        writer.writeheader()
+        for job in jobs:
+            writer.writerow({
+                'job_id': job.get('job_id', ''),
+                'client_name': job.get('client_name', ''),
+                'service_type': job.get('service_type', ''),
+                'status': job.get('status', ''),
+                'scheduled_date': job.get('scheduled_date', ''),
+                'location': job.get('location', '')
+            })
+        
+        from flask import Response
+        return Response(
+            output.getvalue(),
+            mimetype='text/csv',
+            headers={'Content-Disposition': 'attachment; filename=jobs_export.csv'}
+        )
+    except Exception as e:
+        logging.error(f"Error exporting jobs: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
 # MailerLite API endpoints

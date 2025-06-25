@@ -1,8 +1,3 @@
-` tags.
-
-```
-// Applying changes to main.js to fix errors, replace mock data with API calls, and add null checks.
-<replit_final_file>
 // SPANKKS Construction - Main JavaScript
 console.log(`
 🏗️ Spankks Construction

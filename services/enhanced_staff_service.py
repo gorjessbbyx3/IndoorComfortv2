@@ -23,18 +23,15 @@ class EnhancedStaffService:
         try:
             staff = self.storage_service.load_data('staff.json')
             if not staff:
-                return []
+                staff = []
 
             # Enhance with real-time data
-            enhanced_staff = []
             for member in staff:
-                if isinstance(member, dict):
-                    enhanced_member = member.copy()
-                    enhanced_member['current_status'] = self._get_current_status(member.get('staff_id', member.get('id', '')))
-                    enhanced_member['today_hours'] = self._get_today_hours(member.get('staff_id', member.get('id', '')))
-                    enhanced_member['current_jobs'] = self._get_current_jobs(member.get('staff_id', member.get('id', '')))
-                    enhanced_staff.append(enhanced_member)
-            return enhanced_staff
+                staff_id = member.get('staff_id', member.get('id', ''))
+                member['current_status'] = self._get_current_status(staff_id)
+                member['today_hours'] = self._get_today_hours(staff_id)
+                member['current_jobs'] = self._get_current_jobs(staff_id)
+            return staff
         except Exception as e:
             logging.error(f"Error loading staff: {e}")
             return []

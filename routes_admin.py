@@ -167,6 +167,24 @@ def admin_section(section_name):
             except Exception as e:
                 logging.error(f"Error loading staff: {e}")
                 return render_template(template, staff=[])
+        elif section_name in ['invoices']:
+            try:
+                from services.storage_service import StorageService
+                storage = StorageService()
+                invoices = storage.load_data('invoices.json') or []
+                return render_template(template, invoices=invoices)
+            except Exception as e:
+                logging.error(f"Error loading {section_name}: {e}")
+                return render_template(template, invoices=[])
+        elif section_name in ['quotes']:
+            try:
+                from services.storage_service import StorageService
+                storage = StorageService()
+                quotes = storage.load_data('quotes.json') or []
+                return render_template(template, quotes=quotes)
+            except Exception as e:
+                logging.error(f"Error loading {section_name}: {e}")
+                return render_template(template, quotes=[])
         else:
             return render_template(template)
     else:
