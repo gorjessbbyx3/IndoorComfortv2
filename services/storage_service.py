@@ -12,20 +12,11 @@ class StorageService:
         self.ensure_data_directory()
 
     def ensure_data_directory(self):
-        """Ensure data directory and required files exist"""
+        """Ensure data directory exists - no JSON files needed, using PostgreSQL only"""
         if not os.path.exists(self.data_dir):
             os.makedirs(self.data_dir)
             logging.info(f"Created data directory: {self.data_dir}")
-
-        # Initialize empty files if they don't exist
-        files = ['contacts.json', 'jobs.json', 'quotes.json', 'invoices.json', 
-                'service_requests.json', 'contact_messages.json']
-        for file in files:
-            filepath = os.path.join(self.data_dir, file)
-            if not os.path.exists(filepath):
-                with open(filepath, 'w') as f:
-                    json.dump([], f)
-                logging.info(f"Created empty data file: {file}")
+        # Note: All data now stored in PostgreSQL database, not JSON files
 
     def load_data(self, filename: str) -> List[dict]:
         """Load data from JSON file with error handling"""

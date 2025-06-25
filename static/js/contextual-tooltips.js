@@ -19,34 +19,30 @@ class ContextualTooltips {
     }
 
     loadTooltipData() {
-        // Define help content for different elements
+        // Define authentic help content based on actual functionality
         this.tooltipData = new Map([
-            // Dashboard elements
+            // Dashboard elements  
             ['quote-builder', {
                 title: 'Quote Builder',
-                content: 'Create professional quotes for customers with automatic Hawaii tax calculations and service templates.',
-                illustration: 'quote',
+                content: 'Create professional quotes with Hawaii GET tax (4.712%) calculations for authentic customer projects.',
                 position: 'bottom',
                 theme: 'info'
             }],
             ['scheduler', {
-                title: 'Appointment Scheduler',
-                content: 'Manage appointments and view the weekly schedule. Click on time slots to add new appointments.',
-                illustration: 'calendar',
+                title: 'Appointment Scheduler', 
+                content: 'Manage real appointments and view scheduled jobs. Add appointments for confirmed customer projects.',
                 position: 'bottom',
                 theme: 'success'
             }],
             ['customer-management', {
                 title: 'Customer Management',
-                content: 'View all customers, their project history, and manage contact information. Track customer lifetime value.',
-                illustration: 'customer',
+                content: 'View actual customers and their project history. Track real revenue and contact information.',
                 position: 'bottom',
                 theme: 'info'
             }],
             ['analytics-dashboard', {
                 title: 'Business Analytics',
-                content: 'View comprehensive business insights including revenue metrics, customer trends, and performance analytics.',
-                illustration: 'analytics',
+                content: 'View business insights from authentic data including actual revenue, customer trends, and job metrics.',
                 position: 'bottom',
                 theme: 'success'
             }],

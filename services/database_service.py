@@ -1,0 +1,118 @@
+import psycopg2
+import psycopg2.extras
+import os
+import logging
+from typing import List, Dict, Optional
+from datetime import datetime
+
+class DatabaseService:
+    """PostgreSQL database service for authentic data only"""
+    
+    def __init__(self):
+        self.connection_string = os.environ.get('DATABASE_URL')
+        
+    def get_connection(self):
+        """Get database connection"""
+        return psycopg2.connect(self.connection_string)
+    
+    def get_all_clients(self) -> List[Dict]:
+        """Get all clients from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute("SELECT * FROM clients ORDER BY created_at DESC")
+                    return [dict(row) for row in cur.fetchall()]
+        except Exception as e:
+            logging.error(f"Error fetching clients: {e}")
+            return []
+    
+    def get_all_quotes(self) -> List[Dict]:
+        """Get all quotes from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute("SELECT * FROM quotes ORDER BY created_at DESC")
+                    return [dict(row) for row in cur.fetchall()]
+        except Exception as e:
+            logging.error(f"Error fetching quotes: {e}")
+            return []
+    
+    def get_all_jobs(self) -> List[Dict]:
+        """Get all jobs from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute("SELECT * FROM jobs ORDER BY created_at DESC")
+                    return [dict(row) for row in cur.fetchall()]
+        except Exception as e:
+            logging.error(f"Error fetching jobs: {e}")
+            return []
+    
+    def get_all_invoices(self) -> List[Dict]:
+        """Get all invoices from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute("SELECT * FROM invoices ORDER BY created_at DESC")
+                    return [dict(row) for row in cur.fetchall()]
+        except Exception as e:
+            logging.error(f"Error fetching invoices: {e}")
+            return []
+    
+    def get_all_services(self) -> List[Dict]:
+        """Get all services from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute("""
+                        SELECT s.*, sc.name as category_name 
+                        FROM service_types s 
+                        LEFT JOIN service_categories sc ON s.category_id = sc.id 
+                        WHERE s.status = 'active'
+                        ORDER BY s.name
+                    """)
+                    return [dict(row) for row in cur.fetchall()]
+        except Exception as e:
+            logging.error(f"Error fetching services: {e}")
+            return []
+    
+    def get_dashboard_metrics(self) -> Dict:
+        """Get authentic dashboard metrics from PostgreSQL"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    metrics = {}
+                    
+                    # Total clients
+                    cur.execute("SELECT COUNT(*) as count FROM clients")
+                    metrics['total_clients'] = cur.fetchone()['count']
+                    
+                    # Total quotes
+                    cur.execute("SELECT COUNT(*) as count FROM quotes")
+                    metrics['total_quotes'] = cur.fetchone()['count']
+                    
+                    # Active jobs
+                    cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
+                    metrics['active_jobs'] = cur.fetchone()['count']
+                    
+                    # Total revenue (paid invoices)
+                    cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                    metrics['total_revenue'] = float(cur.fetchone()['revenue'])
+                    
+                    # Recent contacts (last 7 days)
+                    cur.execute("SELECT COUNT(*) as count FROM clients WHERE created_at >= NOW() - INTERVAL '7 days'")
+                    metrics['recent_contacts'] = cur.fetchone()['count']
+                    
+                    return metrics
+        except Exception as e:
+            logging.error(f"Error fetching dashboard metrics: {e}")
+            return {
+                'total_clients': 0,
+                'total_quotes': 0,
+                'active_jobs': 0,
+                'total_revenue': 0,
+                'recent_contacts': 0
+            }
+
+# Global database service instance
+database_service = DatabaseService()

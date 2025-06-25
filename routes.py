@@ -112,21 +112,27 @@ def admin_home_redirect():
         return render_template('admin/dashboard/main.html', stats={})
 
 def get_dashboard_stats():
-    """Get comprehensive dashboard statistics using existing services"""
+    """Get comprehensive dashboard statistics from PostgreSQL only"""
     try:
-        # Use PostgreSQL database for authentic business data
-        use_database = True
-
-        # Initialize base stats structure
+        from services.database_service import database_service
+        
+        # Get authentic metrics from database
+        metrics = database_service.get_dashboard_metrics()
+        clients = database_service.get_all_clients()
+        jobs = database_service.get_all_jobs()
+        quotes = database_service.get_all_quotes()
+        invoices = database_service.get_all_invoices()
+        
+        # Calculate overview from authentic data
         stats = {
             'overview': {
-                'total_revenue': 0,
-                'active_jobs': 0,
-                'pending_quotes': 0,
-                'overdue_invoices': 0
+                'total_revenue': metrics['total_revenue'],
+                'active_jobs': metrics['active_jobs'],
+                'pending_quotes': len([q for q in quotes if q.get('status') == 'pending']),
+                'overdue_invoices': len([i for i in invoices if i.get('status') == 'overdue'])
             },
             'recent_activity': [],
-            'upcoming_jobs': [],
+            'upcoming_jobs': [j for j in jobs if j.get('status') == 'scheduled'][:5],
             'kpis': {
                 'conversion_rate': 0,
                 'avg_job_value': 0,
