@@ -17,7 +17,7 @@ class SMTPEmailService:
     
     def __init__(self):
         self.smtp_server = "smtp.mail.com"
-        self.smtp_port = 587  # STARTTLS
+        self.smtp_port = 587  # STARTTLS as per Mail.com documentation
         self.email_address = "spankks@contractor.net"
         self.username = "spankks@contractor.net"  # Full email as username
         self.password = "Camputer69!"
@@ -25,6 +25,7 @@ class SMTPEmailService:
         
         # Debug logging
         logging.info(f"SMTP Email Service initialized with {self.email_address} via {self.smtp_server}:{self.smtp_port}")
+        logging.info(f"Using username: {self.username} and password: {self.password[:3]}***")
         
     def send_email(self, to_email, subject, content, html_content=None, attachments=None):
         """Send email via Mail.com SMTP with proper authentication"""
