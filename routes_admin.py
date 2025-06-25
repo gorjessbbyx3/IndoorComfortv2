@@ -65,6 +65,13 @@ def admin_inventory():
         return redirect('/admin/login')
     return render_template('admin/sections/inventory_section.html')
 
+@admin_bp.route('/invoices')
+def admin_invoices():
+    """Invoices management page"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    return render_template('admin/sections/invoices_section.html')
+
 @admin_bp.route('/sections/<section_name>')
 def admin_section(section_name):
     """Admin section pages"""
