@@ -137,10 +137,23 @@ def admin_section(section_name):
             try:
                 from services.job_tracking_service import job_tracking_service
                 jobs = job_tracking_service.get_job_records()
+                if jobs is None:
+                    jobs = []
                 return render_template(template, jobs=jobs)
             except Exception as e:
                 logging.error(f"Error loading jobs: {e}")
                 return render_template(template, jobs=[])
+        elif section_name == 'inventory':
+            try:
+                from services.storage_service import StorageService
+                storage = StorageService()
+                inventory = storage.load_data('inventory.json')
+                if inventory is None:
+                    inventory = []
+                return render_template(template, inventory=inventory)
+            except Exception as e:
+                logging.error(f"Error loading inventory: {e}")
+                return render_template(template, inventory=[])
         else:
             return render_template(template)
     else:

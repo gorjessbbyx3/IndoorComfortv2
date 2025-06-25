@@ -717,7 +717,14 @@ window.addServiceType = function() {
     document.getElementById('serviceModalLabel').innerHTML = '<i class="fas fa-plus-circle me-2"></i>Add New Service Type';
     document.getElementById('serviceForm').reset();
     document.getElementById('serviceId').value = '';
-    new bootstrap.Modal(document.getElementById('serviceModal')).show();
+    
+    const modal = document.getElementById('serviceModal');
+    if (modal && typeof bootstrap !== 'undefined') {
+        new bootstrap.Modal(modal).show();
+    } else if (modal) {
+        modal.style.display = 'block';
+        modal.classList.add('show');
+    }
 };
 
 window.editService = function(serviceId) {
@@ -747,7 +754,13 @@ window.editService = function(serviceId) {
     document.getElementById('taxable').checked = service.taxable !== false;
     document.getElementById('availableOnline').checked = service.available_online !== false;
 
-    new bootstrap.Modal(document.getElementById('serviceModal')).show();
+    const modal = document.getElementById('serviceModal');
+    if (modal && typeof bootstrap !== 'undefined') {
+        new bootstrap.Modal(modal).show();
+    } else if (modal) {
+        modal.style.display = 'block';
+        modal.classList.add('show');
+    }
 };
 
 window.deleteService = function(serviceId) {
@@ -824,7 +837,14 @@ window.saveService = function() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            bootstrap.Modal.getInstance(document.getElementById('serviceModal')).hide();
+            // Close modal safely
+            const modal = document.getElementById('serviceModal');
+            if (modal && typeof bootstrap !== 'undefined') {
+                bootstrap.Modal.getInstance(modal).hide();
+            } else if (modal) {
+                modal.style.display = 'none';
+                modal.classList.remove('show');
+            }
             loadServices();
             updateMetrics();
             alert(isEdit ? 'Service type updated successfully' : 'Service type created successfully');

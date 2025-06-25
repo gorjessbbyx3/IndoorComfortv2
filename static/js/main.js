@@ -459,6 +459,56 @@ window.addEventListener('error', function(e) {
     }
 });
 
+// Form submission
+document.addEventListener('DOMContentLoaded', function() {
+    const createJobForm = document.getElementById('createJobForm');
+    if (createJobForm) {
+        createJobForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const jobData = Object.fromEntries(formData.entries());
+
+            fetch('/api/admin/jobs', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(jobData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    if (typeof bootstrap !== 'undefined') {
+                        bootstrap.Modal.getInstance(document.getElementById('createJobModal')).hide();
+                    }
+                    location.reload();
+                } else {
+                    alert('Error creating job: ' + result.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error creating job:', error);
+                alert('Error creating job');
+            });
+        });
+    }
+
+    // Initialize tooltips
+    if (typeof bootstrap !== 'undefined') {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+            new bootstrap.Tooltip(el);
+        });
+    } else {
+        // Retry after delay
+        setTimeout(function() {
+            if (typeof bootstrap !== 'undefined') {
+                document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+                    new bootstrap.Tooltip(el);
+                });
+            }
+        }, 1000);
+    }
+});
+
 // Document ready handler
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize any required functionality
