@@ -70,5 +70,23 @@
     "status": "sent_local",
     "error_message": "Stored locally - SMTP credentials need verification",
     "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T08:04:17.386500",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Email Navigation Debug Complete",
+    "content": "Email management navigation has been fixed. The sidebar link now correctly points to /admin/email-management and the page loads properly. Local email storage is working perfectly while SMTP setup is c...",
+    "status": "sent_local",
+    "error_message": "Stored locally - SMTP credentials need verification",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T08:04:25.596473",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoi...",
+    "status": "sent_local",
+    "error_message": "Stored locally - SMTP credentials need verification",
+    "from_email": "spankks@contractor.net"
   }
 ]
