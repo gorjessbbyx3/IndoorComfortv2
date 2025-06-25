@@ -1,6 +1,6 @@
 """
 Direct SMTP Email Service for SPANKKS Construction
-Uses Mail.com SMTP for sending emails directly
+Uses Brevo SMTP for sending emails directly
 """
 
 import smtplib
@@ -14,7 +14,7 @@ from email.mime.base import MIMEBase
 from email import encoders
 
 class SMTPEmailService:
-    """Direct SMTP email service using Mail.com"""
+    """Direct SMTP email service using Brevo"""
     
     def __init__(self):
         self.smtp_server = "smtp-relay.brevo.com"
@@ -29,7 +29,7 @@ class SMTPEmailService:
         logging.info(f"Using username: {self.username} and password: {self.password[:3]}***")
         
     def send_email(self, to_email, subject, content, html_content=None, attachments=None):
-        """Send email via Mail.com SMTP with proper authentication"""
+        """Send email via Brevo SMTP with proper authentication"""
         try:
             # Create the email message
             msg = MIMEMultipart('alternative')
