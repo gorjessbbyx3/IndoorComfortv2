@@ -326,10 +326,10 @@ def get_dashboard_stats():
             'upcoming_jobs': [],
             'kpis': {'conversion_rate': 0, 'avg_job_value': 0, 'customer_satisfaction': 0, 'staff_utilization': 0},
             'quick_actions': [
-                {'title': 'Generate Quote', 'url': '/generate-quote', 'icon': 'fas fa-file-invoice'},
-                {'title': 'View Calendar', 'url': '/admin/calendar', 'icon': 'fas fa-calendar-plus'},
-                {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-user-plus'},
-                {'title': 'Staff Management', 'url': '/admin/staff', 'icon': 'fas fa-users'}
+                {'title': 'Inbox', 'url': '/admin/inbox', 'icon': 'fas fa-inbox'},
+                {'title': 'Jobs', 'url': '/admin/jobs', 'icon': 'fas fa-briefcase'},
+                {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-users'},
+                {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'}
             ]
         }
 
