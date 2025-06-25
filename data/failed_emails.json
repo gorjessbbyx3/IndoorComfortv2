@@ -30,5 +30,13 @@
     "html_content": null,
     "timestamp": "2025-06-25T08:50:24.936693",
     "status": "pending_manual_send"
+  },
+  {
+    "to": "demo@spankks.com",
+    "subject": "SPANKKS Construction - System Test",
+    "content": "Testing the complete email system with Brevo integration and fallback storage.",
+    "html_content": null,
+    "timestamp": "2025-06-25T08:51:54.220360",
+    "status": "pending_manual_send"
   }
 ]

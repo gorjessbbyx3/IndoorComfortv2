@@ -165,5 +165,13 @@
     "status": "failed",
     "timestamp": "2025-06-25T08:50:24.937353",
     "error": "STARTTLS failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.'); SSL failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.')"
+  },
+  {
+    "to": "demo@spankks.com",
+    "subject": "SPANKKS Construction - System Test",
+    "content": "Testing the complete email system with Brevo integration and fallback storage.",
+    "status": "failed",
+    "timestamp": "2025-06-25T08:51:54.222669",
+    "error": "STARTTLS failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.'); SSL failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.')"
   }
 ]
