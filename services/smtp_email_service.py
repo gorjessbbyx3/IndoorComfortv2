@@ -19,7 +19,7 @@ class SMTPEmailService:
         self.smtp_server = "smtp.mail.com"
         self.smtp_port = 587  # STARTTLS
         self.email_address = "spankks@contractor.net"
-        self.password = "Camputer69!"
+        self.password = os.environ.get("SMTP_PASSWORD", "Camputer69!")
         self.company_name = "SPANKKS Construction"
         
         # Debug logging

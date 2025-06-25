@@ -106,5 +106,14 @@
     "status": "sent_local",
     "error_message": "Stored locally - SMTP credentials need verification",
     "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T08:21:47.315456",
+    "to_email": "test@example.com",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "This is a test email from SPANKKS Construction admin system.",
+    "status": "failed_auth",
+    "error_message": "SMTP Auth failed: (535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
   }
 ]
