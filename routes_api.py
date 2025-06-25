@@ -500,7 +500,7 @@ def api_get_client_details(client_id):
         import psycopg2.extras
         with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                cur.execute("SELECT * FROM clients WHERE id = %s", (client_id,))
+                cur.execute("SELECT * FROM clients WHERE client_id = %s", (client_id,))
                 client = cur.fetchone()
                 
                 if client:
