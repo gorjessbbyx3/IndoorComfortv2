@@ -205,5 +205,13 @@
     "status": "failed",
     "timestamp": "2025-06-25T08:55:29.824640",
     "error": "STARTTLS failed: (535, b'5.7.8 Authentication failed'); SSL failed: (535, b'5.7.8 Authentication failed')"
+  },
+  {
+    "to": "admin@spankks.construction",
+    "subject": "\ud83d\ude80 Brevo System Active",
+    "content": "Email system is now operational with correct API keys!",
+    "status": "failed",
+    "timestamp": "2025-06-25T09:02:15.433050",
+    "error": "STARTTLS failed: (535, b'5.7.8 Authentication failed'); SSL failed: (535, b'5.7.8 Authentication failed')"
   }
 ]

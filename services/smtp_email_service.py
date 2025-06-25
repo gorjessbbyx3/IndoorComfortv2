@@ -376,7 +376,7 @@ SPANKKS Construction Team
                 "total_failed": len(failed_emails),
                 "total_attempts": len(email_history),
                 "last_sent": email_history[-1]["timestamp"] if email_history else "Never",
-                "smtp_status": "Brevo Account Verification Required",
+                "smtp_status": "Brevo API Active - SMTP Pending",
                 "email_address": self.email_address,
                 "pending_manual": len(failed_emails),
                 "brevo_account": self.username,

@@ -14,7 +14,7 @@ class BrevoAPIService:
     def __init__(self):
         # Configure Brevo API
         configuration = sib_api_v3_sdk.Configuration()
-        configuration.api_key['api-key'] = 'xsmtpsib-c3807e22416905c8557b1f2823b92d515bb6003d84f36320a9932a35fc987296-FVCancq0Tz8g1xrE'
+        configuration.api_key['api-key'] = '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'
         
         self.api_client = sib_api_v3_sdk.ApiClient(configuration)
         self.email_campaigns_api = sib_api_v3_sdk.EmailCampaignsApi(self.api_client)
