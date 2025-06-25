@@ -556,4 +556,56 @@ def api_export_jobs():
         logging.error(f"Error exporting jobs: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
+@app.route('/api/dashboard-metrics')
+def api_dashboard_metrics_main():
+    """Get dashboard metrics for real-time updates"""
+    try:
+        import psycopg2
+        from psycopg2.extras import RealDictCursor
+        
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                # Get total clients
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+                
+                # Get total quotes
+                cur.execute("SELECT COUNT(*) as count FROM quotes")
+                total_quotes = cur.fetchone()['count']
+                
+                # Get total revenue from paid invoices
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                total_revenue = float(cur.fetchone()['revenue'])
+                
+                # Get active jobs
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('in_progress', 'scheduled')")
+                active_jobs = cur.fetchone()['count']
+                
+                # Get recent contacts (last 7 days)
+                cur.execute("""
+                    SELECT COUNT(*) as count FROM clients 
+                    WHERE created_at >= NOW() - INTERVAL '7 days'
+                """)
+                recent_contacts = cur.fetchone()['count']
+                
+                return jsonify({
+                    'total_contacts': total_clients,
+                    'total_quotes': total_quotes,
+                    'total_revenue': total_revenue,
+                    'active_jobs': active_jobs,
+                    'recent_contacts': recent_contacts,
+                    'last_updated': datetime.now().isoformat()
+                })
+                
+    except Exception as e:
+        logging.error(f"Error fetching dashboard metrics: {e}")
+        return jsonify({
+            'total_contacts': 0,
+            'total_quotes': 0,
+            'total_revenue': 0,
+            'active_jobs': 0,
+            'recent_contacts': 0,
+            'error': 'Unable to fetch metrics'
+        }), 500
+
 # MailerLite API endpoints
