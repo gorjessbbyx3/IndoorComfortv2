@@ -1,0 +1,47 @@
+[
+  {
+    "timestamp": "2025-06-25T07:56:42.587105",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Python SMTP Test",
+    "content": "Hello Jessica! This email confirms our Python Flask SMTP integration is working with spankks@contractor.net via Mail.com servers. All business communications are now sent directly through our own emai...",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T07:56:45.945836",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoi...",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T07:56:51.554358",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Email History Test",
+    "content": "Testing email history tracking with our Python SMTP service. This email should appear in the admin email statistics dashboard.",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T07:57:18.023524",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoi...",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  },
+  {
+    "timestamp": "2025-06-25T07:58:33.296809",
+    "to_email": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Email System Test",
+    "content": "Testing the updated email system with enhanced error handling and debug logging. This email should be delivered or stored locally for testing purposes.",
+    "status": "failed",
+    "error_message": "(535, b'Authentication credentials invalid')",
+    "from_email": "spankks@contractor.net"
+  }
+]
