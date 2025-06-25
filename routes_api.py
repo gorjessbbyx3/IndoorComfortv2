@@ -3,6 +3,25 @@ from datetime import datetime
 import logging
 from config.app import app
 
+@app.route('/api/staff/all', methods=['GET'])
+def api_get_staff_all():
+    """Get all staff members - main endpoint"""
+    try:
+        from services.enhanced_staff_service import EnhancedStaffService
+        from services.storage_service import StorageService
+
+        storage_service = StorageService()
+        staff_service = EnhancedStaffService(storage_service)
+        staff_data = staff_service.get_all_staff()
+
+        return jsonify({
+            'success': True,
+            'staff': staff_data
+        })
+    except Exception as e:
+        logging.error(f"API get staff all error: {e}")
+        return jsonify({'success': False, 'error': str(e), 'staff': []}), 500
+
 @app.route('/api/admin/staff/<staff_id>/toggle-status', methods=['POST'])
 def api_toggle_staff_status(staff_id):
     """Toggle staff member active status"""
@@ -265,6 +284,40 @@ def api_get_jobs():
         logging.error(f"Error loading jobs: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
+@app.route('/api/admin/jobs', methods=['POST'])
+def api_admin_create_job():
+    """Create new job from admin dashboard"""
+    try:
+        data = request.get_json()
+        
+        # Generate job ID
+        job_id = f"JOB{int(datetime.now().timestamp() * 1000)}"
+        
+        # Create job data
+        job_data = {
+            'job_id': job_id,
+            'client_name': data.get('client_name'),
+            'service_type': data.get('service_type'),
+            'scheduled_date': data.get('scheduled_date'),
+            'scheduled_time': data.get('scheduled_time'),
+            'description': data.get('description', ''),
+            'status': 'scheduled',
+            'created_at': datetime.now().isoformat(),
+            'created_by': 'admin'
+        }
+        
+        # Save job
+        from services.storage_service import StorageService
+        storage = StorageService()
+        jobs = storage.load_data('jobs.json') or []
+        jobs.append(job_data)
+        storage.save_data('jobs.json', jobs)
+        
+        return jsonify({'success': True, 'job_id': job_id})
+    except Exception as e:
+        logging.error(f"Error creating job: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
 # Staff API endpoints
 @app.route('/api/staff/all', methods=['GET'])
 def api_get_all_staff():
@@ -302,6 +355,117 @@ def api_admin_staff_data():
         })
     except Exception as e:
         logging.error(f"API admin staff error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/staff', methods=['POST'])
+def api_admin_create_staff():
+    """Create new staff member"""
+    try:
+        data = request.get_json()
+        
+        # Generate staff ID
+        staff_id = f"SPK{str(len(data.get('existing_staff', [])) + 1).zfill(3)}"
+        
+        # Create staff member
+        staff_member = {
+            'staff_id': staff_id,
+            'name': data.get('name'),
+            'email': data.get('email'),
+            'phone': data.get('phone'),
+            'role': data.get('role', 'Technician'),
+            'hire_date': data.get('hire_date', datetime.now().strftime('%Y-%m-%d')),
+            'active': True,
+            'current_status': 'available',
+            'created_at': datetime.now().isoformat()
+        }
+        
+        # Save staff member
+        from services.storage_service import StorageService
+        storage = StorageService()
+        staff_list = storage.load_data('staff.json') or []
+        staff_list.append(staff_member)
+        storage.save_data('staff.json', staff_list)
+        
+        return jsonify({'success': True, 'staff_id': staff_id})
+    except Exception as e:
+        logging.error(f"Error creating staff: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/dashboard/metrics', methods=['GET'])
+def api_dashboard_metrics():
+    """Get dashboard metrics for real-time updates"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        
+        # Load data
+        contacts = storage.get_all_contacts() or []
+        jobs = storage.load_data('jobs.json') or []
+        quotes = storage.load_data('quotes.json') or []
+        invoices = storage.load_data('invoices.json') or []
+        
+        # Calculate metrics
+        total_requests = len(contacts) + len(quotes)
+        pending_requests = len([q for q in quotes if q.get('status') == 'pending'])
+        total_messages = len(contacts)
+        active_jobs = len([j for j in jobs if j.get('status') in ['scheduled', 'in_progress']])
+        
+        return jsonify({
+            'success': True,
+            'total_requests': total_requests,
+            'pending_requests': pending_requests,
+            'total_messages': total_messages,
+            'week_appointments': active_jobs
+        })
+    except Exception as e:
+        logging.error(f"Dashboard metrics error: {e}")
+        return jsonify({
+            'success': False,
+            'total_requests': 0,
+            'pending_requests': 0,
+            'total_messages': 0,
+            'week_appointments': 0
+        }), 500
+
+@app.route('/api/health-check', methods=['GET'])
+def api_health_check():
+    """Health check endpoint"""
+    return jsonify({
+        'success': True,
+        'status': 'healthy',
+        'timestamp': datetime.now().isoformat()
+    })
+
+@app.route('/api/notifications', methods=['GET'])
+def api_get_notifications():
+    """Get all notifications"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        notifications = storage.load_data('system_notifications.json') or []
+        return jsonify({'success': True, 'notifications': notifications})
+    except Exception as e:
+        logging.error(f"Error loading notifications: {e}")
+        return jsonify({'success': False, 'notifications': []}), 500
+
+@app.route('/api/notifications/<notification_id>/complete', methods=['POST'])
+def api_complete_notification(notification_id):
+    """Mark notification as complete"""
+    try:
+        from services.storage_service import StorageService
+        storage = StorageService()
+        notifications = storage.load_data('system_notifications.json') or []
+        
+        for notification in notifications:
+            if notification.get('id') == notification_id:
+                notification['status'] = 'completed'
+                notification['completed_at'] = datetime.now().isoformat()
+                break
+        
+        storage.save_data('system_notifications.json', notifications)
+        return jsonify({'success': True})
+    except Exception as e:
+        logging.error(f"Error completing notification: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
 # MailerLite API endpoints

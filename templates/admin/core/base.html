@@ -12,12 +12,20 @@
     <!-- SearchAtlas OTTO SEO Pixel -->
 <script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="9a1c17f0-0f73-4024-882f-74458dc2ff01" src="data:text/javascript;base64,dmFyIHNjcmlwdCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNjcmlwdCIpO3NjcmlwdC5zZXRBdHRyaWJ1dGUoIm5vd3Byb2NrZXQiLCAiIik7c2NyaXB0LnNldEF0dHJpYnV0ZSgibml0cm8tZXhjbHVkZSIsICIiKTtzY3JpcHQuc3JjID0gImh0dHBzOi8vZGFzaGJvYXJkLnNlYXJjaGF0bGFzLmNvbS9zY3JpcHRzL2R5bmFtaWNfb3B0aW1pemF0aW9uLmpzIjtzY3JpcHQuZGF0YXNldC51dWlkID0gIjlhMWMxN2YwLTBmNzMtNDAyNC04ODJmLTc0NDU4ZGMyZmYwMSI7c2NyaXB0LmlkID0gInNhLWR5bmFtaWMtb3B0aW1pemF0aW9uLWxvYWRlciI7ZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChzY3JpcHQpOw=="></script>
 
-    <!-- Bootstrap 5 CSS -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- FullCalendar CSS -->
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile-responsive.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/micro-interactions.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contextual-tooltips.css') }}">
 
     <style>
         :root {
@@ -175,74 +183,30 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5.3 JavaScript -->
+    <!-- jQuery (required for Bootstrap) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS - Load first and ensure global availability -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Initialize Bootstrap components -->
     <script>
-        // Initialize Bootstrap tooltips and popovers
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof bootstrap !== 'undefined') {
-                // Initialize tooltips
-                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                    return new bootstrap.Tooltip(tooltipTriggerEl);
-                });
-
-                // Initialize popovers
-                var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-                var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-                    return new bootstrap.Popover(popoverTriggerEl);
-                });
-            }
-        });
+        // Ensure bootstrap is globally available
+        window.bootstrap = window.bootstrap || {};
+        console.log('Bootstrap loaded:', typeof bootstrap !== 'undefined');
     </script>
-    <!-- Ensure Bootstrap is available globally -->
-    <script>
-        // Wait for Bootstrap to load
-        document.addEventListener('DOMContentLoaded', function() {
-            // Check if Bootstrap is loaded
-            if (typeof bootstrap === 'undefined') {
-                console.error('Bootstrap is not loaded');
-                // Try to reload Bootstrap
-                const script = document.createElement('script');
-                script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
-                document.head.appendChild(script);
-            } else {
-                console.log('Bootstrap loaded successfully');
-            }
-        });
 
-        // Fallback for missing Bootstrap functions
-        window.showModal = function(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal && typeof bootstrap !== 'undefined') {
-                new bootstrap.Modal(modal).show();
-            } else {
-                console.warn('Bootstrap Modal not available for:', modalId);
-                // Fallback to simple display
-                if (modal) {
-                    modal.style.display = 'block';
-                    modal.classList.add('show');
-                }
-            }
-        };
-
-        // Global Bootstrap check function
-        window.ensureBootstrap = function(callback) {
-            if (typeof bootstrap !== 'undefined') {
-                callback();
-            } else {
-                setTimeout(function() {
-                    window.ensureBootstrap(callback);
-                }, 100);
-            }
-        };
-    </script>
     <!-- FullCalendar JS -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
-    <!-- MailerLite Client -->
-    <script src="/static/js/mailerlite-client.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/micro-interactions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/contextual-tooltips.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/confirmation-modals.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/toast-notifications.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/mailerlite-client.js') }}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

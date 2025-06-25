@@ -156,6 +156,17 @@ def admin_section(section_name):
             except Exception as e:
                 logging.error(f"Error loading inventory: {e}")
                 return render_template(template, inventory=[])
+        elif section_name == 'staff':
+            try:
+                from services.enhanced_staff_service import EnhancedStaffService
+                from services.storage_service import StorageService
+                storage_service = StorageService()
+                staff_service = EnhancedStaffService(storage_service)
+                staff_data = staff_service.get_all_staff()
+                return render_template(template, staff=staff_data)
+            except Exception as e:
+                logging.error(f"Error loading staff: {e}")
+                return render_template(template, staff=[])
         else:
             return render_template(template)
     else:
