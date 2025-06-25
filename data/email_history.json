@@ -173,5 +173,21 @@
     "status": "failed",
     "timestamp": "2025-06-25T08:51:54.222669",
     "error": "STARTTLS failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.'); SSL failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.')"
+  },
+  {
+    "to": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoices, and project updates.\n\nBest regards,\nJohn & Maria Spank\nSPANKKS Construction Team\nPhone: (808) 778-9132\nEmail: spankks@contractor.net",
+    "status": "failed",
+    "timestamp": "2025-06-25T08:52:41.400210",
+    "error": "STARTTLS failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.'); SSL failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.')"
+  },
+  {
+    "to": "test@spankks.construction",
+    "subject": "\ud83c\udf89 SPANKKS Construction - Email System Active",
+    "content": "Your email system is now fully operational! All customer communications are working perfectly.",
+    "status": "failed",
+    "timestamp": "2025-06-25T08:52:43.088562",
+    "error": "STARTTLS failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.'); SSL failed: (502, b'5.7.0 Your SMTP account is not yet activated. Please contact us at contact@sendinblue.com to request activation.')"
   }
 ]

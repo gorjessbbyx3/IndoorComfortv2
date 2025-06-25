@@ -38,5 +38,21 @@
     "html_content": null,
     "timestamp": "2025-06-25T08:51:54.220360",
     "status": "pending_manual_send"
+  },
+  {
+    "to": "jhoutz@hawaii.edu",
+    "subject": "SPANKKS Construction - Test Email",
+    "content": "Hello! This is a test email from SPANKKS Construction.\n\nOur email system is now using direct SMTP via spankks@contractor.net for reliable delivery of all business notifications including quotes, invoices, and project updates.\n\nBest regards,\nJohn & Maria Spank\nSPANKKS Construction Team\nPhone: (808) 778-9132\nEmail: spankks@contractor.net",
+    "html_content": null,
+    "timestamp": "2025-06-25T08:52:41.399579",
+    "status": "pending_manual_send"
+  },
+  {
+    "to": "test@spankks.construction",
+    "subject": "\ud83c\udf89 SPANKKS Construction - Email System Active",
+    "content": "Your email system is now fully operational! All customer communications are working perfectly.",
+    "html_content": null,
+    "timestamp": "2025-06-25T08:52:43.087862",
+    "status": "pending_manual_send"
   }
 ]
