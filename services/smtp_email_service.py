@@ -19,7 +19,8 @@ class SMTPEmailService:
         self.smtp_server = "smtp.mail.com"
         self.smtp_port = 587  # STARTTLS
         self.email_address = "spankks@contractor.net"
-        self.password = os.environ.get("SMTP_PASSWORD", "Camputer69!")
+        self.username = "spankks@contractor.net"  # Full email as username
+        self.password = "Camputer69!"
         self.company_name = "SPANKKS Construction"
         
         # Debug logging
@@ -53,7 +54,7 @@ class SMTPEmailService:
             try:
                 with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
                     server.starttls()  # Enable TLS encryption
-                    server.login(self.email_address, self.password)
+                    server.login(self.username, self.password)
                     server.send_message(msg)
                 
                 logging.info(f"Email sent successfully to {to_email} via SMTP")
@@ -369,7 +370,7 @@ Email: spankks@contractor.net"""
         try:
             with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
                 server.starttls()
-                server.login(self.email_address, self.password)
+                server.login(self.username, self.password)
                 
             return {
                 'success': True,
