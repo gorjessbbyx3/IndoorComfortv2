@@ -557,13 +557,43 @@ function filterStaff(role) {
 function addNewStaff() {
     document.getElementById('staffModalTitle').textContent = 'Add New Staff Member';
     document.getElementById('staffForm').reset();
-    new bootstrap.Modal(document.getElementById('staffModal')).show();
+    
+    // Handle Bootstrap modal properly
+    const modal = document.getElementById('staffModal');
+    if (window.bootstrap && window.bootstrap.Modal) {
+        new window.bootstrap.Modal(modal).show();
+    } else {
+        // Fallback for when Bootstrap isn't loaded
+        modal.style.display = 'block';
+        modal.classList.add('show');
+        document.body.classList.add('modal-open');
+        
+        // Add backdrop
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop fade show';
+        document.body.appendChild(backdrop);
+    }
 }
 
 function editStaff(staffId) {
     document.getElementById('staffModalTitle').textContent = 'Edit Staff Member';
     // Load staff data and populate form
-    new bootstrap.Modal(document.getElementById('staffModal')).show();
+    
+    // Handle Bootstrap modal properly
+    const modal = document.getElementById('staffModal');
+    if (window.bootstrap && window.bootstrap.Modal) {
+        new window.bootstrap.Modal(modal).show();
+    } else {
+        // Fallback for when Bootstrap isn't loaded
+        modal.style.display = 'block';
+        modal.classList.add('show');
+        document.body.classList.add('modal-open');
+        
+        // Add backdrop
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop fade show';
+        document.body.appendChild(backdrop);
+    }
 }
 
 function viewTimeLog(staffId) {
@@ -647,7 +677,17 @@ document.getElementById('staffForm').addEventListener('submit', function(e) {
     .then(response => response.json())
     .then(result => {
         if (result.success) {
-            bootstrap.Modal.getInstance(document.getElementById('staffModal')).hide();
+            // Close modal using vanilla JavaScript
+            const modal = document.getElementById('staffModal');
+            const modalInstance = window.bootstrap ? window.bootstrap.Modal.getInstance(modal) : null;
+            if (modalInstance) {
+                modalInstance.hide();
+            } else {
+                modal.style.display = 'none';
+                document.body.classList.remove('modal-open');
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) backdrop.remove();
+            }
             location.reload();
         } else {
             alert(`Error: ${result.error}`);

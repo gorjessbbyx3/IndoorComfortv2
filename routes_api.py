@@ -1,7 +1,3 @@
-The code adds an API endpoint to retrieve all staff members with their availability status.
-```
-
-```python
 """
 API routes for SPANKKS Construction admin system
 Provides REST endpoints for all admin functionality
@@ -808,3 +804,86 @@ def api_mailerlite_test():
                 'error': 'MailerLite API key not configured',
                 'configured': False
             })
+
+        return jsonify({
+                'success': True,
+                'message': 'MailerLite API is configured',
+                'configured': True
+            })
+
+    except Exception as e:
+        logging.error(f"MailerLite test connection error: {e}")
+        return jsonify({
+            'success': False,
+            'error': str(e),
+            'configured': False
+        }), 500
+
+@app.route('/api/admin/staff', methods=['POST'])
+def api_create_staff():
+    """Create new staff member"""
+    try:
+        data = request.get_json()
+
+        # Generate staff ID
+        staff_id = f"SPK{datetime.now().strftime('%Y%m%d%H%M%S')}"
+
+        # Create staff record
+        staff_member = {
+            'staff_id': staff_id,
+            'name': data.get('name'),
+            'role': data.get('role'),
+            'email': data.get('email'),
+            'phone': data.get('phone'),
+            'pin': data.get('pin'),
+            'availability': data.get('availability', 'available'),
+            'skills': data.get('skills', ''),
+            'active': data.get('active', True),
+            'hire_date': datetime.now().isoformat(),
+            'hourly_rate': 25.00  # Default rate
+        }
+
+        # Load existing staff and add new member
+        from services.storage_service import StorageService
+        storage_service = StorageService()
+
+        try:
+            staff_list = storage_service.load_data('staff.json')
+        except:
+            staff_list = []
+
+        staff_list.append(staff_member)
+        storage_service.save_data('staff.json', staff_list)
+
+        return jsonify({'success': True, 'staff_id': staff_id})
+
+    except Exception as e:
+        logging.error(f"API create staff error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/staff/<staff_id>/toggle-status', methods=['POST'])
+def api_toggle_staff_status(staff_id):
+    """Toggle staff member active status"""
+    try:
+        data = request.get_json()
+        new_status = data.get('active', True)
+
+        from services.storage_service import StorageService
+        storage_service = StorageService()
+
+        staff_list = storage_service.load_data('staff.json')
+
+        for member in staff_list:
+            if member.get('staff_id') == staff_id:
+                member['active'] = new_status
+                break
+
+        storage_service.save_data('staff.json', staff_list)
+
+        return jsonify({'success': True})
+
+    except Exception as e:
+        logging.error(f"API toggle staff status error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# MailerLite API endpoints
