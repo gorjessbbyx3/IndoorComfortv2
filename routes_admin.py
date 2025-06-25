@@ -8,7 +8,7 @@ import logging
 # Create admin blueprint
 admin_bp = Blueprint('admin', __name__)
 
-@admin_bp.route('/admin/inbox')
+@admin_bp.route('/inbox')
 def admin_inbox():
     """Inbox page for notifications"""
     if not session.get('admin_logged_in'):
