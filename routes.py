@@ -425,7 +425,19 @@ def admin_login():
         password = request.form.get('password')
         remember_me = request.form.get('remember_me')
         
-        if username == 'admin' and password == 'spankks2025':
+        # Check for updated credentials first
+        valid_credentials = False
+        try:
+            with open('admin_credentials.json', 'r') as f:
+                creds = json.load(f)
+                if username == creds['username'] and password == creds['password']:
+                    valid_credentials = True
+        except FileNotFoundError:
+            # Fall back to default credentials
+            if username == 'admin' and password == 'spankks2025':
+                valid_credentials = True
+        
+        if valid_credentials:
             session['admin_logged_in'] = True
             session['admin_username'] = username
             
