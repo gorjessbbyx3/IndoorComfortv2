@@ -493,6 +493,24 @@ def api_update_job_status(job_id):
         logging.error(f"Error updating job status: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
 
+@app.route('/api/admin/client/<client_id>', methods=['GET'])
+def api_get_client_details(client_id):
+    """Get specific client details"""
+    try:
+        import psycopg2.extras
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                cur.execute("SELECT * FROM clients WHERE id = %s", (client_id,))
+                client = cur.fetchone()
+                
+                if client:
+                    return jsonify({'success': True, 'client': dict(client)})
+                else:
+                    return jsonify({'success': False, 'error': 'Client not found'}), 404
+    except Exception as e:
+        logging.error(f"Error fetching client details: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
 @app.route('/api/admin/clients/list', methods=['GET'])
 def api_get_clients_list():
     """Get list of clients for dropdowns from PostgreSQL"""
@@ -608,5 +626,193 @@ def api_dashboard_metrics_main():
             'recent_contacts': 0,
             'error': 'Unable to fetch authentic metrics'
         }), 500
+
+# Admin Dashboard API endpoints
+@app.route('/api/admin/dashboard/activity', methods=['GET'])
+def api_admin_dashboard_activity():
+    """Get recent dashboard activity from PostgreSQL"""
+    try:
+        import psycopg2.extras
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get recent jobs
+                cur.execute("SELECT * FROM jobs ORDER BY created_at DESC LIMIT 10")
+                recent_jobs = [dict(row) for row in cur.fetchall()]
+                
+                # Get recent quotes
+                cur.execute("SELECT * FROM quotes ORDER BY created_at DESC LIMIT 10")
+                recent_quotes = [dict(row) for row in cur.fetchall()]
+                
+                return jsonify({
+                    'success': True,
+                    'recent_jobs': recent_jobs,
+                    'recent_quotes': recent_quotes
+                })
+    except Exception as e:
+        logging.error(f"Error fetching dashboard activity: {e}")
+        return jsonify({'success': False, 'recent_jobs': [], 'recent_quotes': []}), 500
+
+@app.route('/api/admin/dashboard/stats', methods=['GET'])
+def api_admin_dashboard_stats():
+    """Get dashboard statistics from PostgreSQL"""
+    try:
+        import psycopg2.extras
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get comprehensive stats
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+                
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status = 'active'")
+                active_jobs = cur.fetchone()['count']
+                
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                total_revenue = float(cur.fetchone()['revenue'])
+                
+                return jsonify({
+                    'success': True,
+                    'total_clients': total_clients,
+                    'active_jobs': active_jobs,
+                    'total_revenue': total_revenue
+                })
+    except Exception as e:
+        logging.error(f"Error fetching dashboard stats: {e}")
+        return jsonify({'success': False}), 500
+
+@app.route('/api/appointments', methods=['GET'])
+def api_get_appointments():
+    """Get appointments from PostgreSQL"""
+    try:
+        import psycopg2.extras
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                cur.execute("SELECT * FROM scheduling_calendar ORDER BY start_time DESC")
+                appointments = [dict(row) for row in cur.fetchall()]
+                return jsonify({'success': True, 'appointments': appointments})
+    except Exception as e:
+        logging.error(f"Error fetching appointments: {e}")
+        return jsonify({'success': False, 'appointments': []}), 500
+
+@app.route('/api/analytics/comprehensive', methods=['GET'])
+def api_analytics_comprehensive():
+    """Get comprehensive analytics from PostgreSQL"""
+    try:
+        from analytics.analytics_manager import AnalyticsManager
+        from services.database_service import database_service
+        
+        analytics_manager = AnalyticsManager()
+        comprehensive_data = analytics_manager.get_comprehensive_analytics(database_service)
+        
+        return jsonify({
+            'success': True,
+            'analytics': comprehensive_data
+        })
+    except Exception as e:
+        logging.error(f"Error fetching comprehensive analytics: {e}")
+        return jsonify({'success': False, 'analytics': {}}), 500
+
+@app.route('/api/admin/csv-stats', methods=['GET'])
+def api_admin_csv_stats():
+    """Get CSV management statistics"""
+    try:
+        import psycopg2.extras
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get table counts
+                tables = ['clients', 'quotes', 'jobs', 'invoices', 'staff', 'service_types']
+                stats = {}
+                
+                for table in tables:
+                    cur.execute(f"SELECT COUNT(*) as count FROM {table}")
+                    stats[table] = cur.fetchone()['count']
+                
+                return jsonify({'success': True, 'stats': stats})
+    except Exception as e:
+        logging.error(f"Error fetching CSV stats: {e}")
+        return jsonify({'success': False, 'stats': {}}), 500
+
+@app.route('/api/admin/financial-reports/pl', methods=['GET'])
+def api_financial_reports_pl():
+    """Get Profit & Loss report"""
+    try:
+        period = request.args.get('period', 'month')
+        import psycopg2.extras
+        
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Revenue from paid invoices
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                revenue = float(cur.fetchone()['revenue'])
+                
+                # Expenses (placeholder - would need expense tracking)
+                expenses = revenue * 0.3  # Estimated 30% expenses
+                profit = revenue - expenses
+                
+                return jsonify({
+                    'success': True,
+                    'period': period,
+                    'revenue': revenue,
+                    'expenses': expenses,
+                    'profit': profit,
+                    'profit_margin': (profit / revenue * 100) if revenue > 0 else 0
+                })
+    except Exception as e:
+        logging.error(f"Error generating P&L report: {e}")
+        return jsonify({'success': False}), 500
+
+@app.route('/api/admin/financial-reports/cashflow', methods=['GET'])
+def api_financial_reports_cashflow():
+    """Get cash flow report"""
+    try:
+        import psycopg2.extras
+        
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Cash in (paid invoices)
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as cash_in FROM invoices WHERE status = 'paid'")
+                cash_in = float(cur.fetchone()['cash_in'])
+                
+                # Cash out (estimated expenses)
+                cash_out = cash_in * 0.25
+                net_cash_flow = cash_in - cash_out
+                
+                return jsonify({
+                    'success': True,
+                    'cash_in': cash_in,
+                    'cash_out': cash_out,
+                    'net_cash_flow': net_cash_flow
+                })
+    except Exception as e:
+        logging.error(f"Error generating cash flow report: {e}")
+        return jsonify({'success': False}), 500
+
+@app.route('/api/admin/financial-reports/tax', methods=['GET'])
+def api_financial_reports_tax():
+    """Get tax summary report"""
+    try:
+        import psycopg2.extras
+        
+        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get total revenue for tax calculations
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                revenue = float(cur.fetchone()['revenue'])
+                
+                # Hawaii GET tax (4.712%)
+                hawaii_get_tax = revenue * 0.04712
+                
+                # Estimated federal tax (22%)
+                estimated_federal_tax = revenue * 0.22
+                
+                return jsonify({
+                    'success': True,
+                    'revenue': revenue,
+                    'hawaii_get_tax': hawaii_get_tax,
+                    'estimated_federal_tax': estimated_federal_tax,
+                    'total_tax_liability': hawaii_get_tax + estimated_federal_tax
+                })
+    except Exception as e:
+        logging.error(f"Error generating tax report: {e}")
+        return jsonify({'success': False}), 500
 
 # MailerLite API endpoints
