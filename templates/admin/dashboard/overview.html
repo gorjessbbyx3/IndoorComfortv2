@@ -95,7 +95,7 @@
                     <p class="panel-subtitle">What would you like to do today?</p>
                 </div>
                 <div class="quick-actions-grid">
-                    <a href="/admin/sections/quote-builder" class="quick-action-item">
+                    <a href="/admin/sections/quote-builder" class="quick-action-item" onclick="navigateToSection('/admin/sections/quote-builder')">
                         <div class="action-icon">
                             <i class="fas fa-file-invoice"></i>
                         </div>
@@ -105,7 +105,7 @@
                         </div>
                     </a>
                     
-                    <a href="/admin/sections/calendar" class="quick-action-item">
+                    <a href="/admin/sections/calendar" class="quick-action-item" onclick="navigateToSection('/admin/sections/calendar')">
                         <div class="action-icon">
                             <i class="fas fa-calendar-plus"></i>
                         </div>
@@ -115,7 +115,7 @@
                         </div>
                     </a>
                     
-                    <a href="/admin/sections/crm" class="quick-action-item">
+                    <a href="/admin/sections/crm" class="quick-action-item" onclick="navigateToSection('/admin/sections/crm')">
                         <div class="action-icon">
                             <i class="fas fa-user-plus"></i>
                         </div>
@@ -125,7 +125,7 @@
                         </div>
                     </a>
                     
-                    <a href="/admin/sections/inventory" class="quick-action-item">
+                    <a href="/admin/sections/inventory" class="quick-action-item" onclick="navigateToSection('/admin/sections/inventory')">
                         <div class="action-icon">
                             <i class="fas fa-boxes"></i>
                         </div>
@@ -135,7 +135,7 @@
                         </div>
                     </a>
                     
-                    <a href="/admin/sections/financial" class="quick-action-item">
+                    <a href="/admin/sections/financial" class="quick-action-item" onclick="navigateToSection('/admin/sections/financial')">
                         <div class="action-icon">
                             <i class="fas fa-chart-line"></i>
                         </div>
@@ -145,13 +145,13 @@
                         </div>
                     </a>
                     
-                    <a href="/jobsite/JOB001" class="quick-action-item">
+                    <a href="/admin/sections/staff" class="quick-action-item" onclick="navigateToSection('/admin/sections/staff')">
                         <div class="action-icon">
                             <i class="fas fa-tools"></i>
                         </div>
                         <div class="action-content">
-                            <div class="action-title">Job Portal</div>
-                            <div class="action-description">Manage active job</div>
+                            <div class="action-title">Staff Portal</div>
+                            <div class="action-description">Manage staff</div>
                         </div>
                     </a>
                 </div>
@@ -781,5 +781,24 @@ function updateDashboardStats(stats) {
         document.getElementById('pendingQuotes').textContent = stats.overview.pending_quotes || '0';
         document.getElementById('overdueInvoices').textContent = stats.overview.overdue_invoices || '0';
     }
+}
+
+function navigateToSection(url) {
+    // Add loading state
+    const clickedItem = event.currentTarget;
+    const originalContent = clickedItem.innerHTML;
+    
+    // Show loading state
+    clickedItem.style.opacity = '0.6';
+    clickedItem.style.pointerEvents = 'none';
+    
+    // Navigate to the section
+    window.location.href = url;
+    
+    // Reset state after navigation (in case of back button)
+    setTimeout(() => {
+        clickedItem.style.opacity = '';
+        clickedItem.style.pointerEvents = '';
+    }, 1000);
 }
 </script>

@@ -76,11 +76,18 @@ function initializeDashboardWidgets() {
     }
 
     // Initialize quick action buttons
-    const quickActions = document.querySelectorAll('.quick-action');
+    const quickActions = document.querySelectorAll('.quick-action, .quick-action-item');
     quickActions.forEach(function(action) {
         action.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             if (href && href !== '#') {
+                // Add visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Navigate to the page
                 window.location.href = href;
             }
         });
