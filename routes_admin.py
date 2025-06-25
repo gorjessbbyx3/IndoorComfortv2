@@ -6,7 +6,7 @@ All admin functionality using PostgreSQL database
 import os
 import json
 import logging
-from flask import render_template, request, jsonify, redirect, url_for, flash
+from flask import render_template, request, jsonify, redirect, url_for, flash, session
 from datetime import datetime, timedelta
 from config.app import app, db
 # Import what's available from database models
@@ -96,6 +96,10 @@ def admin_crm():
 @app.route('/admin/jobs')
 def admin_jobs():
     """Job management page with PostgreSQL data"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get all jobs with client information
@@ -118,6 +122,10 @@ def admin_jobs():
 @app.route('/admin/financial')
 def admin_financial():
     """Financial reports page with PostgreSQL data"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get financial overview
@@ -234,6 +242,10 @@ def admin_staff():
 @app.route('/admin/inventory')
 def admin_inventory():
     """Advanced inventory management page with PostgreSQL data"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get inventory information
@@ -290,6 +302,10 @@ def admin_inventory():
 @app.route('/admin/performance')
 def admin_performance():
     """Performance dashboard with comprehensive business metrics"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
     try:
         with db.engine.connect() as conn:
             # Get performance metrics using the SQL queries provided
