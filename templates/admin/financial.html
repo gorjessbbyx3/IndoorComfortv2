@@ -1,0 +1,39 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Financial Reports - SPANKKS Construction{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3">Financial Reports</h1>
+                <div class="btn-group">
+                    <a href="/admin/inbox" class="btn btn-outline-primary">
+                        <i class="fas fa-inbox me-1"></i>Inbox
+                    </a>
+                    <a href="/admin-home" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Financial Overview</h5>
+                </div>
+                <div class="card-body">
+                    <p>Financial reporting and analytics - Revenue and expense tracking integrated with job workflow.</p>
+                    <a href="/admin/inbox" class="btn btn-primary">
+                        <i class="fas fa-inbox me-2"></i>View Business Communications
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
