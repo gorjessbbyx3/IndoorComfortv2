@@ -715,7 +715,11 @@ function updateHawaiiTime() {
         second: '2-digit',
         hour12: true
     });
-    document.getElementById('hawaiiTime').textContent = hawaiiTime;
+    
+    const timeElement = document.getElementById('hawaiiTime');
+    if (timeElement) {
+        timeElement.textContent = hawaiiTime;
+    }
 }
 
 function refreshActivity() {

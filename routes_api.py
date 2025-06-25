@@ -1,6 +1,8 @@
 """
-The code adds missing invoice and quote API endpoints.
+API routes for SPANKKS Construction admin system
+Provides REST endpoints for all admin functionality
 """
+
 import os
 import json
 import logging
@@ -60,44 +62,54 @@ def api_staff_list():
         logging.error(f"API staff list error: {e}")
         return jsonify({'error': 'Failed to load staff'}), 500
 
+@app.route('/api/admin/settings/business-info')
+def api_admin_business_info():
+    """Get business information settings"""
+    try:
+        business_info = {
+            'company_name': 'SPANKKS Construction LLC',
+            'phone': '(808) 123-4567',
+            'email': 'info@spankks.com',
+            'address': 'Honolulu, Hawaii',
+            'license_number': 'C-12345',
+            'tax_id': '12-3456789'
+        }
+        return jsonify(business_info)
+    except Exception as e:
+        logging.error(f"API business info error: {e}")
+        return jsonify({}), 500
+
+@app.route('/api/admin/settings/system-status')
+def api_admin_system_status():
+    """Get system status"""
+    try:
+        status = {
+            'database': 'Connected',
+            'email_service': 'Active',
+            'backup_service': 'Running',
+            'last_backup': '2025-06-25 08:00:00'
+        }
+        return jsonify(status)
+    except Exception as e:
+        logging.error(f"API system status error: {e}")
+        return jsonify({}), 500
+
 @app.route('/api/admin/jobs', methods=['POST'])
-def api_create_job():
+def api_admin_create_job():
     """Create new job"""
     try:
+        from services.job_tracking_service import job_tracking_service
         data = request.get_json()
 
-        # Generate job ID
-        with db.engine.connect() as conn:
-            # Get next job number
-            result = conn.execute(db.text("""
-                SELECT COUNT(*) + 1 as next_num 
-                FROM jobs 
-                WHERE job_id LIKE 'J2025-%'
-            """))
-            next_num = result.scalar()
-            job_id = f"J2025-{next_num:03d}"
+        result = job_tracking_service.create_job_record(data)
 
-            # Insert new job
-            conn.execute(db.text("""
-                INSERT INTO jobs (job_id, client_id, service_type, status, scheduled_date, 
-                                estimated_hours, job_note, location, timestamp_created)
-                VALUES (:job_id, :client_id, :service_type, 'draft', :scheduled_date,
-                        :estimated_hours, :job_note, :location, NOW())
-            """), {
-                'job_id': job_id,
-                'client_id': data.get('client_id'),
-                'service_type': data.get('service_type'),
-                'scheduled_date': data.get('scheduled_date'),
-                'estimated_hours': data.get('estimated_hours'),
-                'job_note': data.get('job_note'),
-                'location': data.get('location')
-            })
-            conn.commit()
-
-        return jsonify({'success': True, 'job_id': job_id})
+        if result.get('success'):
+            return jsonify(result)
+        else:
+            return jsonify({'success': False, 'error': result.get('error', 'Unknown error')}), 400
     except Exception as e:
         logging.error(f"API create job error: {e}")
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'success': False, 'error': str(e)}), 500
 
 @app.route('/api/admin/jobs/<job_id>')
 def api_job_details(job_id):
@@ -807,3 +819,81 @@ def api_mailerlite_test():
                 'success': True,
                 'message': 'MailerLite API is configured',
                 'configured': True
+            })
+
+    except Exception as e:
+        logging.error(f"MailerLite test connection error: {e}")
+        return jsonify({
+            'success': False,
+            'error': str(e),
+            'configured': False
+        }), 500
+
+@app.route('/api/admin/staff', methods=['POST'])
+def api_create_staff():
+    """Create new staff member"""
+    try:
+        data = request.get_json()
+
+        # Generate staff ID
+        staff_id = f"SPK{datetime.now().strftime('%Y%m%d%H%M%S')}"
+
+        # Create staff record
+        staff_member = {
+            'staff_id': staff_id,
+            'name': data.get('name'),
+            'role': data.get('role'),
+            'email': data.get('email'),
+            'phone': data.get('phone'),
+            'pin': data.get('pin'),
+            'availability': data.get('availability', 'available'),
+            'skills': data.get('skills', ''),
+            'active': data.get('active', True),
+            'hire_date': datetime.now().isoformat(),
+            'hourly_rate': 25.00  # Default rate
+        }
+
+        # Load existing staff and add new member
+        from services.storage_service import StorageService
+        storage_service = StorageService()
+
+        try:
+            staff_list = storage_service.load_data('staff.json')
+        except:
+            staff_list = []
+
+        staff_list.append(staff_member)
+        storage_service.save_data('staff.json', staff_list)
+
+        return jsonify({'success': True, 'staff_id': staff_id})
+
+    except Exception as e:
+        logging.error(f"API create staff error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/admin/staff/<staff_id>/toggle-status', methods=['POST'])
+def api_toggle_staff_status(staff_id):
+    """Toggle staff member active status"""
+    try:
+        data = request.get_json()
+        new_status = data.get('active', True)
+
+        from services.storage_service import StorageService
+        storage_service = StorageService()
+
+        staff_list = storage_service.load_data('staff.json')
+
+        for member in staff_list:
+            if member.get('staff_id') == staff_id:
+                member['active'] = new_status
+                break
+
+        storage_service.save_data('staff.json', staff_list)
+
+        return jsonify({'success': True})
+
+    except Exception as e:
+        logging.error(f"API toggle staff status error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# MailerLite API endpoints

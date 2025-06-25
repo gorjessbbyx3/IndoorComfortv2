@@ -45,6 +45,8 @@ def admin_jobs():
     try:
         from services.job_tracking_service import job_tracking_service
         jobs = job_tracking_service.get_job_records()
+        if jobs is None:
+            jobs = []
         return render_template('admin/sections/jobs_section.html', jobs=jobs)
     except Exception as e:
         logging.error(f"Error loading jobs: {e}")

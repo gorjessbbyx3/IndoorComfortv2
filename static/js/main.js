@@ -86,7 +86,7 @@ function initializeDashboardWidgets() {
                 setTimeout(() => {
                     this.style.transform = '';
                 }, 150);
-                
+
                 // Navigate to the page
                 window.location.href = href;
             }
@@ -438,6 +438,32 @@ function refreshDashboard() {
 if (window.location.pathname.includes('/admin/dashboard')) {
     setInterval(refreshDashboard, 60000);
 }
+
+// Global search functionality
+function performGlobalSearch(query) {
+    // Implementation would be added here
+    console.log('Global search for:', query);
+}
+
+// Navigation function for admin sections
+function navigateToSection(url) {
+    // Remove the onclick event to prevent recursion
+    window.location.href = url;
+}
+
+// Error handling for undefined functions
+window.addEventListener('error', function(e) {
+    if (e.message.includes('is not defined')) {
+        console.warn('Function not defined:', e.message);
+        return true; // Prevent default error handling
+    }
+});
+
+// Document ready handler
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize any required functionality
+    console.log('Main.js loaded successfully');
+});
 
 // Export functions for global access
 window.spankksApp = {

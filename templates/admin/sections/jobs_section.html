@@ -561,7 +561,7 @@
 
 <script>
 let currentView = 'table';
-let jobsData = {{ jobs|tojson }};
+let jobsData = {{ (jobs or [])|tojson }};
 
 // Search functionality
 document.getElementById('jobSearch').addEventListener('input', function() {
