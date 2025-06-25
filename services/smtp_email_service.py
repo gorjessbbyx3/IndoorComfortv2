@@ -21,6 +21,10 @@ class SMTPEmailService:
         self.email_address = "spankks@contractor.net"
         self.username = "spankks@contractor.net"  # Full email as username
         self.password = "Camputer69!"
+        
+        # Alternative authentication methods to try
+        self.alt_username = "spankks"  # Username without domain
+        self.alt_server = "mail.contractor.net"  # Alternative server
         self.company_name = "SPANKKS Construction"
         
         # Debug logging
@@ -51,12 +55,38 @@ class SMTPEmailService:
                     if os.path.exists(attachment_path):
                         self._add_attachment(msg, attachment_path)
             
-            # Try to send via SMTP
+            # Try to send via SMTP with fallback methods
+            email_sent = False
+            error_message = None
+            
+            # Method 1: Standard STARTTLS
             try:
                 with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
-                    server.starttls()  # Enable TLS encryption
+                    server.starttls()
                     server.login(self.username, self.password)
                     server.send_message(msg)
+                    email_sent = True
+            except Exception as e:
+                error_message = f"STARTTLS failed: {str(e)}"
+            
+            # Method 2: SSL if STARTTLS failed
+            if not email_sent:
+                try:
+                    with smtplib.SMTP_SSL("smtp.mail.com", 465) as server:
+                        server.login(self.username, self.password)
+                        server.send_message(msg)
+                        email_sent = True
+                        error_message = None
+                except Exception as e:
+                    error_message += f"; SSL failed: {str(e)}"
+            
+            if not email_sent:
+                # Store email locally for manual sending if SMTP fails
+                self._store_failed_email(to_email, subject, content, html_content)
+                self._store_email_history(to_email, subject, content, "failed", error_message)
+                return {"success": False, "message": f"SMTP failed, email stored locally. {error_message}"}
+            
+            if email_sent:
                 
                 logging.info(f"Email sent successfully to {to_email} via SMTP")
                 self._store_email_history(to_email, subject, content, "sent", "Successfully sent via SMTP")
@@ -367,11 +397,66 @@ Email: spankks@contractor.net"""
             return []
     
     def test_smtp_connection(self):
-        """Test SMTP connection and authentication"""
+        """Test SMTP connection and authentication with multiple methods"""
+        test_results = []
+        
+        # Method 1: Standard Mail.com SMTP
         try:
             with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
                 server.starttls()
                 server.login(self.username, self.password)
+                return {
+                    "success": True,
+                    "message": "SMTP connection successful",
+                    "method": "Mail.com STARTTLS",
+                    "server": self.smtp_server,
+                    "port": self.smtp_port,
+                    "email": self.email_address
+                }
+        except Exception as e:
+            test_results.append(f"Method 1 (STARTTLS): {str(e)}")
+        
+        # Method 2: SSL connection
+        try:
+            with smtplib.SMTP_SSL("smtp.mail.com", 465) as server:
+                server.login(self.username, self.password)
+                return {
+                    "success": True,
+                    "message": "SMTP SSL connection successful",
+                    "method": "Mail.com SSL",
+                    "server": "smtp.mail.com",
+                    "port": 465,
+                    "email": self.email_address
+                }
+        except Exception as e:
+            test_results.append(f"Method 2 (SSL): {str(e)}")
+        
+        # Method 3: Username without domain
+        try:
+            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+                server.starttls()
+                server.login(self.alt_username, self.password)
+                return {
+                    "success": True,
+                    "message": "SMTP connection successful with alt username",
+                    "method": "Mail.com Alt Username",
+                    "server": self.smtp_server,
+                    "port": self.smtp_port,
+                    "email": self.email_address
+                }
+        except Exception as e:
+            test_results.append(f"Method 3 (Alt Username): {str(e)}")
+        
+        # All methods failed
+        return {
+            "success": False,
+            "error_type": "auth",
+            "message": "All authentication methods failed. Please verify: 1) Email account exists and is active, 2) Password is correct, 3) SMTP access is enabled in Mail.com settings, 4) Two-factor authentication may be required",
+            "server": self.smtp_server,
+            "port": self.smtp_port,
+            "email": self.email_address,
+            "test_results": test_results
+        }
                 
             return {
                 'success': True,
@@ -409,6 +494,50 @@ Email: spankks@contractor.net"""
                 'port': self.smtp_port
             }
 
+    def _store_failed_email(self, to_email, subject, content, html_content):
+        """Store failed emails for manual sending"""
+        try:
+            failed_email_data = {
+                "to": to_email,
+                "subject": subject,
+                "content": content,
+                "html_content": html_content,
+                "timestamp": datetime.now().isoformat(),
+                "status": "pending_manual_send"
+            }
+            
+            failed_emails_file = os.path.join("data", "failed_emails.json")
+            os.makedirs("data", exist_ok=True)
+            
+            # Load existing failed emails
+            failed_emails = []
+            if os.path.exists(failed_emails_file):
+                with open(failed_emails_file, 'r') as f:
+                    failed_emails = json.load(f)
+            
+            failed_emails.append(failed_email_data)
+            
+            # Save updated failed emails
+            with open(failed_emails_file, 'w') as f:
+                json.dump(failed_emails, f, indent=2)
+                
+            logging.info(f"Failed email stored for manual sending: {to_email}")
+            
+        except Exception as e:
+            logging.error(f"Error storing failed email: {e}")
+    
+    def get_failed_emails(self):
+        """Get list of emails that failed to send"""
+        try:
+            failed_emails_file = os.path.join("data", "failed_emails.json")
+            if os.path.exists(failed_emails_file):
+                with open(failed_emails_file, 'r') as f:
+                    return json.load(f)
+            return []
+        except Exception as e:
+            logging.error(f"Error reading failed emails: {e}")
+            return []
+    
     def get_email_stats(self):
         """Get email statistics"""
         try:
