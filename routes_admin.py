@@ -926,6 +926,20 @@ def admin_backup():
         flash('Error loading backup page', 'error')
         return redirect('/admin-home')
 
+@app.route('/admin/email-management')
+def admin_email_management():
+    """Email management page"""
+    if not session.get('admin_logged_in'):
+        flash('Please log in to access the admin portal.', 'warning')
+        return redirect('/admin/login')
+    
+    try:
+        return render_template('admin/sections/email_management_section.html')
+    except Exception as e:
+        logging.error(f"Email management page error: {e}")
+        flash('Error loading email management page', 'error')
+        return redirect('/admin-home')
+
 # API endpoints for settings
 @app.route('/api/admin/settings', methods=['POST'])
 def api_save_admin_settings():
@@ -1049,7 +1063,7 @@ def admin_email_management():
 
 @app.route('/api/admin/send-email', methods=['POST'])
 def api_send_email():
-    """Send email via MailerLite"""
+    """Send email via direct SMTP"""
     try:
         data = request.get_json()
         to = data.get('to')
@@ -1063,17 +1077,22 @@ def api_send_email():
                 'message': 'To, subject, and content are required'
             }), 400
         
-        # In a real implementation, you would:
-        # 1. Use MailerLite API to send emails
-        # 2. Handle different recipient groups
-        # 3. Store email history
+        # Use SMTP email service
+        from services.smtp_email_service import SMTPEmailService
+        email_service = SMTPEmailService()
         
-        logging.info(f"Email sent to {to} with subject: {subject}")
+        result = email_service.send_email(to, subject, content)
         
-        return jsonify({
-            'success': True,
-            'message': 'Email sent successfully'
-        })
+        if result['success']:
+            return jsonify({
+                'success': True,
+                'message': 'Email sent successfully via SMTP'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'message': result['message']
+            }), 500
         
     except Exception as e:
         logging.error(f"Error sending email: {e}")
@@ -1084,22 +1103,22 @@ def api_send_email():
 
 @app.route('/api/admin/email-stats')
 def api_email_stats():
-    """Get email statistics from database"""
+    """Get email statistics from SMTP service"""
     try:
-        from services.email_service import EmailService
-        email_service = EmailService()
+        from services.smtp_email_service import SMTPEmailService
+        email_service = SMTPEmailService()
         
-        analytics = email_service.get_email_analytics()
+        stats = email_service.get_email_stats()
         
         return jsonify({
             'success': True,
             'stats': {
-                'emails_sent': analytics['emails_sent'],
-                'open_rate': analytics['open_rate'],
-                'click_rate': analytics['click_rate'],
-                'subscribers': analytics.get('delivered_count', 0)
+                'emails_sent': stats['emails_sent'],
+                'emails_failed': stats['emails_failed'],
+                'success_rate': stats['success_rate'],
+                'total_emails': stats['total_emails']
             },
-            'analytics': analytics
+            'last_email': stats['last_email']
         })
         
     except Exception as e:
@@ -1113,10 +1132,32 @@ def api_email_stats():
 def api_email_templates():
     """Get email templates"""
     try:
-        from services.email_service import EmailService
-        email_service = EmailService()
-        
-        templates = email_service.get_email_templates()
+        templates = [
+            {
+                'id': 'quote_notification',
+                'name': 'Quote Notification',
+                'subject': 'Your Quote from SPANKKS Construction',
+                'description': 'Sent when a quote is generated'
+            },
+            {
+                'id': 'invoice_notification',
+                'name': 'Invoice Notification',
+                'subject': 'Invoice from SPANKKS Construction',
+                'description': 'Sent when an invoice is created'
+            },
+            {
+                'id': 'job_completion',
+                'name': 'Job Completion',
+                'subject': 'Your Project is Complete!',
+                'description': 'Sent when a job is marked complete'
+            },
+            {
+                'id': 'general',
+                'name': 'General Communication',
+                'subject': 'SPANKKS Construction',
+                'description': 'General purpose email template'
+            }
+        ]
         
         return jsonify({
             'success': True,

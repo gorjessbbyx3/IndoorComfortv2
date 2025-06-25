@@ -62,7 +62,7 @@ SPANKKS Construction Team</textarea>
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0">24</h4>
+                            <h4 class="mb-0" id="emailsSent">0</h4>
                             <p class="mb-0">Emails Sent</p>
                         </div>
                         <div class="align-self-center">
@@ -77,8 +77,8 @@ SPANKKS Construction Team</textarea>
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0">96%</h4>
-                            <p class="mb-0">Delivery Rate</p>
+                            <h4 class="mb-0" id="successRate">0%</h4>
+                            <p class="mb-0">Success Rate</p>
                         </div>
                         <div class="align-self-center">
                             <i class="fas fa-check-circle fa-2x"></i>
@@ -92,8 +92,8 @@ SPANKKS Construction Team</textarea>
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0">78%</h4>
-                            <p class="mb-0">Open Rate</p>
+                            <h4 class="mb-0" id="totalEmails">0</h4>
+                            <p class="mb-0">Total Emails</p>
                         </div>
                         <div class="align-self-center">
                             <i class="fas fa-envelope-open fa-2x"></i>
@@ -107,11 +107,11 @@ SPANKKS Construction Team</textarea>
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h4 class="mb-0">12</h4>
-                            <p class="mb-0">Active Recipients</p>
+                            <h4 class="mb-0" id="emailsFailed">0</h4>
+                            <p class="mb-0">Failed Emails</p>
                         </div>
                         <div class="align-self-center">
-                            <i class="fas fa-users fa-2x"></i>
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
                         </div>
                     </div>
                 </div>
@@ -121,6 +121,21 @@ SPANKKS Construction Team</textarea>
 </div>
 
 <script>
+// Load email statistics
+function loadEmailStats() {
+    fetch('/api/admin/email-stats')
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('emailsSent').textContent = data.stats.emails_sent;
+            document.getElementById('successRate').textContent = data.stats.success_rate + '%';
+            document.getElementById('totalEmails').textContent = data.stats.total_emails;
+            document.getElementById('emailsFailed').textContent = data.stats.emails_failed;
+        }
+    })
+    .catch(error => console.error('Error loading stats:', error));
+}
+
 document.getElementById('testEmailForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
@@ -142,7 +157,8 @@ document.getElementById('testEmailForm').addEventListener('submit', function(e) 
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('Test email sent successfully to ' + to);
+            alert('Test email sent successfully via SMTP to ' + to);
+            loadEmailStats(); // Refresh stats
         } else {
             alert('Error sending email: ' + data.message);
         }
@@ -152,5 +168,8 @@ document.getElementById('testEmailForm').addEventListener('submit', function(e) 
         alert('Error sending email. Please try again.');
     });
 });
+
+// Load stats on page load
+document.addEventListener('DOMContentLoaded', loadEmailStats);
 </script>
 {% endblock %}
