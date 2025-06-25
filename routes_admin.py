@@ -1054,14 +1054,13 @@ def api_update_staff_pin():
 
 # Service management route moved to avoid conflicts
 
-@app.route('/api/admin/send-email', methods=['POST'])
-                'success': False,
-                'message': 'To, subject, and content are required'
-            }), 400
-
-        # Use SMTP email service
-        from services.smtp_email_service import SMTPEmailService
-        email_service = SMTPEmailService()
+@admin_bp.route('/api/admin/send-email', methods=['POST'])
+def api_send_email():
+    """Email integration removed - use inbox notifications"""
+    return jsonify({
+        'success': False,
+        'message': 'Email integration removed - use inbox notifications'
+    }), 400
 
         result = email_service.send_email(to, subject, content)
 

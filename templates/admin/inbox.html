@@ -76,8 +76,11 @@
                                 <input type="radio" class="btn-check" name="filterType" id="filterSpank" value="spank_buck">
                                 <label class="btn btn-outline-success" for="filterSpank">SPANK Bucks</label>
                                 
+                                <input type="radio" class="btn-check" name="filterType" id="filterNewsletter" value="newsletter_signup">
+                                <label class="btn btn-outline-warning" for="filterNewsletter">Newsletter Signups</label>
+                                
                                 <input type="radio" class="btn-check" name="filterType" id="filterUnread" value="unread">
-                                <label class="btn btn-outline-warning" for="filterUnread">Unread</label>
+                                <label class="btn btn-outline-secondary" for="filterUnread">Unread</label>
                             </div>
                         </div>
                         <div class="col-md-6 text-end">
@@ -163,6 +166,28 @@ function loadInboxData() {
             read: true
         },
         {
+            id: 6,
+            type: 'newsletter_signup',
+            subject: 'SPANKKS SKOOL Newsletter Opt-in',
+            name: 'David Chen',
+            email: 'dchen@hawaii.rr.com',
+            source: 'SPANKKS SKOOL Tips & Special Offers',
+            interests: ['DIY Tips', 'Special Offers', 'Course Updates'],
+            timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000), // 3 hours ago
+            read: false
+        },
+        {
+            id: 7,
+            type: 'newsletter_signup',
+            subject: 'SPANKKS SKOOL Newsletter Opt-in',
+            name: 'Jennifer Wong',
+            email: 'jwong@gmail.com',
+            source: 'SPANKKS SKOOL Tips & Special Offers',
+            interests: ['DIY Tips', 'Course Updates'],
+            timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+            read: true
+        },
+        {
             id: 5,
             type: 'contact',
             subject: 'Consultation Request - Home Renovation',
@@ -184,11 +209,13 @@ function updateStats() {
     const total = inboxData.length;
     const contactForms = inboxData.filter(item => item.type === 'contact').length;
     const spankBucks = inboxData.filter(item => item.type === 'spank_buck').length;
+    const newsletterSignups = inboxData.filter(item => item.type === 'newsletter_signup').length;
     const unread = inboxData.filter(item => !item.read).length;
     
     document.getElementById('totalNotifications').textContent = total;
     document.getElementById('contactForms').textContent = contactForms;
     document.getElementById('spankBucks').textContent = spankBucks;
+    document.getElementById('newsletterSignups').textContent = newsletterSignups;
     document.getElementById('unreadCount').textContent = unread;
 }
 
@@ -202,6 +229,8 @@ function renderInbox() {
         filteredData = inboxData.filter(item => item.type === 'contact');
     } else if (filter === 'spank_buck') {
         filteredData = inboxData.filter(item => item.type === 'spank_buck');
+    } else if (filter === 'newsletter_signup') {
+        filteredData = inboxData.filter(item => item.type === 'newsletter_signup');
     } else if (filter === 'unread') {
         filteredData = inboxData.filter(item => !item.read);
     }
@@ -251,6 +280,42 @@ function renderInbox() {
                                 <div class="btn-group-vertical w-100">
                                     <button class="btn btn-primary btn-sm" onclick="createQuote(${item.id})">
                                         <i class="fas fa-file-invoice me-1"></i>Create Quote
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="markAsRead(${item.id})">
+                                        <i class="fas fa-check me-1"></i>Mark Read
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (item.type === 'newsletter_signup') {
+            return `
+                <div class="card mb-3 ${readClass}" data-id="${item.id}">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-newspaper me-2 text-warning"></i>
+                            <strong>${item.subject}</strong>
+                            ${unreadBadge}
+                        </div>
+                        <div>
+                            <span class="badge bg-warning text-dark">NEWSLETTER</span>
+                            <small class="text-muted ms-2">${formatTime(item.timestamp)}</small>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6><i class="fas fa-user me-2"></i>${item.name}</h6>
+                                <p class="text-muted mb-2"><i class="fas fa-envelope me-2"></i>${item.email}</p>
+                                <p class="mb-2"><strong>Source:</strong> ${item.source}</p>
+                                <p class="mb-0"><strong>Interests:</strong> ${item.interests.join(', ')}</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <div class="btn-group-vertical w-100">
+                                    <button class="btn btn-warning btn-sm" onclick="copyNewsletterEmail(${item.id})">
+                                        <i class="fas fa-copy me-1"></i>Copy Welcome Email
                                     </button>
                                     <button class="btn btn-outline-secondary btn-sm" onclick="markAsRead(${item.id})">
                                         <i class="fas fa-check me-1"></i>Mark Read
@@ -382,6 +447,56 @@ spankks@contractor.net`;
             document.execCommand('copy');
             document.body.removeChild(textArea);
             alert('Email template copied to clipboard!');
+            markAsRead(id);
+        });
+    }
+}
+
+function copyNewsletterEmail(id) {
+    const item = inboxData.find(item => item.id === id);
+    if (item) {
+        const emailText = `To: ${item.email}
+Subject: Welcome to SPANKKS SKOOL Tips & Special Offers!
+
+Hi ${item.name},
+
+Welcome to the SPANKKS Construction family! Thank you for subscribing to our SPANKKS SKOOL tips and special offers.
+
+🔨 What You'll Receive:
+• Weekly DIY tips and tutorials
+• Exclusive discounts on SPANKKS Construction services
+• Early access to new SPANKKS SKOOL courses
+• Special member-only pricing on construction projects
+
+Your interests: ${item.interests.join(', ')}
+
+🎓 Get Started:
+Visit SPANKKS SKOOL for free DIY courses and earn SPANK Bucks for every course completed!
+
+📞 Contact Us:
+Phone: (808) 778-9132
+Email: spankks@contractor.net
+Website: spankks.construction
+
+Follow us for daily tips and project inspiration!
+
+Best regards,
+John & Maria Spank
+SPANKKS Construction
+"Building Dreams, One Project at a Time"`;
+
+        navigator.clipboard.writeText(emailText).then(() => {
+            alert('Welcome email template copied to clipboard! You can now paste it into your email client.');
+            markAsRead(id);
+        }).catch(() => {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = emailText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('Welcome email template copied to clipboard!');
             markAsRead(id);
         });
     }
