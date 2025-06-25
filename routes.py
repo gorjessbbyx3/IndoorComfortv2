@@ -327,9 +327,9 @@ def get_dashboard_stats():
             'kpis': {'conversion_rate': 0, 'avg_job_value': 0, 'customer_satisfaction': 0, 'staff_utilization': 0},
             'quick_actions': [
                 {'title': 'Inbox', 'url': '/admin/inbox', 'icon': 'fas fa-inbox'},
-                {'title': 'Jobs', 'url': '/admin/jobs', 'icon': 'fas fa-briefcase'},
-                {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-users'},
-                {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'}
+                {'title': 'Quote Builder', 'url': '/admin/sections/quote-builder', 'icon': 'fas fa-file-invoice'},
+                {'title': 'Customer CRM', 'url': '/admin/sections/crm', 'icon': 'fas fa-users'},
+                {'title': 'Calendar', 'url': '/admin/sections/calendar', 'icon': 'fas fa-calendar-plus'}
             ]
         }
 

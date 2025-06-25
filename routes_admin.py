@@ -57,6 +57,41 @@ def admin_settings():
         return redirect('/admin/login')
     return render_template('admin/settings.html')
 
+@admin_bp.route('/sections/<section_name>')
+def admin_section(section_name):
+    """Admin section pages"""
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+    
+    # Map section names to templates
+    section_templates = {
+        'quote-builder': 'admin/sections/quote_builder_section.html',
+        'crm': 'admin/sections/crm_section.html',
+        'calendar': 'admin/sections/calendar_section.html',
+        'jobs': 'admin/sections/jobs_section.html',
+        'financial': 'admin/sections/financial_section.html',
+        'analytics': 'admin/sections/analytics_section.html',
+        'quotes': 'admin/sections/quotes_section.html',
+        'invoices': 'admin/sections/invoices_section.html',
+        'staff': 'admin/sections/staff_management_section.html',
+        'inventory': 'admin/sections/inventory_section.html',
+        'photos': 'admin/sections/photos_section.html',
+        'checklists': 'admin/sections/checklists_section.html',
+        'performance': 'admin/sections/performance_section.html',
+        'csv-management': 'admin/sections/csv_management_section.html',
+        'portal': 'admin/sections/portal_section.html',
+        'service_management': 'admin/sections/service_management_section.html',
+        'notifications': 'admin/sections/notifications_section.html',
+        'backup': 'admin/sections/backup_section.html',
+        'settings': 'admin/sections/settings_section.html'
+    }
+    
+    template = section_templates.get(section_name)
+    if template:
+        return render_template(template)
+    else:
+        return redirect('/admin-home')
+
 # Register blueprint with app
 def register_admin_routes(app):
     app.register_blueprint(admin_bp)
