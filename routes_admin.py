@@ -1049,15 +1049,7 @@ def api_update_staff_pin():
             'message': 'Internal server error'
         }), 500
 
-@app.route('/admin/sections/email-management')
-def admin_email_management():
-    """Email management page"""
-    try:
-        return render_template('admin/sections/email_management_section.html')
-    except Exception as e:
-        logging.error(f"Email management error: {e}")
-        flash('Error loading email management', 'error')
-        return redirect('/admin-home')
+
 
 # Service management route moved to avoid conflicts
 
