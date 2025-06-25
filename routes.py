@@ -430,3 +430,8 @@ def admin_logout():
     session.clear()
     flash('You have been logged out successfully.', 'info')
     return redirect('/admin/login')
+
+@app.route('/client-portal')
+def client_portal():
+    """Client portal landing page"""
+    return render_template('portal/client_portal_landing.html')
