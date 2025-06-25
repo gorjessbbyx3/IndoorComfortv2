@@ -1,0 +1,422 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Inbox - SPANKKS Construction{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Inbox</h1>
+                    <p class="text-muted mb-0">Contact form submissions and SPANK Buck notifications</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-outline-primary" onclick="markAllRead()">
+                        <i class="fas fa-check-double me-1"></i>Mark All Read
+                    </button>
+                    <a href="/admin-home" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Summary -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <div class="h3 mb-2" id="totalNotifications">0</div>
+                    <div>Total Notifications</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <div class="h3 mb-2" id="contactForms">0</div>
+                    <div>Contact Forms</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <div class="h3 mb-2" id="spankBucks">0</div>
+                    <div>SPANK Buck Requests</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body text-center">
+                    <div class="h3 mb-2" id="unreadCount">0</div>
+                    <div>Unread</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="filterType" id="filterAll" value="all" checked>
+                                <label class="btn btn-outline-primary" for="filterAll">All</label>
+                                
+                                <input type="radio" class="btn-check" name="filterType" id="filterContact" value="contact">
+                                <label class="btn btn-outline-info" for="filterContact">Contact Forms</label>
+                                
+                                <input type="radio" class="btn-check" name="filterType" id="filterSpank" value="spank_buck">
+                                <label class="btn btn-outline-success" for="filterSpank">SPANK Bucks</label>
+                                
+                                <input type="radio" class="btn-check" name="filterType" id="filterUnread" value="unread">
+                                <label class="btn btn-outline-warning" for="filterUnread">Unread</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <button class="btn btn-outline-secondary" onclick="refreshInbox()">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inbox Items -->
+    <div class="row">
+        <div class="col-12">
+            <div id="inboxContainer">
+                <!-- Loading state -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading inbox...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let inboxData = [];
+
+// Sample inbox data - replace with real data from backend
+function loadInboxData() {
+    // Simulate contact form submissions and SPANK Buck notifications
+    inboxData = [
+        {
+            id: 1,
+            type: 'contact',
+            subject: 'New Contact Form Submission',
+            name: 'Jessica Houtz',
+            email: 'jhoutz@hawaii.edu',
+            message: 'Hi, I need flooring installation for my living room. About 300 sq ft of laminate. Can you provide a quote?',
+            service: 'Flooring Installation',
+            priority: 'high',
+            timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+            read: false
+        },
+        {
+            id: 2,
+            type: 'spank_buck',
+            subject: 'SPANK Buck Reward Request - Course Completion',
+            name: 'Mike Chen',
+            email: 'mchen@hawaii.rr.com',
+            course: 'Toolbelt Basics',
+            completionTime: '15 minutes',
+            timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000), // 4 hours ago
+            read: false
+        },
+        {
+            id: 3,
+            type: 'contact',
+            subject: 'Service Inquiry - Drywall Repair',
+            name: 'Sarah Kim',
+            email: 'sarah.kim@gmail.com',
+            message: 'I have some holes in my drywall from moving furniture. Need patch work done in 3 rooms.',
+            service: 'Drywall Services',
+            priority: 'medium',
+            timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000), // 6 hours ago
+            read: true
+        },
+        {
+            id: 4,
+            type: 'spank_buck',
+            subject: 'SPANK Buck Reward Request - Course Completion',
+            name: 'Lisa Park',
+            email: 'lisa.park@hawaii.edu',
+            course: 'Hang a Picture Like a Pro',
+            completionTime: '12 minutes',
+            timestamp: new Date(Date.now() - 8 * 60 * 60 * 1000), // 8 hours ago
+            read: true
+        },
+        {
+            id: 5,
+            type: 'contact',
+            subject: 'Consultation Request - Home Renovation',
+            name: 'Robert Smith',
+            email: 'rsmith@yahoo.com',
+            message: 'Planning a kitchen renovation and would like a consultation to discuss scope and pricing.',
+            service: 'Consultation',
+            priority: 'high',
+            timestamp: new Date(Date.now() - 12 * 60 * 60 * 1000), // 12 hours ago
+            read: false
+        }
+    ];
+    
+    updateStats();
+    renderInbox();
+}
+
+function updateStats() {
+    const total = inboxData.length;
+    const contactForms = inboxData.filter(item => item.type === 'contact').length;
+    const spankBucks = inboxData.filter(item => item.type === 'spank_buck').length;
+    const unread = inboxData.filter(item => !item.read).length;
+    
+    document.getElementById('totalNotifications').textContent = total;
+    document.getElementById('contactForms').textContent = contactForms;
+    document.getElementById('spankBucks').textContent = spankBucks;
+    document.getElementById('unreadCount').textContent = unread;
+}
+
+function renderInbox() {
+    const container = document.getElementById('inboxContainer');
+    const filter = document.querySelector('input[name="filterType"]:checked').value;
+    
+    let filteredData = inboxData;
+    
+    if (filter === 'contact') {
+        filteredData = inboxData.filter(item => item.type === 'contact');
+    } else if (filter === 'spank_buck') {
+        filteredData = inboxData.filter(item => item.type === 'spank_buck');
+    } else if (filter === 'unread') {
+        filteredData = inboxData.filter(item => !item.read);
+    }
+    
+    if (filteredData.length === 0) {
+        container.innerHTML = `
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h5>No notifications</h5>
+                    <p class="text-muted">No items found for the selected filter.</p>
+                </div>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = filteredData.map(item => {
+        const readClass = item.read ? '' : 'border-primary';
+        const unreadBadge = item.read ? '' : '<span class="badge bg-primary">New</span>';
+        
+        if (item.type === 'contact') {
+            const priorityColor = item.priority === 'high' ? 'danger' : item.priority === 'medium' ? 'warning' : 'info';
+            
+            return `
+                <div class="card mb-3 ${readClass}" data-id="${item.id}">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-envelope me-2 text-info"></i>
+                            <strong>${item.subject}</strong>
+                            ${unreadBadge}
+                        </div>
+                        <div>
+                            <span class="badge bg-${priorityColor}">${item.priority.toUpperCase()}</span>
+                            <small class="text-muted ms-2">${formatTime(item.timestamp)}</small>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6><i class="fas fa-user me-2"></i>${item.name}</h6>
+                                <p class="text-muted mb-2"><i class="fas fa-envelope me-2"></i>${item.email}</p>
+                                <p class="mb-2"><strong>Service:</strong> ${item.service}</p>
+                                <p class="mb-0">${item.message}</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <div class="btn-group-vertical w-100">
+                                    <button class="btn btn-primary btn-sm" onclick="createQuote(${item.id})">
+                                        <i class="fas fa-file-invoice me-1"></i>Create Quote
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="markAsRead(${item.id})">
+                                        <i class="fas fa-check me-1"></i>Mark Read
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            return `
+                <div class="card mb-3 ${readClass}" data-id="${item.id}">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-graduation-cap me-2 text-success"></i>
+                            <strong>${item.subject}</strong>
+                            ${unreadBadge}
+                        </div>
+                        <div>
+                            <span class="badge bg-success">$5 SPANK BUCK</span>
+                            <small class="text-muted ms-2">${formatTime(item.timestamp)}</small>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h6><i class="fas fa-user me-2"></i>${item.name}</h6>
+                                <p class="text-muted mb-2"><i class="fas fa-envelope me-2"></i>${item.email}</p>
+                                <p class="mb-2"><strong>Course:</strong> ${item.course}</p>
+                                <p class="mb-0"><strong>Completion Time:</strong> ${item.completionTime}</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <div class="btn-group-vertical w-100">
+                                    <a href="/static/images/spank-buck-5.png" download="SPANK-Buck-$5.png" class="btn btn-success btn-sm">
+                                        <i class="fas fa-download me-1"></i>Download $5 SPANK Buck
+                                    </a>
+                                    <button class="btn btn-outline-info btn-sm" onclick="copyEmailDetails(${item.id})">
+                                        <i class="fas fa-copy me-1"></i>Copy Email Info
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="markAsRead(${item.id})">
+                                        <i class="fas fa-check me-1"></i>Mark Read
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    }).join('');
+}
+
+function formatTime(timestamp) {
+    const now = new Date();
+    const diff = now - timestamp;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    
+    if (hours > 0) {
+        return `${hours}h ${minutes}m ago`;
+    } else {
+        return `${minutes}m ago`;
+    }
+}
+
+function markAsRead(id) {
+    const item = inboxData.find(item => item.id === id);
+    if (item) {
+        item.read = true;
+        updateStats();
+        renderInbox();
+    }
+}
+
+function markAllRead() {
+    inboxData.forEach(item => item.read = true);
+    updateStats();
+    renderInbox();
+}
+
+function createQuote(id) {
+    const item = inboxData.find(item => item.id === id);
+    if (item) {
+        // Redirect to quote builder with pre-filled data
+        const params = new URLSearchParams({
+            name: item.name,
+            email: item.email,
+            service: item.service,
+            description: item.message
+        });
+        window.location.href = `/admin/quote-builder?${params.toString()}`;
+    }
+}
+
+function copyEmailDetails(id) {
+    const item = inboxData.find(item => item.id === id);
+    if (item) {
+        const emailText = `To: ${item.email}
+Subject: Congratulations! Your $5 SPANK Buck Reward
+
+Hi ${item.name},
+
+Congratulations on completing the "${item.course}" course on SPANKKS SKOOL!
+
+As promised, here's your $5 SPANK Buck reward for your dedication to learning. You can use this credit toward any SPANKKS Construction service.
+
+Course completed: ${item.course}
+Completion time: ${item.completionTime}
+Reward: $5 SPANK Buck
+
+Thank you for choosing SPANKKS SKOOL for your DIY education. Keep learning and building!
+
+Best regards,
+John & Maria Spank
+SPANKKS Construction
+(808) 778-9132
+spankks@contractor.net`;
+
+        navigator.clipboard.writeText(emailText).then(() => {
+            alert('Email template copied to clipboard! You can now paste it into your email client.');
+            markAsRead(id);
+        }).catch(() => {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = emailText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('Email template copied to clipboard!');
+            markAsRead(id);
+        });
+    }
+}
+
+function refreshInbox() {
+    document.getElementById('inboxContainer').innerHTML = `
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Refreshing inbox...</p>
+            </div>
+        </div>
+    `;
+    
+    setTimeout(() => {
+        loadInboxData();
+    }, 1000);
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    loadInboxData();
+    
+    // Filter change handler
+    document.querySelectorAll('input[name="filterType"]').forEach(radio => {
+        radio.addEventListener('change', renderInbox);
+    });
+    
+    // Auto refresh every 2 minutes
+    setInterval(() => {
+        loadInboxData();
+    }, 120000);
+});
+</script>
+{% endblock %}
