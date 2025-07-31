@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a simplified, clean Flask-based web application template for service-based businesses. The complex business platform has been removed and replaced with a minimal, focused template that uses the proper template structure. Features a clean customer-facing website and basic admin functionality using the organized template system.
+This is a professional HVAC services website for "Indoor Comfort Systems" built with Flask. The application features a clean, modern design focused on heating, ventilation, and air conditioning services. Built using organized template structure with proper navigation and HVAC-specific content for customer-facing website and basic admin functionality.
 
 ## System Architecture
 
@@ -81,7 +81,7 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 ## Recent Changes
 
-- July 31, 2025. **Complete Platform Cleanup**: Removed the complex business management platform and replaced it with a clean, simple Flask template. Deleted all unnecessary services, models, analytics, auth systems, file storage, and database components. Created minimal app.py with basic routes, cleaned up template structure to use proper organized templates from templates/ folder, and simplified to essential functionality only. App now runs cleanly with public website templates and basic admin dashboard.
+- July 31, 2025. **Indoor Comfort Systems HVAC Transformation**: Successfully replaced complex business management platform with professional Indoor Comfort Systems HVAC website. Updated all branding from "Business Platform" to "Indoor Comfort Systems" with snowflake icon for HVAC theme. Created proper template structure with templates/public/base.html containing HVAC-focused navigation (Air Conditioning, Heating, Indoor Air Quality services). Updated JavaScript console messages, services data to HVAC-specific content (AC installation/repair, heating systems, indoor air quality). Established clean Flask routes for /air-conditioning, /heating, /indoor-air-quality pages. App now displays professional HVAC services website with proper branding and navigation structure.
 
 - July 31, 2025. **PostgreSQL to DuckDB Migration**: Completely removed PostgreSQL dependency and converted to DuckDB local file database. Eliminated all database seeding and sample data to create clean empty database ready for authentic business data. Updated dependencies (removed psycopg2-binary, added duckdb), simplified database service layer, and created business_platform.duckdb file. No SQLAlchemy complexity - direct DuckDB connections for better performance and simplicity.
 
