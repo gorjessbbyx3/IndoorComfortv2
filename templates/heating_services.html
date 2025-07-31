@@ -1,0 +1,123 @@
+{% extends "public/base.html" %}
+{% block title %}Heating Services - Annette Hale's Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="page-header text-center mb-5">
+                    <h1 class="display-4 fw-bold">Professional Heating Services</h1>
+                    <p class="lead">Reliable heating solutions for North Alabama homes and businesses</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="service-detail-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fire text-danger"></i>
+                    </div>
+                    <h3>Furnace Installation & Repair</h3>
+                    <p>Professional furnace installation and repair services for all major brands. Our certified technicians ensure your heating system operates efficiently and safely.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Gas and electric furnace installation</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Emergency furnace repair</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Annual maintenance plans</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Energy efficiency upgrades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card">
+                    <div class="service-icon">
+                        <i class="fas fa-thermometer-half text-primary"></i>
+                    </div>
+                    <h3>Heat Pump Services</h3>
+                    <p>Complete heat pump installation, repair, and maintenance services. Perfect for Alabama's moderate climate.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Heat pump installation</li>
+                        <li><i class="fas fa-check text-success me-2"></i>System diagnostics</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Refrigerant services</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Preventive maintenance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exclamation-circle text-warning"></i>
+                    </div>
+                    <h3>Emergency Heating Repair</h3>
+                    <p>24/7 emergency heating repair services when your system fails unexpectedly during cold weather.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>24/7 availability</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Same-day service</li>
+                        <li><i class="fas fa-check text-success me-2"></i>All makes and models</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Upfront pricing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs text-info"></i>
+                    </div>
+                    <h3>Heating System Maintenance</h3>
+                    <p>Regular maintenance keeps your heating system running efficiently and extends its lifespan.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Complete system inspection</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Filter replacement</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Performance optimization</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Safety checks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-12 text-center">
+                <div class="cta-section">
+                    <h3>Need Heating Service?</h3>
+                    <p class="lead">Contact us today for professional heating solutions</p>
+                    <div class="cta-buttons">
+                        <a href="/quote-request" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-calculator me-2"></i>Get Free Quote
+                        </a>
+                        <a href="tel:256-885-0430" class="btn btn-outline-danger btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.service-detail-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: 100%;
+    margin-bottom: 2rem;
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.cta-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 3rem;
+    border-radius: 15px;
+    margin-top: 2rem;
+}
+</style>
+{% endblock %}
