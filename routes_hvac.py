@@ -84,11 +84,6 @@ def register_hvac_routes(app):
         """AI-powered quote request page"""
         return render_template('quote_request.html')
 
-    @app.route('/service-areas')
-    def service_areas():
-        """Service areas page"""
-        return render_template('service_areas.html')
-
     @app.route('/api/service-area-check', methods=['POST'])
     def service_area_check():
         """Check if location is in service area"""
