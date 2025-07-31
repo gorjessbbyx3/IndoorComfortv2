@@ -28,7 +28,7 @@
 body {
     font-family: var(--font-family);
     line-height: 1.6;
-    color: var(--dark-color);
+    color: #2c3e50;
     background-color: var(--white);
 }
 
@@ -38,6 +38,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
+    color: #1a252f;
 }
 
 .display-1, .display-2, .display-3, .display-4, .display-5 {
@@ -71,7 +72,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .navbar-nav .nav-link {
     font-weight: 500;
-    color: var(--dark-color);
+    color: #34495e;
     padding: 0.5rem 1rem;
     transition: color 0.3s ease;
 }
@@ -220,7 +221,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0.5rem 0;
     padding-left: 1.5rem;
     position: relative;
-    color: var(--secondary-color);
+    color: #5d6d7e;
 }
 
 .service-list li:before {
