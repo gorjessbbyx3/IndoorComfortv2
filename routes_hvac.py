@@ -98,7 +98,7 @@ def register_hvac_routes(app):
     
     @app.route('/financing')
     def financing():
-        """Financing Options page"""
+        """Financing Options page with GreenSky integration"""
         return render_template('financing.html')
     
     @app.route('/service-areas')
