@@ -12,8 +12,8 @@
 <!-- Admin Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-        <a class="navbar-brand text-white" href="/admin/dashboard">
-            <i class="fas fa-tools me-2 text-white"></i>Indoor Comfort Systems Admin
+        <a class="navbar-brand" href="/admin/dashboard">
+            <i class="fas fa-tools me-2"></i>Indoor Comfort Systems Admin
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
             <span class="navbar-toggler-icon"></span>
@@ -21,38 +21,38 @@
         <div class="collapse navbar-collapse" id="adminNavbar">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="{{ url_for('admin.dashboard') }}">
-                        <i class="fas fa-tachometer-alt me-1 text-white"></i>Dashboard
+                    <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
+                        <i class="fas fa-tachometer-alt me-1"></i>Dashboard
                     </a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
-                        <i class="fas fa-cogs me-1 text-white"></i>Management
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="fas fa-cogs me-1"></i>Management
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item text-white" href="/admin/sections/staff-crm" style="background-color: #343a40;">
-                            <i class="fas fa-users me-1 text-white"></i>Staff CRM
+                        <li><a class="dropdown-item" href="/admin/sections/staff-crm">
+                            <i class="fas fa-users me-1"></i>Staff CRM
                         </a></li>
-                        <li><a class="dropdown-item text-white" href="/admin/sections/notifications" style="background-color: #343a40;">
-                            <i class="fas fa-bell me-1 text-white"></i>Notifications
+                        <li><a class="dropdown-item" href="/admin/sections/notifications">
+                            <i class="fas fa-bell me-1"></i>Notifications
                         </a></li>
-                        <li><a class="dropdown-item text-white" href="/admin/sections/csv-management" style="background-color: #343a40;">
-                            <i class="fas fa-file-csv me-1 text-white"></i>Data Export
+                        <li><a class="dropdown-item" href="/admin/sections/csv-management">
+                            <i class="fas fa-file-csv me-1"></i>Data Export
                         </a></li>
-                        <li><a class="dropdown-item text-white" href="/admin/sections/backup" style="background-color: #343a40;">
-                            <i class="fas fa-database me-1 text-white"></i>Backup
+                        <li><a class="dropdown-item" href="/admin/sections/backup">
+                            <i class="fas fa-database me-1"></i>Backup
                         </a></li>
                     </ul>
                 </li>
             </ul>
             <ul class="navbar-nav">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
-                        <i class="fas fa-user me-1 text-white"></i>{{ session.admin_user or 'Admin' }}
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>{{ session.admin_user or 'Admin' }}
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item text-white" href="/admin/logout" style="background-color: #343a40;">
-                            <i class="fas fa-sign-out-alt me-1 text-white"></i>Logout
+                        <li><a class="dropdown-item" href="/admin/logout">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
                         </a></li>
                     </ul>
                 </li>
@@ -76,7 +76,7 @@
 {% endwith %}
 
 <!-- Main Content -->
-<div class="container-fluid mt-4 text-white" style="background-color: #212529; min-height: 100vh;">
+<div class="container-fluid mt-4">
     {% block content %}{% endblock %}
 </div>
 {% endblock %}
