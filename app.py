@@ -1,7 +1,8 @@
 import os
 import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
-from services.postgresql_service import PostgreSQLService
+from services.upstash_vector_service import init_upstash_vector_service, get_upstash_vector_service
+from services.enhanced_client_portal_service import EnhancedClientPortalService
 
 # Configure logging
 logging.basicConfig(
@@ -12,9 +13,6 @@ logging.basicConfig(
 # Initialize Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
-
-# Initialize PostgreSQL service
-db_service = PostgreSQLService()
 
 # Initialize services data in database if not exists
 def init_services_data():
@@ -69,6 +67,29 @@ def get_services():
             {'name': 'Indoor Air Quality', 'description': 'Improve your home air quality systems', 'price': 'Starting at $150/service'}
         ]
 
+# Initialize services
+def init_services():
+    """Initialize all application services"""
+    try:
+        # Initialize Upstash Vector service
+        vector_service = init_upstash_vector_service()
+        logging.info("✓ Upstash Vector service initialized")
+
+        # Initialize Enhanced Client Portal Service
+        global portal_service
+        portal_service = EnhancedClientPortalService()
+        logging.info("✓ Enhanced Client Portal service initialized")
+
+        logging.info("✓ All services initialized successfully")
+        return vector_service
+
+    except Exception as e:
+        logging.error(f"Error initializing services: {e}")
+        return None
+
+# Initialize vector database and services
+vector_service = init_services()
+
 # Routes
 @app.route('/')
 def home():
@@ -110,22 +131,22 @@ def consultation():
     """Consultation request page"""
     if request.method == 'POST':
         try:
-            with db_service.get_connection() as conn:
-                # Get next ID for contact
-                max_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM contacts").fetchone()
-                next_id = max_id_result[0] if max_id_result else 1
+            name = request.form.get('name')
+            email = request.form.get('email')
+            phone = request.form.get('phone')
+            service = request.form.get('service')
+            budget_range = request.form.get('budget_range')
+            message = request.form.get('message')
 
-                conn.execute("""
-                    INSERT INTO contacts (id, name, email, phone, service, message)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                """, (
-                    next_id,
-                    request.form.get('name'),
-                    request.form.get('email'),
-                    request.form.get('phone'),
-                    request.form.get('service'),
-                    request.form.get('message')
-                ))
+            # Save to vector database
+            if vector_service:
+                success = vector_service.insert_contact(
+                    name=name,
+                    email=email,
+                    phone=phone,
+                    message=f"Service: {service}\nBudget: {budget_range}\nMessage: {message}"
+                )
+
             flash('Thank you for your consultation request. We will contact you soon!', 'success')
             logging.info(f"New consultation request from {request.form.get('name')}")
         except Exception as e:
@@ -189,50 +210,32 @@ def client_portal_dashboard():
 
 @app.route('/admin/dashboard')
 def admin_dashboard():
-    """Admin dashboard"""
+    """Admin dashboard with enhanced features"""
     try:
-        with db_service.get_connection() as conn:
-            # Get contact statistics
-            contacts_result = conn.execute("SELECT COUNT(*) FROM contacts").fetchone()
-            services_result = conn.execute("SELECT COUNT(*) FROM services WHERE active = TRUE").fetchone()
+        contacts = []
+        if vector_service:
+            contacts = vector_service.get_contacts()
 
-            total_contacts = contacts_result[0] if contacts_result else 0
-            total_services = services_result[0] if services_result else 0
+        # Enhanced dashboard stats
+        total_contacts = len(contacts)
+        recent_contacts = len([c for c in contacts if 'created_at' in c])
 
-            # Get recent contacts
-            recent_contacts_data = conn.execute("""
-                SELECT name, email, phone, service, message, created_at 
-                FROM contacts 
-                ORDER BY created_at DESC 
-                LIMIT 5
-            """).fetchall()
-
-            recent_contacts = [
-                {
-                    'name': row[0],
-                    'email': row[1], 
-                    'phone': row[2],
-                    'service': row[3],
-                    'message': row[4],
-                    'created_at': row[5]
-                }
-                for row in recent_contacts_data
-            ]
+        # Calculate conversion metrics
+        services_requested = {}
+        for contact in contacts:
+            service = contact.get('service', 'General Inquiry')
+            services_requested[service] = services_requested.get(service, 0) + 1
 
         stats = {
             'total_contacts': total_contacts,
-            'total_services': total_services,
-            'recent_contacts': recent_contacts
-        }
-    except Exception as e:
-        logging.error(f"Error loading dashboard stats: {e}")
-        stats = {
-            'total_contacts': 0,
-            'total_services': 0,
-            'recent_contacts': []
+            'recent_contacts': recent_contacts,
+            'services_requested': services_requested
         }
 
-    return render_template('admin/dashboard/main.html', stats=stats)
+        return render_template('admin/dashboard/main.html', stats=stats)
+    except Exception as e:
+        logging.error(f"Error loading dashboard stats: {e}")
+        return render_template('admin/dashboard/main.html', stats={})
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

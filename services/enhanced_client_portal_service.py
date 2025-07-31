@@ -4,14 +4,15 @@ Enhanced Client Portal Service - PIN security, payment history, and digital quot
 Handles secure client authentication, invoice tracking, and quote approval workflows
 """
 
-import json
 import os
+import json
 import logging
 import secrets
 import string
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 import pytz
+from services.upstash_vector_service import get_upstash_vector_service
 
 class EnhancedClientPortalService:
     def __init__(self):
@@ -20,6 +21,8 @@ class EnhancedClientPortalService:
         self.quote_approvals_file = 'data/quote_approvals.json'
         self.portal_sessions_file = 'data/portal_sessions.json'
         self._ensure_data_files()
+        self.logger = logging.getLogger(__name__)
+        self.vector_service = get_upstash_vector_service()
 
     def _ensure_data_files(self):
         """Ensure portal data files exist"""
@@ -523,6 +526,98 @@ class EnhancedClientPortalService:
             next_steps.append("Contact SPANKKS Construction for current project status")
 
         return next_steps
-```
+    
+    def get_client_data(self, client_email: str) -> Dict:
+        """Get comprehensive client data using vector similarity search"""
+        try:
+            # Use vector search to find client-related data
+            client_contacts = []
+            if self.vector_service:
+                client_contacts = self.vector_service.get_contacts_by_similarity(client_email, limit=5)
 
-Here's the complete modified code, incorporating timezone conversion and DuckDB storage:
+            client_data = {
+                'profile': self._get_client_profile(client_email, client_contacts),
+                'quotes': self._get_client_quotes(client_email),
+                'invoices': self._get_client_invoices(client_email),
+                'jobs': self._get_client_jobs(client_email),
+                'photos': self._get_client_photos(client_email),
+                'timeline': self._generate_client_timeline(client_email),
+                'metrics': self._calculate_client_metrics(client_email)
+            }
+
+            return client_data
+
+        except Exception as e:
+            self.logger.error(f"Error getting client data: {e}")
+            return self._get_fallback_client_data(client_email)
+
+    def _get_client_profile(self, client_email: str, client_contacts: List[Dict] = None) -> Dict:
+        """Get client profile information."""
+        # Placeholder implementation, replace with actual data retrieval
+        return {
+            'email': client_email,
+            'name': 'Client Name',  # Replace with actual client name
+            'phone': '123-456-7890',  # Replace with actual client phone
+            'address': '123 Main St, Anytown, USA'  # Replace with actual client address
+        }
+
+    def _get_client_quotes(self, client_email: str) -> List[Dict]:
+        """Get client quotes."""
+        # Placeholder implementation, replace with actual data retrieval
+        return [
+            {'quote_number': 'Q-2023-001', 'amount': 5000.00, 'status': 'Approved'},
+            {'quote_number': 'Q-2023-002', 'amount': 7500.00, 'status': 'Pending'}
+        ]
+
+    def _get_client_invoices(self, client_email: str) -> List[Dict]:
+        """Get client invoices."""
+        # Placeholder implementation, replace with actual data retrieval
+        return [
+            {'invoice_number': 'I-2023-001', 'amount': 2500.00, 'status': 'Paid'},
+            {'invoice_number': 'I-2023-002', 'amount': 3750.00, 'status': 'Unpaid'}
+        ]
+
+    def _get_client_jobs(self, client_email: str) -> List[Dict]:
+        """Get client jobs."""
+        # Placeholder implementation, replace with actual data retrieval
+        return [
+            {'job_id': 'J-2023-001', 'description': 'Kitchen Remodel', 'status': 'Completed'},
+            {'job_id': 'J-2023-002', 'description': 'Bathroom Upgrade', 'status': 'In Progress'}
+        ]
+
+    def _get_client_photos(self, client_email: str) -> List[Dict]:
+        """Get client photos."""
+        # Placeholder implementation, replace with actual data retrieval
+        return [
+            {'photo_id': 'P-2023-001', 'description': 'Kitchen Before'},
+            {'photo_id': 'P-2023-002', 'description': 'Kitchen After'}
+        ]
+
+    def _generate_client_timeline(self, client_email: str) -> List[Dict]:
+        """Generate client timeline."""
+        # Placeholder implementation, replace with actual timeline generation
+        return [
+            {'date': '2023-01-01', 'event': 'Job Started', 'description': 'Kitchen Remodel Started'},
+            {'date': '2023-02-01', 'event': 'Job Completed', 'description': 'Kitchen Remodel Completed'}
+        ]
+
+    def _calculate_client_metrics(self, client_email: str) -> Dict:
+        """Calculate client metrics."""
+        # Placeholder implementation, replace with actual metrics calculation
+        return {
+            'total_spent': 10000.00,
+            'jobs_completed': 1,
+            'average_job_value': 5000.00
+        }
+
+    def _get_fallback_client_data(self, client_email: str) -> Dict:
+        """Return fallback client data."""
+        return {
+            'profile': {'email': client_email, 'name': 'Fallback Client', 'phone': 'N/A', 'address': 'N/A'},
+            'quotes': [],
+            'invoices': [],
+            'jobs': [],
+            'photos': [],
+            'timeline': [],
+            'metrics': {}
+        }

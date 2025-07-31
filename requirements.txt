@@ -27,3 +27,4 @@ flask-wtf
 openai
 duckdb[motherduck]
 pandas
+upstash-vector
