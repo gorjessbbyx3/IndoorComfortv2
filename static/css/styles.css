@@ -34,7 +34,7 @@
 body {
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    color: rgba(108, 117, 125, 0.8);
+    color: #495057;
     background-color: var(--white);
     font-size: 20px; /* Further increased base font size */
 }
@@ -45,7 +45,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
-    color: rgba(73, 80, 87, 0.85);
+    color: #343a40;
 }
 
 h1 { font-size: 4rem; }
