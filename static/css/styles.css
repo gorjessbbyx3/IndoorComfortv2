@@ -166,7 +166,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Professional Header Section with Animated Background */
 .hero-section {
-    background: linear-gradient(135deg, var(--hvac-primary) 0%, var(--hvac-secondary) 100%);
+    background: transparent;
     padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
