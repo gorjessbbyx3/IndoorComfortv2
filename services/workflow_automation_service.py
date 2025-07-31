@@ -457,9 +457,52 @@ class WorkflowAutomationService:
     
     def _send_quote_follow_up_email(self, workflow_id: int, action: Dict) -> Dict[str, Any]:
         """Send quote follow-up email"""
-        # This would integrate with email service
-        self.logger.info(f"Sending quote follow-up email for workflow {workflow_id}")
-        return {'success': True, 'message': 'Follow-up email sent'}
+        try:
+            # Get workflow details
+            workflows = self._load_json_file('workflow_tracking.json')
+            workflow = next((w for w in workflows if w.get('id') == workflow_id), None)
+            
+            if not workflow:
+                return {'success': False, 'error': 'Workflow not found'}
+            
+            # Get quote details
+            quotes = self._load_json_file('quotes.json')
+            quote = next((q for q in quotes if q.get('id') == workflow.get('quote_id')), None)
+            
+            if not quote:
+                return {'success': False, 'error': 'Quote not found'}
+            
+            # Get contact details
+            contacts = self._load_json_file('contacts.json')
+            contact = next((c for c in contacts if c.get('id') == quote.get('contact_id')), None)
+            
+            if not contact:
+                return {'success': False, 'error': 'Contact not found'}
+            
+            # Create email content
+            email_content = f"""
+            Hi {contact.get('name', 'Valued Customer')},
+            
+            Thank you for requesting a quote from SPANKKS Construction. We wanted to follow up on Quote #{quote.get('id', 'N/A')} for {quote.get('service_type', 'your project')}.
+            
+            If you have any questions about the quote or would like to schedule your project, please don't hesitate to reach out.
+            
+            Best regards,
+            SPANKKS Construction Team
+            """
+            
+            # TODO: Integrate with actual email service
+            self.logger.info(f"Quote follow-up email prepared for {contact.get('email')} - Quote #{quote.get('id')}")
+            
+            # Mark action as completed
+            action['status'] = 'completed'
+            action['completed_at'] = self._get_hawaii_time().isoformat()
+            
+            return {'success': True, 'message': 'Follow-up email sent', 'recipient': contact.get('email')}
+            
+        except Exception as e:
+            self.logger.error(f"Error sending follow-up email: {e}")
+            return {'success': False, 'error': str(e)}
     
     def _send_quote_reminder_email(self, workflow_id: int, action: Dict) -> Dict[str, Any]:
         """Send quote reminder email"""

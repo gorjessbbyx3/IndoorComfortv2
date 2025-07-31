@@ -144,69 +144,72 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                {% for member in staff %}
-                                <tr data-staff-id="{{ member.staff_id }}" data-role="{{ member.role }}">
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-circle me-2">
-                                                {{ member.name[:2].upper() }}
+                            
+                            <tbody id="staffTableBody">
+                                {% if staff %}
+                                    {% for member in staff %}
+                                    <tr data-staff-id="{{ member.staff_id }}" data-role="{{ member.role }}">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-circle me-2">
+                                                    {{ member.name[:2].upper() }}
+                                                </div>
+                                                <div>
+                                                    <strong>{{ member.name }}</strong>
+                                                    <br><small class="text-muted">{{ member.staff_id }}</small>
+                                                </div>
                                             </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{{ 'primary' if 'Owner' in member.role else 'secondary' }}">
+                                                {{ member.role }}
+                                            </span>
+                                        </td>
+                                        <td>
                                             <div>
-                                                <strong>{{ member.name }}</strong>
-                                                <br><small class="text-muted">{{ member.staff_id }}</small>
+                                                <small>{{ member.email or 'No email' }}</small><br>
+                                                <small>{{ member.phone or 'No phone' }}</small>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-{{ 'primary' if 'Owner' in member.role else 'secondary' }}">
-                                            {{ member.role }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div>
-                                            <small>{{ member.email or 'No email' }}</small><br>
-                                            <small>{{ member.phone or 'No phone' }}</small>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <small>{{ member.skills or 'Not specified' }}</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-{{ 'success' if member.availability == 'Full-time' else 'warning' }}">
-                                            {{ member.availability or 'Not set' }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <strong>{{ member.hours_this_week or 0 }}h</strong>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-info">{{ member.active_jobs or 0 }}</span>                                    </td>
-                                    <td>
-                                        <span class="badge bg-{{ 'success' if member.active else 'danger' }}">
-                                            {{ 'Active' if member.active else 'Inactive' }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="btn-group btn-group-sm">
-                                            <button class="btn btn-outline-primary" onclick="editStaff('{{ member.staff_id }}')" title="Edit Staff">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button class="btn btn-outline-info" onclick="viewTimeLog('{{ member.staff_id }}')" title="Time Log">
-                                                <i class="fas fa-clock"></i>
-                                            </button>
-                                            <button class="btn btn-outline-warning" onclick="manageAccess('{{ member.staff_id }}')" title="Portal Access">
-                                                <i class="fas fa-key"></i>
-                                            </button>
-                                            <button class="btn btn-outline-{{ 'danger' if member.active else 'success' }}" 
-                                                    onclick="toggleStaffStatus('{{ member.staff_id }}', {{ member.active|lower }})" 
-                                                    title="{{ 'Deactivate' if member.active else 'Activate' }}">
-                                                <i class="fas fa-{{ 'user-slash' if member.active else 'user-check' }}"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {% endfor %}
+                                        </td>
+                                        <td>
+                                            <small>{{ member.skills or 'Not specified' }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if member.availability == 'Full-time' else 'warning' }}">
+                                                {{ member.availability or 'Not set' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>{{ member.hours_this_week or 0 }}h</strong>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">{{ member.active_jobs or 0 }}</span>                                    </td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if member.active else 'danger' }}">
+                                                {{ 'Active' if member.active else 'Inactive' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary" onclick="editStaff('{{ member.staff_id }}')" title="Edit Staff">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-outline-info" onclick="viewTimeLog('{{ member.staff_id }}')" title="Time Log">
+                                                    <i class="fas fa-clock"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning" onclick="manageAccess('{{ member.staff_id }}')" title="Portal Access">
+                                                    <i class="fas fa-key"></i>
+                                                </button>
+                                                <button class="btn btn-outline-{{ 'danger' if member.active else 'success' }}" 
+                                                        onclick="toggleStaffStatus('{{ member.staff_id }}', {{ member.active|lower }})" 
+                                                        title="{{ 'Deactivate' if member.active else 'Activate' }}">
+                                                    <i class="fas fa-{{ 'user-slash' if member.active else 'user-check' }}"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% endif %}
                             </tbody>
                         </table>
                     </div>
@@ -557,7 +560,7 @@ function filterStaff(role) {
 function addNewStaff() {
     document.getElementById('staffModalTitle').textContent = 'Add New Staff Member';
     document.getElementById('staffForm').reset();
-    
+
     // Handle Bootstrap modal properly
     const modal = document.getElementById('staffModal');
     if (window.bootstrap && window.bootstrap.Modal) {
@@ -567,7 +570,7 @@ function addNewStaff() {
         modal.style.display = 'block';
         modal.classList.add('show');
         document.body.classList.add('modal-open');
-        
+
         // Add backdrop
         const backdrop = document.createElement('div');
         backdrop.className = 'modal-backdrop fade show';
@@ -578,7 +581,7 @@ function addNewStaff() {
 function editStaff(staffId) {
     document.getElementById('staffModalTitle').textContent = 'Edit Staff Member';
     // Load staff data and populate form
-    
+
     // Handle Bootstrap modal properly
     const modal = document.getElementById('staffModal');
     if (window.bootstrap && window.bootstrap.Modal) {
@@ -588,7 +591,7 @@ function editStaff(staffId) {
         modal.style.display = 'block';
         modal.classList.add('show');
         document.body.classList.add('modal-open');
-        
+
         // Add backdrop
         const backdrop = document.createElement('div');
         backdrop.className = 'modal-backdrop fade show';

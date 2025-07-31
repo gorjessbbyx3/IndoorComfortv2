@@ -11,6 +11,16 @@ class AILeadGenerator:
     
     def analyze_contact_message(self, message):
         """Analyze a contact message for urgency, service type, and lead quality"""
+        # Input validation
+        if not message or not hasattr(message, 'name'):
+            return {"error": "Invalid message object provided"}
+        
+        # Check for required fields
+        required_fields = ['name', 'email', 'message']
+        for field in required_fields:
+            if not hasattr(message, field) or not getattr(message, field):
+                return {"error": f"Missing required field: {field}"}
+        
         try:
             prompt = f"""
             Analyze this customer message for a handyman business and provide insights:

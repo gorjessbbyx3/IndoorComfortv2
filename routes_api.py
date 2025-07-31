@@ -314,6 +314,15 @@ def api_admin_create_job():
     try:
         data = request.get_json()
         
+        if not data:
+            return jsonify({'success': False, 'error': 'No data provided'}), 400
+        
+        # Validate required fields
+        required_fields = ['client_name', 'service_type', 'scheduled_date']
+        for field in required_fields:
+            if not data.get(field):
+                return jsonify({'success': False, 'error': f'Missing required field: {field}'}), 400
+        
         # Generate job ID
         job_id = f"JOB{int(datetime.now().timestamp() * 1000)}"
         

@@ -569,8 +569,49 @@ class BusinessIntelligence:
 
     def _analyze_contact_messages(self, messages):
         """Analyze contact message content"""
-        # Basic analysis for now
-        return {'total_messages': len(messages)}
+        if not messages:
+            return {'total_messages': 0, 'analysis': 'No messages to analyze'}
+        
+        # Analyze message patterns
+        urgent_keywords = ['urgent', 'emergency', 'asap', 'immediately', 'broken', 'leak', 'flooding']
+        service_keywords = {
+            'drywall': ['drywall', 'wall', 'patch', 'hole'],
+            'plumbing': ['plumbing', 'pipe', 'leak', 'drain', 'toilet', 'faucet'],
+            'electrical': ['electrical', 'electric', 'wire', 'outlet', 'switch'],
+            'flooring': ['floor', 'tile', 'carpet', 'hardwood', 'laminate'],
+            'painting': ['paint', 'painting', 'color', 'interior', 'exterior']
+        }
+        
+        analysis = {
+            'total_messages': len(messages),
+            'urgent_count': 0,
+            'service_breakdown': {},
+            'response_needed': 0,
+            'average_message_length': 0
+        }
+        
+        total_length = 0
+        for message in messages:
+            message_text = str(message.get('message', '')).lower()
+            total_length += len(message_text)
+            
+            # Check for urgency
+            if any(keyword in message_text for keyword in urgent_keywords):
+                analysis['urgent_count'] += 1
+            
+            # Check response status
+            if message.get('status') in ['unread', 'pending']:
+                analysis['response_needed'] += 1
+            
+            # Categorize by service type
+            for service, keywords in service_keywords.items():
+                if any(keyword in message_text for keyword in keywords):
+                    analysis['service_breakdown'][service] = analysis['service_breakdown'].get(service, 0) + 1
+        
+        analysis['average_message_length'] = total_length / len(messages) if messages else 0
+        analysis['urgency_rate'] = (analysis['urgent_count'] / len(messages)) * 100 if messages else 0
+        
+        return analysis
 
     def _calculate_authentic_trends(self, requests):
         """Trend calculations using verified data"""
