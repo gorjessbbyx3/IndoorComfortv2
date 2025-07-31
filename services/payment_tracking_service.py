@@ -55,7 +55,7 @@ class PaymentTrackingService:
             'payment_id': payment_id,
             'invoice_id': invoice_id,
             'amount': float(amount),
-            'payment_method': payment_method,  # cash, check, venmo, zelle, stripe, square
+            'payment_method': payment_method,  # cash, check, venmo, zelle
             'payment_date': hawaii_now.isoformat(),
             'received_by': received_by,
             'notes': notes,
