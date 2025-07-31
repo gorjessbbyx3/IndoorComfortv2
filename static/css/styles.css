@@ -1,19 +1,19 @@
 /* Indoor Comfort Systems - Professional HVAC Website Styles */
 
 :root {
-    --primary-color: #0d6efd;
+    --primary-color: #1a365d;
     --secondary-color: #6c757d;
     --success-color: #198754;
-    --warning-color: #ffc107;
+    --warning-color: #f56500;
     --danger-color: #dc3545;
     --info-color: #0dcaf0;
     --light-color: #f8f9fa;
     --dark-color: #212529;
     --white: #ffffff;
 
-    --hvac-primary: #1e40af;
-    --hvac-secondary: #3b82f6;
-    --hvac-accent: #fbbf24;
+    --hvac-primary: #1a365d;
+    --hvac-secondary: #2d5a8a;
+    --hvac-accent: #f56500;
 
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --heading-font: 'Inter', sans-serif;
