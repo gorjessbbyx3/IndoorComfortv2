@@ -29,3 +29,9 @@ beautifulsoup4
 lxml
 requests
 beautifulsoup4
+trafilatura
+beautifulsoup4
+pillow
+requests
+trafilatura
+urllib3

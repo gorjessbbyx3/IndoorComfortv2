@@ -1,377 +1,267 @@
-
-"""
-Image Scraper Service for IndoorComfortHSV
-Scrapes images from https://www.indoorcomforthsv.com with proper handling and storage
-"""
-
 import os
 import requests
-from bs4 import BeautifulSoup
-import logging
-from urllib.parse import urljoin, urlparse
-from pathlib import Path
-import hashlib
-from datetime import datetime
-from typing import Dict, List, Optional
 import time
+from urllib.parse import urljoin, urlparse
+from bs4 import BeautifulSoup
+from PIL import Image
+import logging
 
 logger = logging.getLogger(__name__)
 
 class ImageScraperService:
-    """Service to scrape images from IndoorComfortHSV website"""
-    
     def __init__(self):
-        self.base_url = "https://www.indoorcomforthsv.com"
-        self.storage_path = Path("storage/scraped_images")
-        self.allowed_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'}
-        self.headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
         self.session = requests.Session()
-        self.session.headers.update(self.headers)
+        self.session.headers.update({
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+        })
+        self.base_url = "https://indoorcomforthsv.com"
+        self.images_dir = "static/images/scraped"
         
-        # Create storage directory
-        self.storage_path.mkdir(parents=True, exist_ok=True)
-    
-    def scrape_all_images(self) -> Dict:
-        """Scrape all images from the website"""
+        # Create images directory if it doesn't exist
+        os.makedirs(self.images_dir, exist_ok=True)
+        
+    def scrape_website_images(self):
+        """Scrape images from the IndoorComfortHSV.com website"""
         try:
-            results = {
-                'success': True,
-                'total_images': 0,
-                'downloaded_images': 0,
-                'failed_downloads': 0,
-                'images': [],
-                'errors': []
-            }
+            logger.info(f"Starting image scraping from {self.base_url}")
             
-            # Get main page content
-            logger.info(f"Scraping images from {self.base_url}")
-            response = self.session.get(self.base_url, timeout=30)
+            # Get the main page
+            response = self.session.get(self.base_url, timeout=10)
             response.raise_for_status()
             
             soup = BeautifulSoup(response.content, 'html.parser')
             
-            # Find all images
-            image_tags = soup.find_all('img')
-            results['total_images'] = len(image_tags)
+            # Find all image elements
+            img_tags = soup.find_all('img')
             
-            logger.info(f"Found {len(image_tags)} image tags")
+            scraped_images = []
             
-            for img_tag in image_tags:
-                try:
-                    # Get image source
-                    img_src = img_tag.get('src') or img_tag.get('data-src')
-                    if not img_src:
-                        continue
+            for img in img_tags:
+                # Get image source
+                img_src = img.get('src') or img.get('data-src') or img.get('data-lazy-src')
+                
+                if not img_src:
+                    continue
                     
-                    # Convert relative URLs to absolute
-                    img_url = urljoin(self.base_url, img_src)
+                # Convert relative URLs to absolute
+                img_url = urljoin(self.base_url, img_src)
+                
+                # Get alt text for filename
+                alt_text = img.get('alt', '')
+                
+                # Download and save the image
+                saved_path = self.download_image(img_url, alt_text)
+                
+                if saved_path:
+                    scraped_images.append({
+                        'original_url': img_url,
+                        'local_path': saved_path,
+                        'alt_text': alt_text,
+                        'filename': os.path.basename(saved_path)
+                    })
                     
-                    # Get alt text and other metadata
-                    alt_text = img_tag.get('alt', '')
-                    title = img_tag.get('title', '')
-                    img_class = img_tag.get('class', [])
-                    
-                    # Download and save image
-                    download_result = self._download_image(img_url, alt_text, title, img_class)
-                    
-                    if download_result['success']:
-                        results['downloaded_images'] += 1
-                        results['images'].append(download_result)
-                    else:
-                        results['failed_downloads'] += 1
-                        results['errors'].append(f"Failed to download {img_url}: {download_result.get('error', 'Unknown error')}")
-                    
-                    # Be respectful - small delay between downloads
-                    time.sleep(0.5)
-                    
-                except Exception as e:
-                    logger.error(f"Error processing image tag: {e}")
-                    results['failed_downloads'] += 1
-                    results['errors'].append(f"Error processing image: {str(e)}")
-            
-            # Also scrape CSS background images
-            css_images = self._scrape_css_images(soup)
-            results['images'].extend(css_images)
-            results['downloaded_images'] += len(css_images)
-            
-            logger.info(f"Scraping completed. Downloaded: {results['downloaded_images']}, Failed: {results['failed_downloads']}")
-            return results
+                # Be respectful - add small delay
+                time.sleep(0.5)
+                
+            logger.info(f"Successfully scraped {len(scraped_images)} images")
+            return scraped_images
             
         except Exception as e:
-            logger.error(f"Error scraping images: {e}")
-            return {
-                'success': False,
-                'error': str(e),
-                'total_images': 0,
-                'downloaded_images': 0,
-                'failed_downloads': 0,
-                'images': [],
-                'errors': [str(e)]
-            }
+            logger.error(f"Error scraping images: {str(e)}")
+            return []
     
-    def scrape_specific_page(self, page_path: str) -> Dict:
-        """Scrape images from a specific page"""
+    def download_image(self, img_url, alt_text=""):
+        """Download and save an individual image"""
         try:
-            full_url = urljoin(self.base_url, page_path)
-            logger.info(f"Scraping images from {full_url}")
-            
-            response = self.session.get(full_url, timeout=30)
+            # Skip data URLs and invalid URLs
+            if img_url.startswith('data:') or not img_url.startswith('http'):
+                return None
+                
+            response = self.session.get(img_url, timeout=10, stream=True)
             response.raise_for_status()
             
-            soup = BeautifulSoup(response.content, 'html.parser')
-            
-            results = {
-                'success': True,
-                'page_url': full_url,
-                'total_images': 0,
-                'downloaded_images': 0,
-                'images': [],
-                'errors': []
-            }
-            
-            # Find all images on this page
-            image_tags = soup.find_all('img')
-            results['total_images'] = len(image_tags)
-            
-            for img_tag in image_tags:
-                try:
-                    img_src = img_tag.get('src') or img_tag.get('data-src')
-                    if not img_src:
-                        continue
-                    
-                    img_url = urljoin(full_url, img_src)
-                    alt_text = img_tag.get('alt', '')
-                    title = img_tag.get('title', '')
-                    img_class = img_tag.get('class', [])
-                    
-                    download_result = self._download_image(img_url, alt_text, title, img_class)
-                    
-                    if download_result['success']:
-                        results['downloaded_images'] += 1
-                        results['images'].append(download_result)
-                    else:
-                        results['errors'].append(f"Failed to download {img_url}: {download_result.get('error', 'Unknown error')}")
-                    
-                    time.sleep(0.5)
-                    
-                except Exception as e:
-                    results['errors'].append(f"Error processing image: {str(e)}")
-            
-            return results
-            
-        except Exception as e:
-            logger.error(f"Error scraping page {page_path}: {e}")
-            return {
-                'success': False,
-                'error': str(e),
-                'page_url': page_path,
-                'images': [],
-                'errors': [str(e)]
-            }
-    
-    def _download_image(self, img_url: str, alt_text: str = '', title: str = '', img_class: List = None) -> Dict:
-        """Download and save individual image"""
-        try:
-            # Parse URL to get filename
+            # Check if it's actually an image
+            content_type = response.headers.get('content-type', '')
+            if not content_type.startswith('image/'):
+                return None
+                
+            # Generate filename
             parsed_url = urlparse(img_url)
             original_filename = os.path.basename(parsed_url.path)
             
-            # Check if it's a valid image extension
-            file_ext = Path(original_filename).suffix.lower()
-            if file_ext not in self.allowed_extensions:
-                return {'success': False, 'error': f'Invalid image extension: {file_ext}'}
+            # Clean up alt text for filename if original filename is not descriptive
+            if alt_text and (not original_filename or len(original_filename) < 5):
+                # Clean alt text to make it filename-safe
+                clean_alt = "".join(c for c in alt_text if c.isalnum() or c in (' ', '-', '_')).rstrip()
+                clean_alt = clean_alt.replace(' ', '_').lower()[:50]  # Limit length
+                
+                # Get extension from content type
+                ext_map = {
+                    'image/jpeg': '.jpg',
+                    'image/jpg': '.jpg', 
+                    'image/png': '.png',
+                    'image/gif': '.gif',
+                    'image/webp': '.webp',
+                    'image/svg+xml': '.svg'
+                }
+                ext = ext_map.get(content_type, '.jpg')
+                filename = f"{clean_alt}{ext}"
+            else:
+                filename = original_filename if original_filename else 'image.jpg'
+                
+            # Ensure unique filename
+            counter = 1
+            base_filename = filename
+            while os.path.exists(os.path.join(self.images_dir, filename)):
+                name, ext = os.path.splitext(base_filename)
+                filename = f"{name}_{counter}{ext}"
+                counter += 1
+                
+            file_path = os.path.join(self.images_dir, filename)
             
-            # Download image
-            response = self.session.get(img_url, timeout=30)
-            response.raise_for_status()
-            
-            # Generate unique filename
-            content_hash = hashlib.md5(response.content).hexdigest()[:8]
-            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            
-            # Clean filename
-            clean_filename = self._clean_filename(original_filename)
-            unique_filename = f"{timestamp}_{content_hash}_{clean_filename}"
-            
-            # Save file
-            file_path = self.storage_path / unique_filename
+            # Save the image
             with open(file_path, 'wb') as f:
-                f.write(response.content)
+                for chunk in response.iter_content(chunk_size=8192):
+                    f.write(chunk)
+                    
+            # Optimize image if it's too large
+            self.optimize_image(file_path)
             
-            # Create metadata
-            metadata = {
-                'success': True,
-                'original_url': img_url,
-                'original_filename': original_filename,
-                'saved_filename': unique_filename,
-                'file_path': str(file_path),
-                'file_size': len(response.content),
-                'alt_text': alt_text,
-                'title': title,
-                'css_classes': img_class or [],
-                'content_type': response.headers.get('content-type', ''),
-                'download_date': datetime.now().isoformat(),
-                'content_hash': content_hash
-            }
-            
-            logger.info(f"Downloaded image: {unique_filename} ({len(response.content)} bytes)")
-            return metadata
+            logger.info(f"Downloaded image: {filename}")
+            return file_path
             
         except Exception as e:
-            logger.error(f"Error downloading image {img_url}: {e}")
-            return {'success': False, 'error': str(e), 'original_url': img_url}
+            logger.error(f"Error downloading image {img_url}: {str(e)}")
+            return None
     
-    def _scrape_css_images(self, soup: BeautifulSoup) -> List[Dict]:
-        """Scrape background images from CSS"""
-        css_images = []
-        
+    def optimize_image(self, file_path, max_width=1200, max_height=800, quality=85):
+        """Optimize image size and quality"""
         try:
-            # Look for inline styles with background-image
-            elements_with_bg = soup.find_all(attrs={'style': True})
-            
-            for element in elements_with_bg:
-                style = element.get('style', '')
-                if 'background-image' in style:
-                    # Extract URL from background-image: url('...')
-                    import re
-                    url_match = re.search(r'background-image:\s*url\(["\']?([^"\')]+)["\']?\)', style)
-                    if url_match:
-                        bg_url = url_match.group(1)
-                        full_url = urljoin(self.base_url, bg_url)
-                        
-                        download_result = self._download_image(full_url, 'CSS Background Image', '', ['css-background'])
-                        if download_result['success']:
-                            css_images.append(download_result)
-            
-            # Look for CSS files and parse them
-            css_links = soup.find_all('link', {'rel': 'stylesheet'})
-            for css_link in css_links:
-                href = css_link.get('href')
-                if href:
-                    css_url = urljoin(self.base_url, href)
-                    css_bg_images = self._parse_css_file(css_url)
-                    css_images.extend(css_bg_images)
-            
+            with Image.open(file_path) as img:
+                # Convert to RGB if necessary
+                if img.mode in ('RGBA', 'LA', 'P'):
+                    img = img.convert('RGB')
+                    
+                # Resize if too large
+                if img.width > max_width or img.height > max_height:
+                    img.thumbnail((max_width, max_height), Image.Resampling.LANCZOS)
+                    
+                # Save optimized version
+                if file_path.lower().endswith(('.jpg', '.jpeg')):
+                    img.save(file_path, 'JPEG', quality=quality, optimize=True)
+                elif file_path.lower().endswith('.png'):
+                    img.save(file_path, 'PNG', optimize=True)
+                    
         except Exception as e:
-            logger.error(f"Error scraping CSS images: {e}")
-        
-        return css_images
+            logger.error(f"Error optimizing image {file_path}: {str(e)}")
     
-    def _parse_css_file(self, css_url: str) -> List[Dict]:
-        """Parse CSS file for background images"""
-        css_images = []
-        
+    def get_hero_images(self):
+        """Get specifically hero/banner images from the website"""
         try:
-            response = self.session.get(css_url, timeout=30)
+            response = self.session.get(self.base_url, timeout=10)
             response.raise_for_status()
             
-            css_content = response.text
+            soup = BeautifulSoup(response.content, 'html.parser')
             
-            # Find all background-image URLs
-            import re
-            url_pattern = r'background-image:\s*url\(["\']?([^"\')]+)["\']?\)'
-            matches = re.findall(url_pattern, css_content)
+            hero_images = []
             
-            for match in matches:
-                full_url = urljoin(css_url, match)
-                download_result = self._download_image(full_url, 'CSS Background Image', '', ['css-background'])
-                if download_result['success']:
-                    css_images.append(download_result)
-                
-                time.sleep(0.2)  # Small delay
-                
+            # Look for hero sections, banners, or large images
+            hero_selectors = [
+                'section[class*="hero"]',
+                'div[class*="banner"]', 
+                'div[class*="hero"]',
+                'header[class*="hero"]',
+                '.hero',
+                '.banner',
+                '[class*="jumbotron"]'
+            ]
+            
+            for selector in hero_selectors:
+                hero_sections = soup.select(selector)
+                for section in hero_sections:
+                    imgs = section.find_all('img')
+                    for img in imgs:
+                        img_src = img.get('src') or img.get('data-src')
+                        if img_src:
+                            img_url = urljoin(self.base_url, img_src)
+                            alt_text = img.get('alt', 'hero_image')
+                            saved_path = self.download_image(img_url, f"hero_{alt_text}")
+                            if saved_path:
+                                hero_images.append({
+                                    'original_url': img_url,
+                                    'local_path': saved_path,
+                                    'alt_text': alt_text,
+                                    'type': 'hero'
+                                })
+                                
+            return hero_images
+            
         except Exception as e:
-            logger.error(f"Error parsing CSS file {css_url}: {e}")
-        
-        return css_images
+            logger.error(f"Error getting hero images: {str(e)}")
+            return []
     
-    def _clean_filename(self, filename: str) -> str:
-        """Clean filename for safe storage"""
-        # Remove unsafe characters
-        unsafe_chars = '<>:"/\\|?*'
-        for char in unsafe_chars:
-            filename = filename.replace(char, '_')
-        
-        # Limit length
-        if len(filename) > 100:
-            name, ext = os.path.splitext(filename)
-            filename = name[:96] + ext
-        
-        return filename
-    
-    def get_scraped_images_summary(self) -> Dict:
-        """Get summary of scraped images"""
+    def get_service_images(self):
+        """Get service-related images"""
         try:
-            images_path = Path(self.storage_path)
-            if not images_path.exists():
-                return {'total_images': 0, 'total_size': 0, 'images': []}
+            service_pages = [
+                f"{self.base_url}/services",
+                f"{self.base_url}/hvac",
+                f"{self.base_url}/air-conditioning", 
+                f"{self.base_url}/heating",
+                f"{self.base_url}/indoor-air-quality"
+            ]
             
-            images = []
-            total_size = 0
+            service_images = []
             
-            for image_file in images_path.iterdir():
-                if image_file.is_file():
-                    file_stats = image_file.stat()
-                    images.append({
-                        'filename': image_file.name,
-                        'size': file_stats.st_size,
-                        'modified': datetime.fromtimestamp(file_stats.st_mtime).isoformat(),
-                        'path': str(image_file)
+            for page_url in service_pages:
+                try:
+                    response = self.session.get(page_url, timeout=10)
+                    if response.status_code == 200:
+                        soup = BeautifulSoup(response.content, 'html.parser')
+                        imgs = soup.find_all('img')
+                        
+                        for img in imgs:
+                            img_src = img.get('src') or img.get('data-src')
+                            if img_src:
+                                img_url = urljoin(self.base_url, img_src)
+                                alt_text = img.get('alt', 'service_image')
+                                saved_path = self.download_image(img_url, f"service_{alt_text}")
+                                if saved_path:
+                                    service_images.append({
+                                        'original_url': img_url,
+                                        'local_path': saved_path,
+                                        'alt_text': alt_text,
+                                        'type': 'service'
+                                    })
+                except Exception as e:
+                    logger.error(f"Error scraping {page_url}: {str(e)}")
+                    continue
+                    
+                time.sleep(1)  # Be respectful
+                
+            return service_images
+            
+        except Exception as e:
+            logger.error(f"Error getting service images: {str(e)}")
+            return []
+    
+    def get_scraped_images_inventory(self):
+        """Get inventory of all scraped images"""
+        inventory = []
+        
+        if os.path.exists(self.images_dir):
+            for filename in os.listdir(self.images_dir):
+                if filename.lower().endswith(('.jpg', '.jpeg', '.png', '.gif', '.webp')):
+                    file_path = os.path.join(self.images_dir, filename)
+                    file_stats = os.stat(file_path)
+                    
+                    inventory.append({
+                        'filename': filename,
+                        'path': file_path,
+                        'url_path': f'/static/images/scraped/{filename}',
+                        'size_bytes': file_stats.st_size,
+                        'size_mb': round(file_stats.st_size / (1024 * 1024), 2),
+                        'modified': time.ctime(file_stats.st_mtime)
                     })
-                    total_size += file_stats.st_size
-            
-            # Sort by modification date, newest first
-            images.sort(key=lambda x: x['modified'], reverse=True)
-            
-            return {
-                'total_images': len(images),
-                'total_size': total_size,
-                'total_size_formatted': self._format_file_size(total_size),
-                'images': images
-            }
-            
-        except Exception as e:
-            logger.error(f"Error getting scraped images summary: {e}")
-            return {'error': str(e), 'total_images': 0, 'total_size': 0, 'images': []}
-    
-    def clear_scraped_images(self) -> Dict:
-        """Clear all scraped images"""
-        try:
-            import shutil
-            
-            if self.storage_path.exists():
-                shutil.rmtree(self.storage_path)
-                self.storage_path.mkdir(parents=True, exist_ok=True)
-            
-            return {'success': True, 'message': 'All scraped images cleared'}
-            
-        except Exception as e:
-            logger.error(f"Error clearing scraped images: {e}")
-            return {'success': False, 'error': str(e)}
-    
-    def _format_file_size(self, size_bytes: int) -> str:
-        """Format file size in human-readable format"""
-        if size_bytes == 0:
-            return "0 B"
-        
-        size_names = ["B", "KB", "MB", "GB"]
-        i = 0
-        size = float(size_bytes)
-        
-        while size >= 1024.0 and i < len(size_names) - 1:
-            size /= 1024.0
-            i += 1
-        
-        return f"{size:.1f} {size_names[i]}"
-
-# Global instance
-image_scraper_service = None
-
-def get_image_scraper_service():
-    """Get or create image scraper service"""
-    global image_scraper_service
-    if image_scraper_service is None:
-        image_scraper_service = ImageScraperService()
-    return image_scraper_service
+                    
+        return sorted(inventory, key=lambda x: x['modified'], reverse=True)
