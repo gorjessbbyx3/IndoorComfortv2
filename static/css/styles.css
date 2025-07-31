@@ -178,23 +178,14 @@ h1, h2, h3, h4, h5, h6 {
     padding: 80px 0;
 }
 
-/* Main content spacing to account for fixed navbar and promotional banner */
+/* Main content spacing to account for fixed navbar */
 main {
-    padding-top: 140px; /* Account for both promotional banner (40px) and navbar (100px) */
+    padding-top: 100px; /* Account for navbar height only */
 }
 
-/* Promotional banner styling */
-.promotional-banner {
-    height: 40px;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-}
-
-/* Ensure promotional header text is visible */
+/* Ensure header text is visible */
 .hero-section, 
-.container-fluid > .row:first-child,
-.promotional-header {
+.container-fluid > .row:first-child {
     margin-top: 0;
     padding-top: 1rem;
 }
@@ -202,7 +193,7 @@ main {
 /* General content spacing for public pages */
 .container:first-of-type,
 .container-fluid:first-of-type {
-    padding-top: 120px;
+    padding-top: 80px;
 }
 
 /* Override for hero sections which have their own padding */
