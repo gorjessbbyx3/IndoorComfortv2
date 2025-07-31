@@ -5,7 +5,7 @@ import logging
 def register_hvac_routes(app):
 
     @app.route('/air-conditioning')
-    def air_conditioning_services():
+    def air_conditioning():
         """Air conditioning services page"""
         services = [
             {
@@ -42,32 +42,32 @@ def register_hvac_routes(app):
                 'price_range': '$120 - $250'
             }
         ]
-        return render_template('air_conditioning.html', services=services)
+        return render_template('public/air_conditioning.html', services=services)
 
     @app.route('/heating')
     def heating_services():
         """Heating services page"""
-        return render_template('heating_services.html')
+        return render_template('public/heating_services.html')
 
     @app.route('/indoor-air-quality')
     def indoor_air_quality():
         """Indoor air quality services page"""
-        return render_template('indoor_air_quality.html')
+        return render_template('public/indoor_air_quality.html')
 
     @app.route('/emergency-hvac')
     def emergency_hvac():
         """Emergency HVAC services page"""
-        return render_template('emergency_hvac.html')
+        return render_template('public/emergency_hvac.html')
 
     @app.route('/commercial-hvac')
     def commercial_hvac():
         """Commercial HVAC services page"""
-        return render_template('commercial_hvac.html')
+        return render_template('public/commercial_hvac.html')
 
     @app.route('/about-us')
     def about_us():
         """About us page"""
-        return render_template('about_us.html')
+        return render_template('public/about_us.html')
 
     @app.route('/financing')
     def financing():
@@ -77,7 +77,7 @@ def register_hvac_routes(app):
     @app.route('/quote-request')
     def quote_request():
         """AI-powered quote request page"""
-        return render_template('quote_request.html')
+        return render_template('public/quote_request.html')
 
     @app.route('/api/service-area-check', methods=['POST'])
     def service_area_check():

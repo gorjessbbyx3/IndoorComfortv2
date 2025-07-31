@@ -54,7 +54,7 @@ def public_contact():
 @app.route('/quote-request')
 def public_quote_request():
     """Quote request page"""
-    return render_template('quote_request.html')
+    return render_template('public/quote_request.html')
 
 @app.route('/pricing')
 def public_pricing():
@@ -64,7 +64,7 @@ def public_pricing():
 @app.route('/specials-financing')
 def specials_financing():
     """Specials & Financing page"""
-    return render_template('specials_financing.html')
+    return render_template('public/specials_financing.html')
 
 @app.route('/contact', methods=['POST'])
 def contact_submit():
@@ -173,7 +173,7 @@ def form_confirmation():
 @app.route('/client-portal')
 def client_portal_login():
     """Client portal login page"""
-    return render_template('client_portal/login.html')
+    return render_template('public/client_portal/login.html')
 
 @app.route('/create_quote', methods=['POST'])
 def create_quote():
