@@ -798,3 +798,9 @@
         padding: 8px 12px;
     }
 }
+
+/* service card styles*/
+.service-card {
+        padding: 2.5rem 2rem;
+        min-height: 300px;
+    }
