@@ -20,13 +20,13 @@ def public_home():
     db_service = get_duckdb_service()
     featured_services = db_service.get_services()[:6] if db_service else []
     
-    return render_template('home.html', 
+    return render_template('public/home.html', 
                          featured_services=featured_services)
 
 @app.route('/about')
 def public_about():
     """About page"""
-    return render_template('about.html')
+    return render_template('public/about.html')
 
 @app.route('/services')
 def public_services():
@@ -43,13 +43,18 @@ def public_services():
         ]
     }
     
-    return render_template('services.html', 
+    return render_template('public/services.html', 
                          services_by_category=services_by_category)
 
 @app.route('/contact')
 def public_contact():
     """Contact page"""
-    return render_template('contact.html')
+    return render_template('public/contact.html')
+
+@app.route('/pricing')
+def public_pricing():
+    """Pricing page"""
+    return render_template('public/pricing.html')
 
 @app.route('/specials-financing')
 def specials_financing():
@@ -94,7 +99,7 @@ def consultation():
         ]
     }
     
-    return render_template('consultation.html', 
+    return render_template('public/consultation.html', 
                          services_by_category=services_by_category)
 
 @app.route('/consultation', methods=['POST'])
@@ -127,7 +132,7 @@ def consultation_submit():
 @app.route('/resources')
 def spankks_skool():
     """Resources page - clean template for customization"""
-    return render_template('spankks_skool.html', 
+    return render_template('public/spankks_skool.html', 
                          courses_by_category={},
                          courses=[],
                          total_rewards=0,
@@ -138,7 +143,7 @@ def form_confirmation():
     """Form confirmation page"""
     form_type = request.args.get('type', 'inquiry')
     reference_number = request.args.get('ref', None)
-    return render_template('form_confirmation.html', 
+    return render_template('public/form_confirmation.html', 
                          form_type=form_type,
                          reference_number=reference_number)
 
