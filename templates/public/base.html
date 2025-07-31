@@ -117,11 +117,13 @@
 </head>
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
+    <!-- Professional Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                            
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='images/annette-hales-new-logo.png') }}" 
+                     alt="Indoor Comfort Systems Logo" 
+                     onerror="this.style.display='none'">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
