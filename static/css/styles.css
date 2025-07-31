@@ -49,7 +49,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Navigation */
 .navbar {
     transition: all 0.3s ease;
-    padding: 1rem 0;
+    padding: 0.5rem 0;
 }
 
 .navbar-brand {
@@ -101,7 +101,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Hero Section */
 .hero-section {
     background: linear-gradient(135deg, var(--hvac-primary) 0%, var(--hvac-secondary) 100%);
-    padding-top: 140px;
+    padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
     overflow: hidden;
@@ -180,7 +180,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Main content spacing to account for fixed navbar */
 main {
-    padding-top: 100px; /* Account for navbar height only */
+    padding-top: 70px; /* Account for shorter navbar height */
 }
 
 /* Ensure header text is visible */
@@ -193,7 +193,7 @@ main {
 /* General content spacing for public pages */
 .container:first-of-type,
 .container-fluid:first-of-type {
-    padding-top: 80px;
+    padding-top: 50px;
 }
 
 /* Override for hero sections which have their own padding */
@@ -443,7 +443,7 @@ main {
 /* Responsive Design */
 @media (max-width: 768px) {
     .hero-section {
-        padding-top: 140px;
+        padding-top: 110px;
         padding-bottom: 60px;
         text-align: center;
     }
@@ -451,7 +451,7 @@ main {
     /* Mobile spacing for content */
     .container:first-of-type,
     .container-fluid:first-of-type {
-        padding-top: 100px;
+        padding-top: 70px;
     }
 }
 
