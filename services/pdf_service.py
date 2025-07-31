@@ -125,6 +125,13 @@ class PDFGenerator:
         """Build professional header with SPANKKS Construction branding"""
         elements = []
 
+        # Company logo
+        logo_path = os.path.join('static', 'images', 'annette-hales-logo.png')
+        if os.path.exists(logo_path):
+            logo = Image(logo_path, width=2*inch, height=1*inch)
+            elements.append(logo)
+            elements.append(Spacer(1, 12))
+
         # Company name and document type
         elements.append(Paragraph("SPANKKS CONSTRUCTION LLC", self.styles['SPANKKSHeader']))
         elements.append(Paragraph(document_type, self.styles['Heading2']))
@@ -474,6 +481,14 @@ def generate_quote_pdf(quote, contact):
             textColor=colors.blue,
             alignment=TA_CENTER
         )
+
+        # Company logo
+        logo_path = os.path.join('static', 'images', 'annette-hales-logo.png')
+        if os.path.exists(logo_path):
+            logo = Image(logo_path, width=2*inch, height=1*inch)
+            story.append(logo)
+            story.append(Spacer(1, 12))
+
         story.append(Paragraph("SPANKKS Construction", company_style))
         story.append(Spacer(1, 12))
 
@@ -585,6 +600,14 @@ def generate_invoice_pdf(invoice, contact):
             textColor=colors.red,
             alignment=TA_CENTER
         )
+
+        # Company logo
+        logo_path = os.path.join('static', 'images', 'annette-hales-logo.png')
+        if os.path.exists(logo_path):
+            logo = Image(logo_path, width=2*inch, height=1*inch)
+            story.append(logo)
+            story.append(Spacer(1, 12))
+
         story.append(Paragraph("SPANKKS Construction", company_style))
         story.append(Spacer(1, 12))
 
