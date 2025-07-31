@@ -177,3 +177,77 @@
 }
 </style>
 {% endblock %}
+{% extends "public/base.html" %}
+
+{% block title %}Current Specials - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="text-center mb-5">Current Specials & Offers</h1>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">
+                                <i class="fas fa-snowflake me-2"></i>
+                                AC Tune-Up Special
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <span class="h2 text-success">$89</span>
+                                <small class="text-muted">(reg. $129)</small>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Complete system inspection</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Filter replacement</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Refrigerant level check</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Energy efficiency report</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/contact" class="btn btn-success w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">
+                                <i class="fas fa-tools me-2"></i>
+                                New Installation Rebate
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <span class="h2 text-primary">Up to $500</span>
+                                <small class="text-muted">cash back</small>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>High-efficiency units only</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Professional installation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>5-year warranty included</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Energy savings guarantee</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/contact" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <p class="text-muted">*Limited time offers. Call for details and eligibility requirements.</p>
+                <a href="tel:256-885-0430" class="btn btn-warning btn-lg">
+                    <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

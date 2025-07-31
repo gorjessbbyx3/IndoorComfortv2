@@ -1,0 +1,49 @@
+
+{% extends "public/base.html" %}
+
+{% block title %}About Us - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">About Indoor Comfort HSV</h1>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <img src="{{ url_for('static', filename='images/annette-hales-logo.svg') }}" 
+                                 alt="Indoor Comfort HSV" class="img-fluid" style="max-width: 200px;">
+                        </div>
+                        <div class="col-md-8">
+                            <h3>Professional HVAC Services in Huntsville</h3>
+                            <p class="lead">Your trusted partner for indoor comfort solutions.</p>
+                            
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Licensed & Insured</li>
+                                <li><i class="fas fa-check text-success me-2"></i>24/7 Emergency Service</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Experienced Technicians</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Satisfaction Guaranteed</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <h4>Contact Us Today</h4>
+                        <p>Ready to improve your indoor comfort? We're here to help!</p>
+                        <a href="tel:256-885-0430" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-phone me-2"></i>Call Now
+                        </a>
+                        <a href="/contact" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-envelope me-2"></i>Send Message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

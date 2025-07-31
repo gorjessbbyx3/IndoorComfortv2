@@ -81,6 +81,16 @@ def register_hvac_routes(app):
     
     @app.route('/quote-request')
     def quote_request():
+        """AI-powered quote request page"""
+        return render_template('quote_request.html')
+    
+    @app.route('/service-areas')
+    def service_areas():
+        """Service areas page"""
+        return render_template('service_areas.html')
+    
+    @app.route('/quote-request')
+    def quote_request():
         """Quote request page"""
         return render_template('quote_request.html')
     

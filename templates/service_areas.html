@@ -316,3 +316,62 @@ function displayServiceAreaResult(result, locationData) {
 }
 </script>
 {% endblock %}
+{% extends "public/base.html" %}
+
+{% block title %}Service Areas - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">Our Service Areas</h1>
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Serving the Greater Huntsville Area
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-success">Primary Service Areas</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Huntsville</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Madison</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Decatur</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Athens</li>
+                            </ul>
+                            <p><small class="text-success"><strong>Same-day service available</strong></small></p>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5 class="text-primary">Extended Service Areas</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-primary me-2"></i>Owens Cross Roads</li>
+                                <li><i class="fas fa-check text-primary me-2"></i>Harvest</li>
+                                <li><i class="fas fa-check text-primary me-2"></i>Meridianville</li>
+                                <li><i class="fas fa-check text-primary me-2"></i>Hazel Green</li>
+                                <li><i class="fas fa-check text-primary me-2"></i>New Market</li>
+                                <li><i class="fas fa-check text-primary me-2"></i>Toney</li>
+                            </ul>
+                            <p><small class="text-primary"><strong>Next-day service available</strong></small></p>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <h4>Not Sure If We Service Your Area?</h4>
+                        <p>Give us a call! We may still be able to help you.</p>
+                        <a href="tel:256-885-0430" class="btn btn-primary btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
