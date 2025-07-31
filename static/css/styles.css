@@ -178,6 +178,19 @@ h1, h2, h3, h4, h5, h6 {
     padding: 80px 0;
 }
 
+/* Main content spacing to account for fixed navbar */
+main {
+    padding-top: 100px; /* Increased height to prevent content overlap */
+}
+
+/* Ensure promotional header text is visible */
+.hero-section, 
+.container-fluid > .row:first-child,
+.promotional-header {
+    margin-top: 0;
+    padding-top: 1rem;
+}
+
 /* General content spacing for public pages */
 .container:first-of-type,
 .container-fluid:first-of-type {
@@ -435,7 +448,7 @@ h1, h2, h3, h4, h5, h6 {
         padding-bottom: 60px;
         text-align: center;
     }
-    
+
     /* Mobile spacing for content */
     .container:first-of-type,
     .container-fluid:first-of-type {
