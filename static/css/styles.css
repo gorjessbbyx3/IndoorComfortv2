@@ -256,23 +256,11 @@ p {
 
 /* Professional Header Section with Animated Background */
 .hero-section {
-    background: rgba(64, 128, 255, 0.4);
+    background: url('/static/images/hvacgif_1753959473989.gif') center/cover;
     padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
     overflow: hidden;
-}
-
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('/static/images/hvacgif_1753959473989.gif') center/cover;
-    opacity: 0.15;
-    z-index: 1;
 }
 
 .hero-background {
