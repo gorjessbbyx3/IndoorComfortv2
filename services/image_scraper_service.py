@@ -15,7 +15,7 @@ class ImageScraperService:
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         })
         self.base_url = "https://indoorcomforthsv.com"
-        self.images_dir = "static/images/scraped"
+        self.images_dir = "static/images"
         
         # Create images directory if it doesn't exist
         os.makedirs(self.images_dir, exist_ok=True)
@@ -258,7 +258,7 @@ class ImageScraperService:
                     inventory.append({
                         'filename': filename,
                         'path': file_path,
-                        'url_path': f'/static/images/scraped/{filename}',
+                        'url_path': f'/static/images/{filename}',
                         'size_bytes': file_stats.st_size,
                         'size_mb': round(file_stats.st_size / (1024 * 1024), 2),
                         'modified': time.ctime(file_stats.st_mtime)

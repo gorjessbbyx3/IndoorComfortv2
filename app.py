@@ -1,6 +1,6 @@
 import os
 import logging
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 from services.upstash_vector_service import init_upstash_vector_service, get_upstash_vector_service
 from services.enhanced_client_portal_service import EnhancedClientPortalService
 
