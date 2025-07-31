@@ -94,17 +94,24 @@ def dashboard():
         if not portal_data:
             portal_data = portal_service.get_client_portal_data(client_id, job_id)
         
-        # Ensure data structure exists
+        # Ensure data structure exists with safe defaults
         if not portal_data:
-            portal_data = {
-                'client_info': {'name': portal_session.get('client_name', 'Valued Customer')},
-                'job_info': {'project_name': f'Project {job_id}', 'status': 'active'},
-                'quotes': [],
-                'invoices': [],
-                'photos': {'before': [], 'progress': [], 'after': []},
-                'timeline': [],
-                'next_steps': ['Contact us for project updates']
-            }
+            portal_data = {}
+        
+        # Ensure all required keys exist with safe defaults
+        portal_data.setdefault('client_info', {})
+        portal_data['client_info'].setdefault('name', portal_session.get('client_name', 'Valued Customer'))
+        
+        portal_data.setdefault('job_info', {})
+        portal_data['job_info'].setdefault('job_id', job_id)
+        portal_data['job_info'].setdefault('project_name', f'Project {job_id}')
+        portal_data['job_info'].setdefault('status', 'active')
+        
+        portal_data.setdefault('quotes', [])
+        portal_data.setdefault('invoices', [])
+        portal_data.setdefault('photos', {'before': [], 'progress': [], 'after': []})
+        portal_data.setdefault('timeline', [])
+        portal_data.setdefault('next_steps', ['Contact us for project updates'])
         
         return render_template('portal/client/dashboard.html', 
                              portal_data=portal_data,
@@ -136,10 +143,12 @@ def approve_quote():
         # Process quote approval
         result = portal_service.approve_quote(client_id, job_id, quote_id, 'digital_signature')
         
-        if result['success']:
+        if result.get('success'):
             logging.info(f"Quote {quote_id} approved by client {client_id}")
-        
-        return jsonify(result)
+            return jsonify(result)
+        else:
+            logging.warning(f"Quote approval failed for {quote_id}: {result.get('error', 'Unknown error')}")
+            return jsonify(result), 400
         
     except Exception as e:
         logging.error(f"Quote approval error: {e}")

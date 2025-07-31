@@ -164,11 +164,13 @@ class EnhancedClientPortalService:
     def get_client_payment_history(self, client_id: str, job_id: str) -> List[Dict]:
         """Get payment history for client"""
         try:
-            from payment_tracking_service import PaymentTrackingService
-            payment_service = PaymentTrackingService()
-
-            # Get all payments and filter by client
-            payments = payment_service._load_payments()
+            # Try to import payment service, handle if not available
+            try:
+                from services.payment_tracking_service import PaymentTrackingService
+                payment_service = PaymentTrackingService()
+                payments = payment_service._load_payments()
+            except (ImportError, AttributeError):
+                payments = []
 
             # Get client's invoices to match payments
             from models import HandymanStorage
@@ -318,8 +320,12 @@ class EnhancedClientPortalService:
             invoice = storage.add_invoice(invoice_data)
 
             # Schedule appointment if not already scheduled
-            from unified_scheduler import UnifiedScheduler
-            scheduler = UnifiedScheduler()
+            try:
+                from services.unified_scheduler import UnifiedScheduler
+                scheduler = UnifiedScheduler()
+            except ImportError:
+                logging.warning("Unified scheduler not available for auto-scheduling")
+                return
 
             appointment_data = {
                 'client_name': quote.get('customer_name', ''),
