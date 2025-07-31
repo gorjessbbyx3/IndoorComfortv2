@@ -89,6 +89,8 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 - July 31, 2025. **OpenAI to Groq Migration**: Completely replaced all OpenAI references with Groq throughout the entire platform. Updated services/ai_service.py to use Groq client with llama-3.1-70b-versatile model for business intelligence, lead analysis, and customer insights. Removed OpenAI dependencies and installed Groq package. Enhanced AI prompts with JSON formatting requirements for consistent responses. Both Flask backend AI service and Next.js frontend now use Groq for faster AI inference and cost-effective business intelligence.
 
+- July 31, 2025. **Enhanced File Storage System**: Implemented comprehensive file storage infrastructure with DuckDB database integration. Created EnhancedFileStorageService with advanced features including file deduplication, metadata tracking, security audit logs, automated backups, and comprehensive storage statistics. Built EnhancedPhotoManagementService with GPS extraction, thumbnail generation, before/after photo pairing, and intelligent photo organization. Added database tables for file_storage, photo_documentation, document_storage, backup_history, and file_access_log with proper indexing. Features include duplicate detection, file versioning, soft deletes, backup retention policies, and comprehensive audit trails for enterprise-grade file management.
+
 ## Previous Changelog
 
 - June 18, 2025. Initial setup
