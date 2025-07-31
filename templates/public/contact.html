@@ -228,252 +228,84 @@
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="contact-hero">
-    <div class="container">
-        <div class="row justify-content-center text-center">
-            <div class="col-lg-8">
-                <h1 class="display-4 fw-bold mb-4">Contact SPANKKS Construction</h1>
-                <p class="lead mb-4">Ready to start your project? Get in touch for a free consultation and personalized quote. We're here to help bring your vision to life.</p>
-                <p class="mb-0"><i class="fas fa-phone me-2"></i> (808) 778-9132 • <i class="fas fa-envelope me-2"></i> spank808@gmail.com</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact Form Section -->
-<section class="contact-form-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8">
-                <div class="contact-form">
-                    <h2 class="mb-4">Send Us a Message</h2>
-                    <form action="{{ url_for('contact_form_submit') }}" method="POST" id="contactForm">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="name" class="form-label">Full Name *</label>
-                                    <input type="text" class="form-control" id="name" name="name" required>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">Contact Us</h2>
+                    <p class="mb-0 opacity-75">Get in touch for a free consultation</p>
+                </div>
+                <div class="card-body p-5">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" action="{{ url_for('contact_submit') }}" class="needs-validation" novalidate>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                                <div class="invalid-feedback">Please provide your name.</div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="phone" class="form-label">Phone Number *</label>
-                                    <input type="tel" class="form-control" id="phone" name="phone" required>
-                                </div>
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">Please provide a valid email.</div>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email" class="form-label">Email Address *</label>
-                            <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="mb-4">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
                         </div>
 
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="service_type" class="form-label">Service Needed</label>
-                                    <select class="form-select" id="service_type" name="service_type">
-                                        <option value="">Select a service...</option>
-                                        {% for category_name, services in services_by_category.items() %}
-                                            <optgroup label="{{ category_name }}">
-                                                {% for service in services %}
-                                                <option value="{{ service.service_code }}">{{ service.name }}</option>
-                                                {% endfor %}
-                                            </optgroup>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="urgency" class="form-label">Urgency Level</label>
-                                    <select class="form-select" id="urgency" name="urgency">
-                                        <option value="low">Not urgent - within 2 weeks</option>
-                                        <option value="medium">Moderate - within 1 week</option>
-                                        <option value="high">Urgent - within 2-3 days</option>
-                                        <option value="emergency">Emergency - ASAP</option>
-                                    </select>
-                                </div>
-                            </div>
+                        <div class="mb-4">
+                            <label for="service" class="form-label">Service Interested In</label>
+                            <select class="form-control" id="service" name="service">
+                                <option value="">Select a service (optional)</option>
+                                <option value="consultation">General Consultation</option>
+                                <option value="assessment">Property Assessment</option>
+                                <option value="repair">Repair Services</option>
+                                <option value="installation">Installation Services</option>
+                                <option value="maintenance">Maintenance Services</option>
+                                <option value="other">Other</option>
+                            </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="address" class="form-label">Property Address</label>
-                            <input type="text" class="form-control" id="address" name="address" placeholder="Street address, City, HI ZIP">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" class="form-label">Project Description *</label>
-                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Please describe your project, including any specific requirements, timeline, or questions you have..." required></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="budget" class="form-label">Estimated Budget (Optional)</label>
-                            <select class="form-select" id="budget" name="budget">
-                                <option value="">Select budget range...</option>
+                        <div class="mb-4">
+                            <label for="budget_range" class="form-label">Budget Range</label>
+                            <select class="form-control" id="budget_range" name="budget_range">
+                                <option value="">Select budget range (optional)</option>
                                 <option value="under_500">Under $500</option>
                                 <option value="500_1000">$500 - $1,000</option>
                                 <option value="1000_2500">$1,000 - $2,500</option>
                                 <option value="2500_5000">$2,500 - $5,000</option>
-                                <option value="5000_10000">$5,000 - $10,000</option>
-                                <option value="over_10000">Over $10,000</option>
+                                <option value="5000_plus">$5,000+</option>
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter" value="yes">
-                                <label class="form-check-label" for="newsletter">
-                                    Send me SPANKKS SKOOL tips and special offers
-                                </label>
-                            </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us about your project..."></textarea>
                         </div>
 
-                        <button type="submit" class="btn-submit">
-                            <i class="fas fa-paper-plane me-2"></i>Send Message
-                        </button>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                        </div>
                     </form>
                 </div>
             </div>
-
-            <div class="col-lg-4">
-                <div class="contact-info">
-                    <h3 class="mb-4">Get In Touch</h3>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h5>Phone</h5>
-                            <p><a href="tel:+18087789132">(808) 778-9132</a></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h5>Email</h5>
-                            <p><a href="mailto:spank808@gmail.com">spank808@gmail.com</a></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h5>Service Area</h5>
-                            <p>All of Oahu, Hawaii</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h5>Response Time</h5>
-                            <p>Within 24 hours</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <h5 class="mb-3">Follow Us</h5>
-                        <div class="d-flex">
-                            <a href="#" class="text-warning me-3 fs-4"><i class="fab fa-facebook"></i></a>
-                            <a href="#" class="text-warning me-3 fs-4"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="text-warning me-3 fs-4"><i class="fab fa-linkedin"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
-</section>
-
-<!-- Business Hours -->
-<section class="business-hours">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <div class="hours-card">
-                    <h3 class="text-center mb-4">Business Hours</h3>
-
-                    <div class="hours-day">
-                        <span class="day-name">Monday - Friday</span>
-                        <span class="day-hours">7:00 AM - 5:00 PM</span>
-                    </div>
-
-                    <div class="hours-day">
-                        <span class="day-name">Saturday</span>
-                        <span class="day-hours">8:00 AM - 3:00 PM</span>
-                    </div>
-
-                    <div class="hours-day">
-                        <span class="day-name">Sunday</span>
-                        <span class="day-hours">Closed</span>
-                    </div>
-
-                    <div class="mt-4 pt-4 border-top text-center">
-                        <p class="mb-0"><strong>Emergency Services Available 24/7</strong></p>
-                        <small class="text-muted">Additional charges may apply for after-hours emergency calls</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Emergency Section -->
-<section class="emergency-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <h3>Emergency Repairs</h3>
-                <p class="lead mb-0">Water leaks, electrical issues, or structural damage? Call us immediately at <strong>(808) 778-9132</strong></p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Service Area Map -->
-<section class="map-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 text-center">
-                <h2 class="section-title">Service Areas on Oahu</h2>
-                <p class="lead">Professional handyman services throughout the island</p>
-            </div>
-        </div>
-
-        <div class="service-area-map">
-            <h4 class="mb-4">We Proudly Serve All Oahu Communities</h4>
-
-            <div class="area-list">
-                <div class="area-item">Honolulu</div>
-                <div class="area-item">Pearl City</div>
-                <div class="area-item">Aiea</div>
-                <div class="area-item">Kapolei</div>
-                <div class="area-item">Waipahu</div>
-                <div class="area-item">Mililani</div>
-                <div class="area-item">Wahiawa</div>
-                <div class="area-item">Kailua</div>
-                <div class="area-item">Kaneohe</div>
-                <div class="area-item">Hawaii Kai</div>
-                <div class="area-item">Ewa Beach</div>
-                <div class="area-item">Waikiki</div>
-            </div>
-
-            <div class="mt-4">
-                <p class="mb-0"><strong>Don't see your area listed?</strong> Contact us anyway – we serve the entire island and may be able to accommodate your location.</p>
-            </div>
-        </div>
-    </div>
-</section>
+</div>
 {% endblock %}
 
 {% block extra_js %}

@@ -53,6 +53,8 @@ class DuckDBService:
                         email VARCHAR(100),
                         phone VARCHAR(20),
                         message TEXT,
+                        service VARCHAR(100),
+                        budget_range VARCHAR(50),
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         status VARCHAR(20) DEFAULT 'new'
                     )
