@@ -483,6 +483,18 @@ main {
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* Service category cards - white text override */
+.service-category-card .service-list li {
+    color: white !important;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+}
+
+.service-category-card .service-list li:before {
+    color: #28a745 !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+}
+
 .service-list li:before {
     content: '✓';
     position: absolute;
