@@ -428,6 +428,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Pre-fill form fields from URL parameters
     for (const [key, value] of urlParams) {
+        if (!key || key.trim() === '') continue; // Skip empty keys
         const field = document.querySelector(`[name="${key}"]`);
         if (field) {
             field.value = value;

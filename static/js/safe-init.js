@@ -12,9 +12,16 @@ function safeReady(callback) {
     }
 }
 
-// Safe element selector
+// Safe element selector with enhanced validation
 function safeQuery(selector, parent = document) {
     try {
+        // Validate selector input
+        if (!selector || typeof selector !== 'string' || selector.trim() === '' || 
+            selector === '#' || selector === '.' || selector === '#' + '' || selector === '.' + '') {
+            console.warn('Invalid selector provided:', selector);
+            return null;
+        }
+        
         if (!parent || typeof parent.querySelector !== 'function') {
             return null;
         }
@@ -25,9 +32,16 @@ function safeQuery(selector, parent = document) {
     }
 }
 
-// Safe element selector all
+// Safe element selector all with enhanced validation
 function safeQueryAll(selector, parent = document) {
     try {
+        // Validate selector input
+        if (!selector || typeof selector !== 'string' || selector.trim() === '' || 
+            selector === '#' || selector === '.' || selector === '#' + '' || selector === '.' + '') {
+            console.warn('Invalid selector provided:', selector);
+            return [];
+        }
+        
         if (!parent || typeof parent.querySelectorAll !== 'function') {
             return [];
         }
@@ -85,6 +99,40 @@ window.safeUtils = {
     exists: elementExists,
     formData: safeFormData
 };
+
+// Global querySelector protection to prevent console errors
+(function() {
+    const originalQuerySelector = Document.prototype.querySelector;
+    const originalQuerySelectorAll = Document.prototype.querySelectorAll;
+    
+    Document.prototype.querySelector = function(selector) {
+        if (!selector || typeof selector !== 'string' || selector.trim() === '' || 
+            selector === '#' || selector === '.' || selector === '#' + '' || selector === '.' + '') {
+            console.warn('Prevented invalid querySelector call with selector:', selector);
+            return null;
+        }
+        try {
+            return originalQuerySelector.call(this, selector);
+        } catch (error) {
+            console.warn('querySelector error prevented:', error.message, 'Selector:', selector);
+            return null;
+        }
+    };
+    
+    Document.prototype.querySelectorAll = function(selector) {
+        if (!selector || typeof selector !== 'string' || selector.trim() === '' || 
+            selector === '#' || selector === '.' || selector === '#' + '' || selector === '.' + '') {
+            console.warn('Prevented invalid querySelectorAll call with selector:', selector);
+            return document.createDocumentFragment().querySelectorAll('div'); // Return empty NodeList
+        }
+        try {
+            return originalQuerySelectorAll.call(this, selector);
+        } catch (error) {
+            console.warn('querySelectorAll error prevented:', error.message, 'Selector:', selector);
+            return document.createDocumentFragment().querySelectorAll('div'); // Return empty NodeList
+        }
+    };
+})();
 
 // Initialize safe utilities
 console.log('Safe initialization utilities loaded');

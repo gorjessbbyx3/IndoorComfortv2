@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+{% block title %}24/7 Emergency HVAC Services - Annette Hale's Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="emergency-alert bg-danger text-white py-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="h4 mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    HVAC Emergency? We're Here 24/7!
+                </h2>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="tel:256-885-0430" class="btn btn-warning btn-lg fw-bold">
+                    <i class="fas fa-phone me-2"></i>Call Now: (256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="page-header text-center mb-5">
+                    <h1 class="display-4 fw-bold">24/7 Emergency HVAC Services</h1>
+                    <p class="lead">When your heating or cooling system fails, we're ready to help - day or night</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-4">
+                <div class="emergency-feature text-center">
+                    <div class="feature-icon bg-danger text-white">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>24/7 Availability</h4>
+                    <p>Available around the clock, 365 days a year for all HVAC emergencies</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="emergency-feature text-center">
+                    <div class="feature-icon bg-warning text-dark">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Fast Response</h4>
+                    <p>Rapid response times to get your system running as quickly as possible</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="emergency-feature text-center">
+                    <div class="feature-icon bg-success text-white">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Expert Technicians</h4>
+                    <p>Certified HVAC professionals with fully-stocked service vehicles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="service-detail-card border-danger">
+                    <h3 class="text-danger">
+                        <i class="fas fa-thermometer-empty me-2"></i>
+                        Heating Emergencies
+                    </h3>
+                    <p>Don't suffer through cold Alabama nights. We provide immediate heating repair services.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Furnace breakdowns</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Heat pump failures</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Gas line issues</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Thermostat malfunctions</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Pilot light problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card border-primary">
+                    <h3 class="text-primary">
+                        <i class="fas fa-snowflake me-2"></i>
+                        Cooling Emergencies
+                    </h3>
+                    <p>Beat the Alabama heat with our emergency air conditioning repair services.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>AC system failures</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Refrigerant leaks</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Compressor issues</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Electrical problems</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Frozen coils</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-12">
+                <div class="emergency-cta bg-dark text-white p-5 rounded">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h2 class="h3 mb-3">
+                                <i class="fas fa-phone-alt me-2 text-warning"></i>
+                                HVAC Emergency? Call Now!
+                            </h2>
+                            <p class="lead mb-0">
+                                Don't wait when your comfort is at stake. Our emergency technicians are standing by 24/7 to restore your heating and cooling system.
+                            </p>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <a href="tel:256-885-0430" class="btn btn-warning btn-lg mb-3 d-block">
+                                <i class="fas fa-phone me-2"></i>(256) 885-0430
+                            </a>
+                            <p class="small mb-0 text-light">Available 24/7 • No Extra Fees</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.emergency-feature {
+    padding: 2rem 1rem;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+}
+
+.service-detail-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: 100%;
+    margin-bottom: 2rem;
+    border-left: 4px solid;
+}
+
+.emergency-cta {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+</style>
+{% endblock %}
