@@ -362,7 +362,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-warning {
     background-color: var(--hvac-accent);
     border-color: var(--hvac-accent);
-    color: var(--dark-color);
+    color: white;
 }
 
 .btn-warning:hover {
@@ -397,6 +397,23 @@ h1, h2, h3, h4, h5, h6 {
 .btn-lg {
     padding: 1rem 2rem;
     font-size: 1.1rem;
+}
+
+/* Additional utility classes for brand colors */
+.text-hvac-primary {
+    color: var(--hvac-primary) !important;
+}
+
+.text-hvac-accent {
+    color: var(--hvac-accent) !important;
+}
+
+.bg-hvac-primary {
+    background-color: var(--hvac-primary) !important;
+}
+
+.bg-hvac-accent {
+    background-color: var(--hvac-accent) !important;
 }
 
 /* Responsive Design */

@@ -13,8 +13,8 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/mobile-responsive.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/styles.css') }}?v=20250731b" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/mobile-responsive.css') }}?v=20250731b" rel="stylesheet">
     
     {% block extra_css %}{% endblock %}
     
@@ -33,21 +33,21 @@
     }
     
     .navbar .btn-outline-primary {
-        border: 2px solid #0d6efd;
-        color: #0d6efd;
+        border: 2px solid #1a365d;
+        color: #1a365d;
         background: transparent;
     }
     
     .navbar .btn-outline-primary:hover {
-        background: #0d6efd;
+        background: #1a365d;
         color: white;
-        border-color: #0d6efd;
+        border-color: #1a365d;
     }
     
     .navbar .btn-warning {
-        background: linear-gradient(135deg, #ffc107 0%, #ffca2c 100%);
+        background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
         border: none;
-        color: #212529;
+        color: white;
     }
     
     /* Mobile responsive adjustments */
