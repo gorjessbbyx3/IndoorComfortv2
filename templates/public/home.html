@@ -37,10 +37,11 @@
     .emergency-alert-overlay {
         background: rgba(220, 53, 69, 0.95);
         color: white;
-        padding: 12px 0;
+        padding: 6px 0;
         backdrop-filter: blur(10px);
         border-bottom: 2px solid rgba(220, 53, 69, 0.3);
         animation: slideDown 0.5s ease-out;
+        font-size: 0.9rem;
     }
 
     @keyframes slideDown {
@@ -325,13 +326,13 @@
 <!-- Emergency Alert Bar -->
 <div class="emergency-alert-overlay bg-primary">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-center py-1">
             <div class="col-md-9">
                 <i class="fas fa-shield-alt me-2 text-warning"></i>
                 <strong>Check out the CRM Dashboard!</strong>
             </div>
             <div class="col-md-3 text-end">
-                <a href="/admin/" class="btn btn-warning btn-sm fw-bold">
+                <a href="/admin/" class="btn btn-warning btn-sm fw-bold" style="padding: 4px 12px; font-size: 0.85rem;">
                     <i class="fas fa-shield-alt me-1"></i>Admin Portal
                 </a>
             </div>
