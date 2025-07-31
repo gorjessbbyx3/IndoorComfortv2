@@ -175,9 +175,9 @@ class QuoteAcceptanceService:
         invoices = self._load_json_file('invoices.json')
         next_invoice_id = max([i.get('id', 0) for i in invoices], default=0) + 1
         
-        # Calculate Hawaii GET tax (4.712%)
+        # Calculate Alabama sales tax (9.0% default)
         subtotal = quote['total_amount']
-        tax_rate = 0.04712
+        tax_rate = 0.09
         tax_amount = subtotal * tax_rate
         total_with_tax = subtotal + tax_amount
         

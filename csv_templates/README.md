@@ -36,9 +36,9 @@ Upload employee information and availability.
 - **Status Options**: active, inactive, on_leave
 
 ### 6. quotes_template.csv
-Upload quote records with Hawaii tax calculations.
-- **Fields**: client_name, client_email, quote_title, service_type, description, quantity, unit, unit_price, line_total, total_before_tax, hawaii_tax_rate, hawaii_tax_amount, total_amount, status, valid_until, notes
-- **Tax Rate**: 0.04712 (4.712% O'ahu GET tax)
+Upload quote records with Alabama tax calculations.
+- **Fields**: client_name, client_email, quote_title, service_type, description, quantity, unit, unit_price, line_total, total_before_tax, alabama_tax_rate, alabama_tax_amount, total_amount, status, valid_until, notes
+- **Tax Rate**: 0.09 (9.0% Alabama sales tax - varies by location)
 - **Status Options**: draft, pending, approved, declined, expired
 
 ### 7. invoices_template.csv

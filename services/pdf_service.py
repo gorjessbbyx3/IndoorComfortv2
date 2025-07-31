@@ -311,7 +311,7 @@ class PDFGenerator:
             subtotal = data['total_sub']
 
         discount = data.get('total_discount', 0)
-        tax_rate = data.get('tax_rate', 0.04712)  # Hawaii GET tax
+        tax_rate = data.get('tax_rate', 0.09)  # Alabama sales tax
         tax_amount = (subtotal - discount) * tax_rate
         total = subtotal - discount + tax_amount
 
@@ -325,7 +325,7 @@ class PDFGenerator:
         else:
             totals_data.append(['Subtotal:', f"${subtotal:.2f}"])
 
-        totals_data.append(['Hawaii GET Tax (4.712%):', f"${tax_amount:.2f}"])
+        totals_data.append(['Alabama Sales Tax (9.0%):', f"${tax_amount:.2f}"])
         totals_data.append(['', ''])  # Spacer
         totals_data.append(['TOTAL:', f"${total:.2f}"])
 
@@ -524,9 +524,9 @@ def generate_quote_pdf(quote, contact):
 
         # Add subtotal and total
         items_data.append(['', '', '', 'Subtotal:', f"${quote.total_amount:.2f}"])
-        hawaii_tax = quote.total_amount * 0.04712  # Hawaii GET tax
-        items_data.append(['', '', '', 'Tax (4.712%):', f"${hawaii_tax:.2f}"])
-        items_data.append(['', '', '', 'Total:', f"${quote.total_amount + hawaii_tax:.2f}"])
+        alabama_tax = quote.total_amount * 0.09  # Alabama sales tax
+        items_data.append(['', '', '', 'Tax (9.0%):', f"${alabama_tax:.2f}"])
+        items_data.append(['', '', '', 'Total:', f"${quote.total_amount + alabama_tax:.2f}"])
 
         items_table = Table(items_data, colWidths=[3*inch, 0.8*inch, 0.8*inch, 1*inch, 1*inch])
         items_table.setStyle(TableStyle([

@@ -106,7 +106,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="mb-3">
                             <button type="button" class="btn btn-outline-primary btn-sm" onclick="addQuoteItem()">
                                 <i class="fas fa-plus me-2"></i>Add Another Item
@@ -153,7 +153,7 @@
                         <strong>Total:</strong>
                         <strong id="summaryTotal">$0.00</strong>
                     </div>
-                    
+
                     <div class="mt-3">
                         <small class="text-muted">
                             <i class="fas fa-info-circle me-1"></i>
@@ -276,13 +276,14 @@
 <script>
 let itemCount = 1;
 const HAWAII_TAX_RATE = 0.04712; // 4.712% O'ahu GET tax
+const ALABAMA_TAX_RATE = 0.04; // Alabama sales tax rate
 
 function addQuoteItem() {
     const container = document.getElementById('quoteItems');
     const newItem = document.createElement('div');
     newItem.className = 'quote-item mb-3';
     newItem.setAttribute('data-item', itemCount);
-    
+
     newItem.innerHTML = `
         <div class="card">
             <div class="card-body">
@@ -310,7 +311,7 @@ function addQuoteItem() {
             </div>
         </div>
     `;
-    
+
     container.appendChild(newItem);
     itemCount++;
     updateRemoveButtons();
@@ -339,26 +340,26 @@ function calculateLineTotal(itemIndex) {
     const quantityInput = document.querySelector(`input[name="items[${itemIndex}][quantity]"]`);
     const priceInput = document.querySelector(`input[name="items[${itemIndex}][unit_price]"]`);
     const totalInput = document.querySelector(`input[name="items[${itemIndex}][line_total]"]`);
-    
+
     const quantity = parseFloat(quantityInput.value) || 0;
     const price = parseFloat(priceInput.value) || 0;
     const total = quantity * price;
-    
+
     totalInput.value = total.toFixed(2);
     updateSummary();
 }
 
 function updateSummary() {
     let subtotal = 0;
-    
+
     // Calculate subtotal from all line items
     document.querySelectorAll('input[name*="[line_total]"]').forEach(input => {
         subtotal += parseFloat(input.value) || 0;
     });
-    
-    const tax = subtotal * HAWAII_TAX_RATE;
+
+    const tax = subtotal * ALABAMA_TAX_RATE;
     const total = subtotal + tax;
-    
+
     document.getElementById('summarySubtotal').textContent = `$${subtotal.toFixed(2)}`;
     document.getElementById('summaryTax').textContent = `$${tax.toFixed(2)}`;
     document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
@@ -368,7 +369,7 @@ function loadQuoteTemplate(type) {
     // Clear existing items
     document.getElementById('quoteItems').innerHTML = '';
     itemCount = 0;
-    
+
     // Load template based on type
     const templates = {
         drywall: [
@@ -384,7 +385,7 @@ function loadQuoteTemplate(type) {
             { description: 'Materials and supplies', quantity: 1, unit_price: 150 }
         ]
     };
-    
+
     if (templates[type]) {
         templates[type].forEach((item, index) => {
             if (index === 0) {
@@ -427,7 +428,7 @@ function saveAsTemplate() {
 // Form submissions
 document.getElementById('quoteBuilderForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     const formData = new FormData(this);
     const quoteData = {
         client_id: formData.get('client_id'),
@@ -436,7 +437,7 @@ document.getElementById('quoteBuilderForm').addEventListener('submit', function(
         quote_notes: formData.get('quote_notes'),
         items: []
     };
-    
+
     // Collect all quote items
     let itemIndex = 0;
     while (formData.get(`items[${itemIndex}][description]`)) {
@@ -448,14 +449,14 @@ document.getElementById('quoteBuilderForm').addEventListener('submit', function(
         });
         itemIndex++;
     }
-    
+
     // Calculate totals
     const subtotal = quoteData.items.reduce((sum, item) => sum + item.line_total, 0);
-    const tax = subtotal * HAWAII_TAX_RATE;
+    const tax = subtotal * ALABAMA_TAX_RATE;
     quoteData.subtotal = subtotal;
     quoteData.tax_amount = tax;
     quoteData.total_amount = subtotal + tax;
-    
+
     fetch('/api/admin/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -478,7 +479,7 @@ document.getElementById('quoteBuilderForm').addEventListener('submit', function(
 
 document.getElementById('newClientForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     const formData = new FormData(this);
     const clientData = {
         name: formData.get('name'),
@@ -486,7 +487,7 @@ document.getElementById('newClientForm').addEventListener('submit', function(e) 
         phone: formData.get('phone'),
         address: formData.get('address')
     };
-    
+
     fetch('/api/admin/clients', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -499,7 +500,7 @@ document.getElementById('newClientForm').addEventListener('submit', function(e) 
             const option = new Option(clientData.name, result.client_id);
             option.selected = true;
             document.getElementById('clientSelect').add(option);
-            
+
             bootstrap.Modal.getInstance(document.getElementById('newClientModal')).hide();
             this.reset();
         } else {

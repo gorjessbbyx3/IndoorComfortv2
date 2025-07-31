@@ -15,7 +15,10 @@ class HVACAIService:
             'madison': {'labor_rate': 88, 'permit_cost': 175, 'tax_rate': 0.09},
             'decatur': {'labor_rate': 78, 'permit_cost': 125, 'tax_rate': 0.085},
             'athens': {'labor_rate': 75, 'permit_cost': 100, 'tax_rate': 0.08},
-            'owens_cross_roads': {'labor_rate': 90, 'permit_cost': 200, 'tax_rate': 0.095}
+            'owens_cross_roads': {'labor_rate': 90, 'permit_cost': 200, 'tax_rate': 0.095},
+            'birmingham': {'labor_rate': 82, 'permit_cost': 175, 'tax_rate': 0.10},
+            'montgomery': {'labor_rate': 80, 'permit_cost': 160, 'tax_rate': 0.095},
+            'mobile': {'labor_rate': 78, 'permit_cost': 140, 'tax_rate': 0.09}
         }
     
     def analyze_hvac_quote_request(self, property_data, system_data, preferences):
