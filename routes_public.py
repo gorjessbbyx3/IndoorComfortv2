@@ -51,6 +51,11 @@ def public_contact():
     """Contact page"""
     return render_template('contact.html')
 
+@app.route('/specials-financing')
+def specials_financing():
+    """Specials & Financing page"""
+    return render_template('specials_financing.html')
+
 @app.route('/contact', methods=['POST'])
 def contact_submit():
     """Handle contact form submission"""
