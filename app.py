@@ -36,7 +36,7 @@ services = [
 @app.route('/')
 def home():
     """Home page"""
-    return render_template('public/home.html', services=services[:3])
+    return render_template('public/home_simple.html', services=services[:3])
 
 @app.route('/about')
 def about():

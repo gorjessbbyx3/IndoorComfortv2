@@ -1,12 +1,5 @@
-// Business Platform - Main JavaScript
-console.log(`
-🏢 Business Platform
-💼 Professional business management system
-📞 Contact: (123) 456-7890
-🌐 Licensed & Professional
-
-Built with ❤️ for business success
-`);
+// Simple Template - Main JavaScript
+console.log('Simple Template Application Loaded');
 
 // Global variables
 let currentPage = 1;
@@ -641,8 +634,8 @@ window.spankksApp = {
     performHealthCheck: performHealthCheck
 };
 
-// Main JavaScript functionality for Business Platform CRM
-console.log('Business Platform CRM loaded');
+// Main JavaScript functionality for Simple Template
+console.log('Simple Template loaded');
 
 // Quick Actions functionality
 function createQuote() {
