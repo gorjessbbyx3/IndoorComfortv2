@@ -85,6 +85,8 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 - July 31, 2025. **PostgreSQL to DuckDB Migration**: Completely removed PostgreSQL dependency and converted to DuckDB local file database. Eliminated all database seeding and sample data to create clean empty database ready for authentic business data. Updated dependencies (removed psycopg2-binary, added duckdb), simplified database service layer, and created business_platform.duckdb file. No SQLAlchemy complexity - direct DuckDB connections for better performance and simplicity.
 
+- July 31, 2025. **Next.js + Groq AI Integration**: Created complete Next.js application (my-groq-app) with TypeScript and Tailwind CSS featuring Groq AI chat functionality. Implemented dual-architecture setup with Flask backend (port 5000) for business logic and Next.js frontend (port 3000) for modern user experience. Added health check API endpoints, AI chat interface with streaming responses, and API route integration between Flask and Next.js. Configured rewrites for seamless backend communication and created comprehensive AI assistant for business intelligence queries.
+
 ## Previous Changelog
 
 - June 18, 2025. Initial setup

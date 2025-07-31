@@ -4,6 +4,29 @@ import logging
 import os
 from config.app import app
 
+@app.route('/api/health', methods=['GET'])
+def api_health_check():
+    """Health check endpoint for Next.js integration"""
+    try:
+        from services.duckdb_service import init_duckdb_service
+        db_service = init_duckdb_service('business_platform.duckdb')
+        contacts_count = len(db_service.get_contacts())
+        
+        return jsonify({
+            'status': 'connected',
+            'message': 'Flask backend is running with DuckDB',
+            'contacts_count': contacts_count,
+            'database': 'DuckDB',
+            'timestamp': datetime.now().isoformat()
+        })
+    except Exception as e:
+        logging.error(f"Health check error: {e}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Backend error: {str(e)}',
+            'contacts_count': 0
+        }), 500
+
 @app.route('/api/staff/all', methods=['GET'])
 def api_get_staff_all():
     """Get all staff members - main endpoint"""
