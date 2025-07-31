@@ -25,23 +25,26 @@ def init_services_data():
         if db_service is None:
             return
         with db_service.get_connection() as conn:
-            # Check if services exist
-            result = conn.execute("SELECT COUNT(*) FROM services").fetchone()
-            if result and result[0] == 0:
-                # Insert default HVAC services
-                services_data = [
-                    ('Air Conditioning', 'Complete AC installation, repair and maintenance', 89.00, 500.00, 'HVAC', True),
-                    ('Heating Systems', 'Heating installation and repair services', 100.00, 800.00, 'HVAC', True),
-                    ('Indoor Air Quality', 'Improve your home air quality systems', 150.00, 600.00, 'HVAC', True)
-                ]
+            with conn.cursor() as cursor:
+                # Check if services exist
+                cursor.execute("SELECT COUNT(*) FROM services")
+                result = cursor.fetchone()
+                if result and result[0] == 0:
+                    # Insert default HVAC services
+                    services_data = [
+                        ('Air Conditioning', 'Complete AC installation, repair and maintenance', 89.00, 500.00, 'HVAC', True),
+                        ('Heating Systems', 'Heating installation and repair services', 100.00, 800.00, 'HVAC', True),
+                        ('Indoor Air Quality', 'Improve your home air quality systems', 150.00, 600.00, 'HVAC', True)
+                    ]
 
-                for i, (name, desc, price_min, price_max, category, active) in enumerate(services_data, 1):
-                    conn.execute("""
-                        INSERT INTO services (id, name, description, price_min, price_max, category, active)
-                        VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """, (i, name, desc, price_min, price_max, category, active))
+                    for i, (name, desc, price_min, price_max, category, active) in enumerate(services_data, 1):
+                        cursor.execute("""
+                            INSERT INTO services (id, name, description, price_min, price_max, category, active)
+                            VALUES (%s, %s, %s, %s, %s, %s, %s)
+                        """, (i, name, desc, price_min, price_max, category, active))
 
-                logging.info("✓ Initialized HVAC services in database")
+                    conn.commit()
+                    logging.info("✓ Initialized HVAC services in database")
     except Exception as e:
         logging.error(f"Error initializing services: {e}")
 
@@ -51,27 +54,30 @@ init_services_data()
 def get_services():
     """Get services from database"""
     try:
-        with db_service.get_connection() as conn:
-            result = conn.execute("""
-                SELECT name, description, 
-                       CASE 
-                           WHEN price_min = price_max THEN CONCAT('$', CAST(price_min AS VARCHAR))
-                           ELSE CONCAT('Starting at $', CAST(price_min AS VARCHAR), '/service')
-                       END as price
-                FROM services 
-                WHERE active = TRUE 
-                ORDER BY name
-            """).fetchall()
-
-            return [{'name': row[0], 'description': row[1], 'price': row[2]} for row in result]
+        if db_service:
+            with db_service.get_connection() as conn:
+                with conn.cursor() as cursor:
+                    cursor.execute("""
+                        SELECT name, description, 
+                               CASE 
+                                   WHEN price_min = price_max THEN CONCAT('$', CAST(price_min AS VARCHAR))
+                                   ELSE CONCAT('Starting at $', CAST(price_min AS VARCHAR), '/service')
+                               END as price
+                        FROM services 
+                        WHERE active = TRUE 
+                        ORDER BY name
+                    """)
+                    result = cursor.fetchall()
+                    return [{'name': row[0], 'description': row[1], 'price': row[2]} for row in result]
     except Exception as e:
         logging.error(f"Error fetching services: {e}")
-        # Fallback to default services
-        return [
-            {'name': 'Air Conditioning', 'description': 'Complete AC installation, repair and maintenance', 'price': 'Starting at $89/service'},
-            {'name': 'Heating Systems', 'description': 'Heating installation and repair services', 'price': 'Custom pricing'},
-            {'name': 'Indoor Air Quality', 'description': 'Improve your home air quality systems', 'price': 'Starting at $150/service'}
-        ]
+    
+    # Fallback to default services
+    return [
+        {'name': 'Air Conditioning', 'description': 'Complete AC installation, repair and maintenance', 'price': 'Starting at $89/service'},
+        {'name': 'Heating Systems', 'description': 'Heating installation and repair services', 'price': 'Custom pricing'},
+        {'name': 'Indoor Air Quality', 'description': 'Improve your home air quality systems', 'price': 'Starting at $150/service'}
+    ]
 
 # Initialize services
 def init_services():
@@ -249,17 +255,21 @@ Message:
             """.strip()
 
             # Save to PostgreSQL database
-            from services.postgresql_service import get_postgresql_service
-            db_service = get_postgresql_service()
-            
             if db_service:
-                # Insert into contact_messages table
-                contact_id = db_service.execute_query("""
-                    INSERT INTO contact_messages 
-                    (name, email, phone, message, source, status, response_sent, follow_up_date)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_DATE + INTERVAL '1 day')
-                    RETURNING id
-                """, (name, email, phone, full_message, 'contact_form', 'new', False))
+                try:
+                    with db_service.get_connection() as conn:
+                        with conn.cursor() as cursor:
+                            cursor.execute("""
+                                INSERT INTO contact_messages 
+                                (name, email, phone, message, source, status, response_sent, follow_up_date)
+                                VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_DATE + INTERVAL '1 day')
+                                RETURNING id
+                            """, (name, email, phone, full_message, 'contact_form', 'new', False))
+                            contact_id = cursor.fetchone()[0]
+                            conn.commit()
+                            logging.info(f"Contact message saved with ID: {contact_id}")
+                except Exception as db_error:
+                    logging.error(f"Database error saving contact: {db_error}")
 
             # Also save to vector database for AI search
             if vector_service:
