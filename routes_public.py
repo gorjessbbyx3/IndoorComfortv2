@@ -104,7 +104,7 @@ def contact_submit():
     return render_template('public/contact.html')
 
 @app.route('/consultation', methods=['GET', 'POST'])
-def consultation():
+def public_consultation():
     """Public consultation booking page"""
     if request.method == 'POST':
         # Handle consultation form submission
@@ -138,7 +138,7 @@ def consultation():
                 ])
 
             flash('Consultation request submitted successfully! We will contact you soon.', 'success')
-            return redirect(url_for('consultation'))
+            return redirect(url_for('public_consultation'))
 
         except Exception as e:
             logging.error(f"Error submitting consultation: {e}")
