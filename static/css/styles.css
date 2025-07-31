@@ -16,8 +16,8 @@
     --hvac-secondary: #2d5a8a;
     --hvac-accent: #1e3a8a;
 
-    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --heading-font: 'Inter', sans-serif;
+    --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --heading-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 
     --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%);
     --gradient-accent: linear-gradient(45deg, #1e3a8a, #1e40af);
@@ -32,11 +32,11 @@
 }
 
 body {
-    font-family: var(--font-family);
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
     color: rgba(108, 117, 125, 0.8);
     background-color: var(--white);
-    font-size: 18px; /* Increased base font size */
+    font-size: 20px; /* Further increased base font size */
 }
 
 /* Typography */
@@ -48,20 +48,21 @@ h1, h2, h3, h4, h5, h6 {
     color: rgba(73, 80, 87, 0.85);
 }
 
-h1 { font-size: 3.5rem; }
-h2 { font-size: 2.8rem; }
-h3 { font-size: 2.2rem; }
-h4 { font-size: 1.8rem; }
-h5 { font-size: 1.5rem; }
-h6 { font-size: 1.2rem; }
+h1 { font-size: 4rem; }
+h2 { font-size: 3.2rem; }
+h3 { font-size: 2.6rem; }
+h4 { font-size: 2.2rem; }
+h5 { font-size: 1.8rem; }
+h6 { font-size: 1.4rem; }
 
 p { 
-    font-size: 1.1rem; 
+    font-size: 1.3rem; 
     line-height: 1.7; 
+    font-weight: 400;
 }
 
 .lead {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     font-weight: 500;
 }
 
@@ -77,28 +78,28 @@ p {
     background: rgba(68, 114, 200, 0.7) !important;
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .navbar-brand {
     font-weight: 700;
-    font-size: 1.4rem;
-    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-size: 1.6rem;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .brand-text {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 700;
     color: white !important;
     line-height: 1.2;
-    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .brand-tagline {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: rgba(255, 255, 255, 0.7) !important;
     font-weight: 500;
-    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .navbar-nav .nav-link {
@@ -108,8 +109,8 @@ p {
     transition: all 0.3s ease;
     border-radius: 8px;
     margin: 0 0.3rem;
-    font-size: 1.1rem;
-    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-size: 1.2rem;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .navbar-nav .nav-link:hover {
@@ -454,13 +455,15 @@ main {
 .service-card h4 {
     color: var(--hvac-primary);
     margin-bottom: 1rem;
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 700;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .service-card p {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     line-height: 1.6;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .service-list {
@@ -475,8 +478,9 @@ main {
     padding-left: 1.5rem;
     position: relative;
     color: rgba(108, 117, 125, 0.7);
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     font-weight: 500;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .service-list li:before {
@@ -598,14 +602,15 @@ main {
 .btn {
     font-weight: 600;
     border-radius: 12px;
-    padding: 1rem 2.2rem;
+    padding: 1.2rem 2.5rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid transparent;
     position: relative;
     overflow: hidden;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
