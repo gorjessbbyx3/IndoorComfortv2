@@ -122,7 +122,7 @@ def public_consultation():
             # Save to database
             db_service = get_duckdb_service()
 
-            # Store consultation request
+            # Store consultation request  
             with db_service.get_connection() as conn:
                 conn.execute("""
                     INSERT INTO consultations (name, email, phone, service, preferred_date, description, budget_range, status, created_at)

@@ -11,16 +11,16 @@ from reportlab.pdfgen import canvas
 from models import get_hawaii_time
 
 class PDFGenerator:
-    """Professional PDF generation service for SPANKKS Construction quotes and invoices"""
+    """Professional PDF generation service for quotes and invoices"""
 
     def __init__(self):
         self.styles = getSampleStyleSheet()
         self.setup_custom_styles()
 
     def setup_custom_styles(self):
-        """Create custom styles for SPANKKS Construction branding"""
+        """Create custom styles"""
         self.styles.add(ParagraphStyle(
-            name='SPANKKSHeader',
+            name='CompanyHeader',
             parent=self.styles['Heading1'],
             fontSize=24,
             textColor=HexColor('#2C5AA0'),
@@ -122,7 +122,7 @@ class PDFGenerator:
         return output_path
 
     def _build_header(self, document_type):
-        """Build professional header with SPANKKS Construction branding"""
+        """Build professional header"""
         elements = []
 
         # Company logo
@@ -133,7 +133,7 @@ class PDFGenerator:
             elements.append(Spacer(1, 12))
 
         # Company name and document type
-        elements.append(Paragraph("SPANKKS CONSTRUCTION LLC", self.styles['SPANKKSHeader']))
+        elements.append(Paragraph("Business Platform LLC", self.styles['CompanyHeader']))
         elements.append(Paragraph(document_type, self.styles['Heading2']))
         elements.append(Spacer(1, 6))
 
@@ -142,7 +142,7 @@ class PDFGenerator:
         <b>Professional Construction & Home Improvements</b><br/>
         Licensed & Insured | Serving O'ahu<br/>
         Phone: (808) 778-9132<br/>
-        Email: spank808@gmail.com
+        Email: info@example.com
         """
         elements.append(Paragraph(company_info, self.styles['CompanyInfo']))
 
@@ -157,7 +157,7 @@ class PDFGenerator:
             ['Quote #:', quote_data.get('quote_id', 'PENDING')],
             ['Date:', quote_data.get('date', get_hawaii_time().strftime('%B %d, %Y'))],
             ['Valid Until:', quote_data.get('valid_until', (get_hawaii_time() + timedelta(days=30)).strftime('%B %d, %Y'))],
-            ['Prepared by:', quote_data.get('employee_name', 'SPANKKS Construction Team')]
+            ['Prepared by:', quote_data.get('employee_name', 'Business Team')]
         ]
 
         customer_info = [
@@ -365,10 +365,10 @@ class PDFGenerator:
         • Final pricing may vary based on site conditions and material changes<br/>
         • A 50% deposit is required to begin work<br/><br/>
 
-        <b>Ready to get started?</b> Call us at <b>(808) 778-9132</b> or email <b>spank808@gmail.com</b><br/>
+        <b>Ready to get started?</b> Call us at <b>(808) 778-9132</b> or email <b>info@example.com</b><br/>
         We look forward to working with you on your project!<br/><br/>
 
-        <i>SPANKKS Construction LLC - Licensed & Insured | Serving O'ahu with Pride</i>
+        <i>Business Platform LLC - Licensed & Insured | Serving O'ahu with Pride</i>
         """
 
         elements.append(Paragraph(terms_text, self.styles['Normal']))
@@ -384,14 +384,14 @@ class PDFGenerator:
         <b>Payment Terms:</b> {payment_terms}<br/><br/>
 
         <b>Payment Methods:</b><br/>
-        • Cash or Check (made payable to SPANKKS Construction LLC)<br/>
-        • Venmo: @SPANKKSConstruction<br/>
+        • Cash or Check (made payable to Business Platform LLC)<br/>
+        • Venmo: @BusinessPlatform<br/>
         • Bank Transfer (contact for details)<br/><br/>
 
         <b>Late Payment:</b> 1.5% monthly service charge on overdue balances<br/>
-        <b>Questions?</b> Contact us at (808) 778-9132 or spank808@gmail.com<br/><br/>
+        <b>Questions?</b> Contact us at (808) 778-9132 or info@example.com<br/><br/>
 
-        <i>Thank you for choosing SPANKKS Construction for your project!</i>
+        <i>Thank you for choosing Business Platform for your project!</i>
         """
 
         elements.append(Paragraph(terms_text, self.styles['Normal']))
@@ -415,7 +415,7 @@ def generate_quote_pdf(quote, contact, output_dir="static/pdfs"):
         'customer_phone': contact.phone,
         'job_location': contact.address or 'Address on file',
         'service_type': quote.service_type,
-        'employee_name': 'SPANKKS Construction Team',
+        'employee_name': 'Business Team',
         'items': quote.items,
         'quote_days': 30
     }
@@ -489,7 +489,7 @@ def generate_quote_pdf(quote, contact):
             story.append(logo)
             story.append(Spacer(1, 12))
 
-        story.append(Paragraph("SPANKKS Construction", company_style))
+        story.append(Paragraph("Business Platform", company_style))
         story.append(Spacer(1, 12))
 
         # Quote header
@@ -608,7 +608,7 @@ def generate_invoice_pdf(invoice, contact):
             story.append(logo)
             story.append(Spacer(1, 12))
 
-        story.append(Paragraph("SPANKKS Construction", company_style))
+        story.append(Paragraph("Business Platform", company_style))
         story.append(Spacer(1, 12))
 
         # Invoice header
@@ -682,7 +682,7 @@ def generate_invoice_pdf(invoice, contact):
         payment_info = f"""
         Amount Due: ${invoice.total_amount:.2f}
         Payment Terms: {invoice.payment_terms}
-        Please remit payment to SPANKKS Construction.
+        Please remit payment to Business Platform.
         Thank you for your business!
         """
         story.append(Paragraph(payment_info, styles['Normal']))

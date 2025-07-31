@@ -1,11 +1,11 @@
-// SPANKKS Construction - Main JavaScript
+// Business Platform - Main JavaScript
 console.log(`
-🏗️ Spankks Construction
-🏝️ Professional construction and home improvements across O'ahu
-📞 Contact: (808) 778-9132
-🌐 Licensed & Insured
+🏢 Business Platform
+💼 Professional business management system
+📞 Contact: (123) 456-7890
+🌐 Licensed & Professional
 
-Built with ❤️ for the local community
+Built with ❤️ for business success
 `);
 
 // Global variables
@@ -538,8 +538,8 @@ window.spankksApp = {
     performHealthCheck: performHealthCheck
 };
 
-// Main JavaScript functionality for SPANKKS Construction CRM
-console.log('SPANKKS CRM loaded');
+// Main JavaScript functionality for Business Platform CRM
+console.log('Business Platform CRM loaded');
 
 // Quick Actions functionality
 function createQuote() {
