@@ -228,6 +228,8 @@ python app.py
 
 ## Recent Changes
 
+- July 31, 2025. **Complete Quote Button Removal**: Removed all "Get Quote", "Get Free Quote", "Get Commercial Quote", and "Schedule Repair" buttons from all service cards throughout the website. Homepage service cards now only display "Learn More" buttons, and individual service pages (air conditioning, heating, indoor air quality, commercial HVAC) now feature only "Call Now" buttons with phone number (256) 885-0430. This streamlines the user experience to direct phone contact rather than online quote requests.
+
 - July 31, 2025. **Enhanced Card Text Visibility and Button Simplification**: Improved text visibility on service cards by making text white with bold font weights (fw-bold for headers, fw-semibold for lists) and enhanced text shadows (2px 2px 6px for headers, 2px 2px 4px for lists). Simplified card actions by removing "Get Quote" buttons from homepage cards, keeping only "Learn More" buttons that are now full-width (w-100) and larger (btn-lg). Quote functionality moved to individual service pages where comprehensive "Get Quote" and "Get Free Quote" buttons are already available.
 
 - July 31, 2025. **Services Section 2x2 Grid Layout**: Redesigned services section from 4-column horizontal layout to 2x2 grid format with wider cards. Changed from col-lg-3 to col-lg-6 for each card, creating two rows with two wider cards per row. Increased card height from 400px to 450px for better content display. Added row spacing with mb-4 class between first and second rows. Layout now provides better visual balance and improved readability with larger service cards displaying Air Conditioning and Heating Systems in top row, Indoor Air Quality and Commercial HVAC in bottom row.
