@@ -1,8 +1,8 @@
-# Professional Handyman Services Website
+# Business Management Platform Template
 
 ## Overview
 
-This is a comprehensive Flask-based web application for a professional handyman business. The application features a complete business website with customer-facing services and an AI-powered lead generation system in the management portal.
+This is a comprehensive Flask-based web application template for service-based businesses. The application features a complete business website with customer-facing services, comprehensive management portal, and business intelligence tools. All business-specific content has been removed to serve as a template for new businesses.
 
 ## System Architecture
 
@@ -79,7 +79,11 @@ The application follows a simple Flask MVC pattern with the following structure:
 - Debug mode disabled in production
 - Proper error handling and logging
 
-## Changelog
+## Recent Changes
+
+- July 31, 2025. **Template Conversion Complete**: Removed all SPANKKS Construction branding and business-specific content to create a clean business platform template. Updated navigation (Learning Center), contact placeholders (123-456-7890, contact@business.com), generic service categories (General Services, Consultation, Implementation), and footer content. Maintained all backend dashboard functionality, database models, CRM systems, scheduling, analytics, staff management, and customer portal components.
+
+## Previous Changelog
 
 - June 18, 2025. Initial setup
 - June 19, 2025. Transformed to handyman business with AI lead generator

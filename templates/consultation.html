@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Free Consultation - SPANKKS Construction Hawaii{% endblock %}
+{% block title %}Free Consultation - Professional Services{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -125,91 +125,52 @@
         color: white;
     }
     
-    .service-option input[type="radio"] {
-        display: none;
+    .service-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--primary-color);
     }
     
-    .service-title {
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-    
-    .service-price {
-        color: var(--text-light);
-        font-size: 0.9rem;
-    }
-    
-    .service-option.selected .service-price {
-        color: rgba(255,255,255,0.8);
-    }
-    
-    .btn-nav {
-        padding: 12px 30px;
-        border-radius: 25px;
-        font-weight: 600;
-        border: none;
-        transition: all 0.3s ease;
-    }
-    
-    .btn-primary {
-        background: var(--primary-color);
+    .service-option.selected .service-icon {
         color: white;
     }
     
-    .btn-primary:hover {
+    .btn-step {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-step:hover {
         background: #1a3e32;
         transform: translateY(-2px);
     }
     
-    .btn-secondary {
+    .btn-step:disabled {
         background: #6c757d;
-        color: white;
+        cursor: not-allowed;
+        transform: none;
     }
     
-    .btn-secondary:hover {
-        background: #5a6268;
-    }
-    
-    .consultation-benefits {
-        background: var(--bg-light);
-        padding: 60px 0;
-    }
-    
-    .benefit-card {
-        background: white;
-        border-radius: 15px;
-        padding: 30px;
-        text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        margin-bottom: 30px;
-        height: 100%;
-    }
-    
-    .benefit-icon {
-        font-size: 2.5rem;
-        color: var(--secondary-color);
-        margin-bottom: 20px;
-    }
-    
-    .summary-section {
-        background: var(--bg-light);
-        border-radius: 10px;
-        padding: 30px;
-        margin-top: 30px;
-    }
-    
-    .summary-item {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 10px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #e9ecef;
-    }
-    
-    .summary-item:last-child {
-        border-bottom: none;
+    .btn-outline-step {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+        padding: 12px 30px;
+        border-radius: 50px;
         font-weight: 600;
-        font-size: 1.1rem;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-step:hover {
+        background: var(--primary-color);
+        color: white;
     }
     
     @media (max-width: 768px) {
@@ -230,280 +191,223 @@
             margin: 5px;
         }
         
-        .step::after {
-            display: none;
+        .service-option {
+            padding: 15px;
         }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
+<!-- Consultation Hero Section -->
 <section class="consultation-hero">
     <div class="container">
-        <div class="row justify-content-center text-center">
-            <div class="col-lg-8">
-                <h1 class="display-4 fw-bold mb-4">Professional Consultation</h1>
-                <p class="lead mb-4">Get a personalized assessment of your project with transparent pricing and professional recommendations. $50 for 30 minutes - FREE when you book the project!</p>
-                <div class="d-flex justify-content-center">
-                    <div class="me-4">
-                        <i class="fas fa-dollar-sign fa-lg me-2"></i>$50/30min
-                    </div>
-                    <div class="me-4">
-                        <i class="fas fa-gift fa-lg me-2"></i>FREE when booked
-                    </div>
-                    <div>
-                        <i class="fas fa-handshake fa-lg me-2"></i>No Obligation
-                    </div>
-                </div>
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="mb-4">Free Consultation</h1>
+                <p class="lead">Get a personalized quote for your project. Our consultation process is designed to understand your needs and provide accurate pricing.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Consultation Form -->
+<!-- Consultation Form Section -->
 <section class="py-5">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
+            <div class="col-lg-10">
                 <div class="consultation-form">
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1">1</div>
+                        <div class="step" data-step="2">2</div>
+                        <div class="step" data-step="3">3</div>
+                        <div class="step" data-step="4">4</div>
+                    </div>
+                    
                     <form id="consultationForm" action="/consultation" method="POST">
-                        <!-- Step Indicator -->
-                        <div class="step-indicator">
-                            <div class="step active" data-step="1">1</div>
-                            <div class="step" data-step="2">2</div>
-                            <div class="step" data-step="3">3</div>
-                            <div class="step" data-step="4">4</div>
-                        </div>
-                        
-                        <!-- Step 1: Contact Information -->
+                        <!-- Step 1: Service Selection -->
                         <div class="form-step active" data-step="1">
-                            <h3 class="text-center mb-4">Contact Information</h3>
-                            
+                            <h3 class="text-center mb-4">What service do you need?</h3>
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="name" class="form-label">Full Name *</label>
-                                        <input type="text" class="form-control" id="name" name="name" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="phone" class="form-label">Phone Number *</label>
-                                        <input type="tel" class="form-control" id="phone" name="phone" required>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email Address *</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="address" class="form-label">Property Address *</label>
-                                <input type="text" class="form-control" id="address" name="address" placeholder="Street address, City, HI ZIP" required>
-                            </div>
-                        </div>
-                        
-                        <!-- Step 2: Service Selection -->
-                        <div class="form-step" data-step="2">
-                            <h3 class="text-center mb-4">What Service Do You Need?</h3>
-                            
-                            <div id="serviceOptions">
-                                {% for category_name, services in services_by_category.items() %}
-                                    {% if services %}
-                                        <h5 class="mt-4 mb-3">{{ category_name }}</h5>
-                                        {% for service in services %}
-                                        <div class="service-option" onclick="selectService(this)">
-                                            <input type="radio" name="service_code" value="{{ service.service_code }}" id="service_{{ service.service_code }}">
-                                            <div class="service-title">{{ service.name }}</div>
-                                            <div class="service-price">
-                                                {% if service.min_price == service.max_price %}
-                                                    {% if service.min_price == 0 %}
-                                                        FREE consultation
-                                                    {% else %}
-                                                        Starting at ${{ "%.0f"|format(service.min_price) }}
-                                                    {% endif %}
-                                                {% else %}
-                                                    ${{ "%.0f"|format(service.min_price) }} - ${{ "%.0f"|format(service.max_price) }}
-                                                {% endif %}
-                                                {{ service.unit }}
-                                            </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="service-option" data-service="general">
+                                        <div class="text-center">
+                                            <i class="fas fa-tools service-icon"></i>
+                                            <h5>General Services</h5>
+                                            <p class="mb-0">Basic service needs and repairs</p>
                                         </div>
-                                        {% endfor %}
-                                    {% endif %}
-                                {% endfor %}
-                                
-                                <div class="service-option" onclick="selectService(this)">
-                                    <input type="radio" name="service_code" value="custom" id="service_custom">
-                                    <div class="service-title">Custom Project</div>
-                                    <div class="service-price">Tell us about your specific needs</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="service-option" data-service="consultation">
+                                        <div class="text-center">
+                                            <i class="fas fa-handshake service-icon"></i>
+                                            <h5>Consultation</h5>
+                                            <p class="mb-0">Expert advice and planning</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="service-option" data-service="installation">
+                                        <div class="text-center">
+                                            <i class="fas fa-cog service-icon"></i>
+                                            <h5>Installation</h5>
+                                            <p class="mb-0">Professional installation services</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="service-option" data-service="maintenance">
+                                        <div class="text-center">
+                                            <i class="fas fa-wrench service-icon"></i>
+                                            <h5>Maintenance</h5>
+                                            <p class="mb-0">Ongoing maintenance and support</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                            <input type="hidden" name="service_type" id="serviceType" required>
                         </div>
                         
-                        <!-- Step 3: Project Details -->
-                        <div class="form-step" data-step="3">
-                            <h3 class="text-center mb-4">Project Details</h3>
-                            
-                            <div class="form-group">
-                                <label for="project_description" class="form-label">Describe Your Project *</label>
-                                <textarea class="form-control" id="project_description" name="project_description" rows="4" placeholder="Please provide as much detail as possible about your project, including size, materials, timeline, and any specific requirements..." required></textarea>
-                            </div>
-                            
+                        <!-- Step 2: Project Details -->
+                        <div class="form-step" data-step="2">
+                            <h3 class="text-center mb-4">Tell us about your project</h3>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="timeline" class="form-label">Desired Timeline</label>
-                                        <select class="form-select" id="timeline" name="timeline">
-                                            <option value="">Select timeline...</option>
-                                            <option value="asap">As soon as possible</option>
-                                            <option value="1_week">Within 1 week</option>
-                                            <option value="2_weeks">Within 2 weeks</option>
-                                            <option value="1_month">Within 1 month</option>
+                                        <label for="projectTitle" class="form-label">Project Title</label>
+                                        <input type="text" class="form-control" id="projectTitle" name="project_title" placeholder="Brief description of your project">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="urgency" class="form-label">Timeline</label>
+                                        <select class="form-select" id="urgency" name="urgency">
+                                            <option value="">Select timeline</option>
+                                            <option value="asap">ASAP</option>
+                                            <option value="this_week">This week</option>
+                                            <option value="next_week">Next week</option>
+                                            <option value="this_month">This month</option>
                                             <option value="flexible">Flexible</option>
                                         </select>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectDescription" class="form-label">Project Description</label>
+                                <textarea class="form-control" id="projectDescription" name="project_description" rows="4" placeholder="Please provide details about your project, including scope, materials needed, and any specific requirements..."></textarea>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="budget" class="form-label">Estimated Budget</label>
+                                        <label for="budget" class="form-label">Budget Range</label>
                                         <select class="form-select" id="budget" name="budget">
-                                            <option value="">Select budget range...</option>
+                                            <option value="">Select budget range</option>
                                             <option value="under_500">Under $500</option>
                                             <option value="500_1000">$500 - $1,000</option>
                                             <option value="1000_2500">$1,000 - $2,500</option>
                                             <option value="2500_5000">$2,500 - $5,000</option>
-                                            <option value="5000_10000">$5,000 - $10,000</option>
-                                            <option value="over_10000">Over $10,000</option>
+                                            <option value="over_5000">Over $5,000</option>
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="location" class="form-label">Project Location</label>
+                                        <input type="text" class="form-control" id="location" name="location" placeholder="City, State or Address">
+                                    </div>
+                                </div>
                             </div>
-                            
+                        </div>
+                        
+                        <!-- Step 3: Contact Information -->
+                        <div class="form-step" data-step="3">
+                            <h3 class="text-center mb-4">Your contact information</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" name="first_name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" name="last_name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" required>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="form-group">
-                                <label for="consultation_preference" class="form-label">Consultation Preference</label>
-                                <select class="form-select" id="consultation_preference" name="consultation_preference">
-                                    <option value="in_person">In-person visit (recommended)</option>
-                                    <option value="video_call">Video call consultation</option>
-                                    <option value="phone_call">Phone consultation</option>
+                                <label for="preferredContact" class="form-label">Preferred Contact Method</label>
+                                <select class="form-select" id="preferredContact" name="preferred_contact">
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                    <option value="text">Text Message</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bestTime" class="form-label">Best Time to Contact</label>
+                                <select class="form-select" id="bestTime" name="best_time">
+                                    <option value="morning">Morning (8AM - 12PM)</option>
+                                    <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                                    <option value="evening">Evening (5PM - 8PM)</option>
+                                    <option value="anytime">Anytime</option>
                                 </select>
                             </div>
                         </div>
                         
-                        <!-- Step 4: Summary & Schedule -->
+                        <!-- Step 4: Review & Submit -->
                         <div class="form-step" data-step="4">
-                            <h3 class="text-center mb-4">Review & Schedule</h3>
-                            
-                            <div class="summary-section">
-                                <h5 class="mb-3">Consultation Summary</h5>
-                                <div class="summary-item">
-                                    <span>Contact:</span>
-                                    <span id="summary_contact"></span>
-                                </div>
-                                <div class="summary-item">
-                                    <span>Service:</span>
-                                    <span id="summary_service"></span>
-                                </div>
-                                <div class="summary-item">
-                                    <span>Timeline:</span>
-                                    <span id="summary_timeline"></span>
-                                </div>
-                                <div class="summary-item">
-                                    <span>Consultation Fee:</span>
-                                    <span class="text-success">FREE</span>
+                            <h3 class="text-center mb-4">Review your consultation request</h3>
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Project Summary</h5>
+                                    <div id="reviewContent">
+                                        <!-- Review content will be populated by JavaScript -->
+                                    </div>
                                 </div>
                             </div>
-                            
                             <div class="form-group mt-4">
-                                <label for="preferred_contact_time" class="form-label">Preferred Contact Time</label>
-                                <select class="form-select" id="preferred_contact_time" name="preferred_contact_time">
-                                    <option value="morning">Morning (8AM - 12PM)</option>
-                                    <option value="afternoon">Afternoon (12PM - 5PM)</option>
-                                    <option value="evening">Evening (5PM - 7PM)</option>
-                                    <option value="anytime">Anytime</option>
-                                </select>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the terms of service and privacy policy
+                                    </label>
+                                </div>
                             </div>
-                            
                             <div class="form-group">
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter" value="yes">
-                                    <label class="form-check-label" for="newsletter">
-                                        Send me SPANKKS SKOOL tips and special offers
+                                    <input class="form-check-input" type="checkbox" id="marketing" name="marketing">
+                                    <label class="form-check-label" for="marketing">
+                                        I would like to receive updates and promotional offers
                                     </label>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Navigation Buttons -->
-                        <div class="d-flex justify-content-between mt-4">
-                            <button type="button" class="btn btn-secondary btn-nav" id="prevBtn" onclick="changeStep(-1)" style="display: none;">
-                                <i class="fas fa-arrow-left me-2"></i>Previous
-                            </button>
-                            <div></div>
-                            <button type="button" class="btn btn-primary btn-nav" id="nextBtn" onclick="changeStep(1)">
-                                Next<i class="fas fa-arrow-right ms-2"></i>
-                            </button>
-                            <button type="submit" class="btn btn-primary btn-nav" id="submitBtn" style="display: none;">
-                                <i class="fas fa-calendar-check me-2"></i>Schedule Consultation
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-outline-step" id="prevBtn" onclick="changeStep(-1)" style="display: none;">Previous</button>
+                            <button type="button" class="btn btn-step" id="nextBtn" onclick="changeStep(1)">Next</button>
+                            <button type="submit" class="btn btn-step" id="submitBtn" style="display: none;">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Consultation Request
                             </button>
                         </div>
                     </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Consultation Benefits -->
-<section class="consultation-benefits">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 text-center mb-5">
-                <h2 class="section-title">What to Expect</h2>
-                <p class="lead">Your consultation includes everything you need to make informed decisions</p>
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="col-lg-3 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h5>Professional Assessment</h5>
-                    <p>Thorough evaluation of your project scope, requirements, and potential challenges.</p>
-                </div>
-            </div>
-            
-            <div class="col-lg-3 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-calculator"></i>
-                    </div>
-                    <h5>Detailed Estimate</h5>
-                    <p>Itemized quote with material costs, labor, timeline, and transparent pricing.</p>
-                </div>
-            </div>
-            
-            <div class="col-lg-3 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h5>Expert Recommendations</h5>
-                    <p>Professional advice on materials, methods, and alternatives to maximize value.</p>
-                </div>
-            </div>
-            
-            <div class="col-lg-3 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-shield-check"></i>
-                    </div>
-                    <h5>No Obligation</h5>
-                    <p>Take time to consider our proposal without any pressure or commitment.</p>
                 </div>
             </div>
         </div>
@@ -517,141 +421,143 @@ let currentStep = 1;
 const totalSteps = 4;
 
 function changeStep(direction) {
-    const current = document.querySelector(`.form-step[data-step="${currentStep}"]`);
-    const currentIndicator = document.querySelector(`.step[data-step="${currentStep}"]`);
-    
     // Validate current step before proceeding
-    if (direction > 0 && !validateStep(currentStep)) {
+    if (direction === 1 && !validateStep(currentStep)) {
         return;
     }
     
-    // Hide current step
-    current.classList.remove('active');
-    
-    // Update step number
+    // Update step
     currentStep += direction;
     
-    // Show new step
-    const next = document.querySelector(`.form-step[data-step="${currentStep}"]`);
-    const nextIndicator = document.querySelector(`.step[data-step="${currentStep}"]`);
-    
-    next.classList.add('active');
-    nextIndicator.classList.add('active');
-    
-    // Mark previous steps as completed
-    if (direction > 0) {
-        currentIndicator.classList.add('completed');
-        currentIndicator.classList.remove('active');
-    } else {
-        currentIndicator.classList.remove('completed', 'active');
-    }
-    
-    // Update navigation buttons
-    document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
-    document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'block' : 'none';
-    document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'block' : 'none';
-    
-    // Update summary on last step
-    if (currentStep === totalSteps) {
-        updateSummary();
-    }
+    // Update UI
+    updateStepIndicator();
+    showStep(currentStep);
+    updateButtons();
 }
 
 function validateStep(step) {
     switch(step) {
         case 1:
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
-            const address = document.getElementById('address').value;
-            
-            if (!name || !phone || !email || !address) {
-                alert('Please fill in all required fields.');
-                return false;
-            }
-            break;
-            
-        case 2:
-            const selectedService = document.querySelector('input[name="service_code"]:checked');
+            const selectedService = document.querySelector('.service-option.selected');
             if (!selectedService) {
-                alert('Please select a service.');
+                alert('Please select a service type');
                 return false;
             }
-            break;
-            
+            document.getElementById('serviceType').value = selectedService.dataset.service;
+            return true;
+        case 2:
+            // Optional validation for step 2
+            return true;
         case 3:
-            const description = document.getElementById('project_description').value;
-            if (!description) {
-                alert('Please describe your project.');
-                return false;
+            const required = ['firstName', 'lastName', 'email', 'phone'];
+            for (let field of required) {
+                if (!document.getElementById(field).value.trim()) {
+                    alert('Please fill in all required fields');
+                    return false;
+                }
             }
-            break;
+            return true;
+        default:
+            return true;
     }
-    return true;
 }
 
-function selectService(element) {
-    // Remove selected class from all options
-    document.querySelectorAll('.service-option').forEach(option => {
-        option.classList.remove('selected');
+function updateStepIndicator() {
+    document.querySelectorAll('.step').forEach((step, index) => {
+        const stepNum = index + 1;
+        step.classList.remove('active', 'completed');
+        
+        if (stepNum === currentStep) {
+            step.classList.add('active');
+        } else if (stepNum < currentStep) {
+            step.classList.add('completed');
+        }
     });
-    
-    // Add selected class to clicked option
-    element.classList.add('selected');
-    
-    // Check the radio button
-    const radio = element.querySelector('input[type="radio"]');
-    radio.checked = true;
 }
 
-function updateSummary() {
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const selectedService = document.querySelector('input[name="service_code"]:checked');
-    const timeline = document.getElementById('timeline').value || 'Not specified';
+function showStep(step) {
+    document.querySelectorAll('.form-step').forEach(stepEl => {
+        stepEl.classList.remove('active');
+    });
+    document.querySelector(`[data-step="${step}"]`).classList.add('active');
     
-    document.getElementById('summary_contact').textContent = `${name} - ${phone}`;
-    
-    if (selectedService) {
-        const serviceText = selectedService.value === 'custom' ? 'Custom Project' : 
-                           selectedService.closest('.service-option').querySelector('.service-title').textContent;
-        document.getElementById('summary_service').textContent = serviceText;
+    if (step === 4) {
+        updateReview();
     }
-    
-    document.getElementById('summary_timeline').textContent = timeline.replace('_', ' ');
 }
 
-// Phone number formatting
-document.getElementById('phone').addEventListener('input', function(e) {
-    let value = e.target.value.replace(/\D/g, '');
-    if (value.length >= 6) {
-        value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
-    } else if (value.length >= 3) {
-        value = value.replace(/(\d{3})(\d{1,3})/, '($1) $2');
-    }
-    e.target.value = value;
+function updateButtons() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    prevBtn.style.display = currentStep > 1 ? 'inline-block' : 'none';
+    nextBtn.style.display = currentStep < totalSteps ? 'inline-block' : 'none';
+    submitBtn.style.display = currentStep === totalSteps ? 'inline-block' : 'none';
+}
+
+function updateReview() {
+    const formData = new FormData(document.getElementById('consultationForm'));
+    const reviewContent = document.getElementById('reviewContent');
+    
+    const selectedService = document.querySelector('.service-option.selected');
+    const serviceText = selectedService ? selectedService.querySelector('h5').textContent : 'Not selected';
+    
+    reviewContent.innerHTML = `
+        <p><strong>Service:</strong> ${serviceText}</p>
+        <p><strong>Project:</strong> ${formData.get('project_title') || 'Not specified'}</p>
+        <p><strong>Description:</strong> ${formData.get('project_description') || 'Not provided'}</p>
+        <p><strong>Budget:</strong> ${formData.get('budget') || 'Not specified'}</p>
+        <p><strong>Timeline:</strong> ${formData.get('urgency') || 'Not specified'}</p>
+        <p><strong>Location:</strong> ${formData.get('location') || 'Not specified'}</p>
+        <p><strong>Contact:</strong> ${formData.get('first_name')} ${formData.get('last_name')}</p>
+        <p><strong>Email:</strong> ${formData.get('email')}</p>
+        <p><strong>Phone:</strong> ${formData.get('phone')}</p>
+        <p><strong>Preferred Contact:</strong> ${formData.get('preferred_contact')}</p>
+    `;
+}
+
+// Service option selection
+document.querySelectorAll('.service-option').forEach(option => {
+    option.addEventListener('click', function() {
+        document.querySelectorAll('.service-option').forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+    });
 });
 
 // Form submission
 document.getElementById('consultationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (!validateStep(4)) return;
+    
     const submitBtn = document.getElementById('submitBtn');
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Scheduling...';
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
     submitBtn.disabled = true;
+    
+    const formData = new FormData(this);
+    
+    fetch('/consultation', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = '/form-confirmation';
+        } else {
+            throw new Error(data.message || 'Submission failed');
+        }
+    })
+    .catch(error => {
+        alert('Error: ' + error.message);
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
 });
 
-// Auto-populate service if URL parameter exists
-document.addEventListener('DOMContentLoaded', function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const serviceCode = urlParams.get('service');
-    const membershipPlan = urlParams.get('membership');
-    const packageName = urlParams.get('package');
-    
-    if (serviceCode) {
-        const serviceOption = document.querySelector(`input[value="${serviceCode}"]`);
-        if (serviceOption) {
-            selectService(serviceOption.closest('.service-option'));
-        }
-    }
-});
+// Initialize
+updateButtons();
 </script>
 {% endblock %}

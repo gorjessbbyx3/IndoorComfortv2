@@ -18,9 +18,9 @@ import os
 template_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'templates'))
 static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static'))
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
-app.secret_key = os.environ.get("SESSION_SECRET", "spankks-construction-secret-key-2025")
+app.secret_key = os.environ.get("SESSION_SECRET", "business-platform-secret-key-2025")
 
-# Configure database
+# Configure database - support both PostgreSQL and MotherDuck
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
@@ -34,11 +34,11 @@ db.init_app(app)
 # Print startup message only for admin routes
 import os
 if os.environ.get('FLASK_ENV') == 'development' or '/admin' in os.environ.get('REQUEST_URI', ''):
-    print("\n🏗️ Spankks Construction")
-    print("🏝️ Professional construction and home improvements across O'ahu") 
-    print("📞 Contact: (808) 778-9132")
-    print("🌐 Licensed & Insured")
-    print("\nBuilt with ❤️ for the local community\n")
+    print("\n🏢 Business Management Platform")
+    print("🌟 Professional service management and CRM system") 
+    print("📊 Analytics, scheduling, and customer engagement")
+    print("🔧 Template ready for customization")
+    print("\nBuilt for service-based businesses\n")
 
 # Register template helpers
 try:

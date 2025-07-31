@@ -1,4 +1,4 @@
-# Gunicorn configuration for SPANKKS Construction
+# Gunicorn configuration for Business Management Platform
 import os
 import signal
 
@@ -24,7 +24,7 @@ loglevel = "info"
 access_log_format = '%(h)s "%(r)s" %(s)s %(b)s "%(f)s" "%(a)s" %(D)s'
 
 # Process naming
-proc_name = "spankks-construction"
+proc_name = "business-platform"
 
 # Server mechanics
 preload_app = True
@@ -40,7 +40,7 @@ def when_ready(server):
     """Called just after the server is started."""
     # Ignore SIGWINCH (window change) signals to prevent log spam
     signal.signal(signal.SIGWINCH, signal.SIG_IGN)
-    server.log.info("SPANKKS Construction server started - SIGWINCH ignored")
+    server.log.info("Business Platform server started - SIGWINCH ignored")
 
 def worker_init(worker):
     """Called just after a worker has been forked."""
