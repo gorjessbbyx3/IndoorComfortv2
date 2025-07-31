@@ -806,3 +806,23 @@ def api_analytics_comprehensive():
         import psycopg2.extras
 
         with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                # Get comprehensive analytics from PostgreSQL
+                cur.execute("SELECT COUNT(*) as count FROM clients")
+                total_clients = cur.fetchone()['count']
+
+                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status = 'active'")
+                active_jobs = cur.fetchone()['count']
+
+                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
+                total_revenue = float(cur.fetchone()['revenue'])
+
+                return jsonify({
+                    'success': True,
+                    'total_clients': total_clients,
+                    'active_jobs': active_jobs,
+                    'total_revenue': total_revenue
+                })
+    except Exception as e:
+        logging.error(f"Error fetching comprehensive analytics: {e}")
+        return jsonify({'success': False}), 500
