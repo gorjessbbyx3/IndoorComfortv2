@@ -152,4 +152,9 @@ def register_hvac_routes(app):
                 'error': 'Unable to generate quote at this time. Please call for assistance.'
             }), 500
 
+    @app.route('/diy-education')
+    def diy_education():
+        """DIY Education page"""
+        return render_template('public/diy_education.html')
+
     print("✓ HVAC routes registered successfully")
