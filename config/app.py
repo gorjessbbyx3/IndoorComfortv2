@@ -58,4 +58,4 @@ except ImportError as e:
 # No seeding or sample data - clean database ready for real business data
 
 # Routes will be imported in main.py to avoid circular imports
-logging.info("App initialization complete")ized successfully")
+logging.info("App initialization complete")

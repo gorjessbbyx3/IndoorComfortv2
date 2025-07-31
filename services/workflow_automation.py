@@ -358,6 +358,12 @@ class WorkflowAutomation:
             
             self.log_automation_event("rules_updated", {
                 "updated_by": "admin",
+                "timestamp": datetime.now().isoformat()
+            })
+            return True
+        except Exception as e:
+            logging.error(f"Error updating workflow rules: {e}")
+            return Falsein",
                 "changes": "Workflow rules configuration updated"
             })
             
