@@ -76,13 +76,41 @@
         }
     }
 
-    /* Enhanced navbar styling */
+    /* Enhanced navbar styling to match hero section */
     .navbar {
-        background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('/static/images/navbar-bg.png') center/cover !important;
+        background: linear-gradient(135deg, #1a5f3f 0%, #007bff 100%) !important;
         backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         padding-top: 0.25rem;
         padding-bottom: 0.25rem;
+    }
+    
+    /* Update navbar text colors for better contrast on dark background */
+    .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 500;
+    }
+    
+    .navbar-nav .nav-link:hover {
+        color: #ffc107 !important;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-brand .brand-text {
+        color: white !important;
+    }
+    
+    .navbar-brand .brand-tagline {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+    
+    /* Phone number styling for dark navbar */
+    .navbar .text-primary {
+        color: #ffc107 !important;
+    }
+    
+    .navbar .text-muted {
+        color: rgba(255, 255, 255, 0.7) !important;
     }
     </style>
 </head>
