@@ -20,16 +20,15 @@ static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'stat
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 app.secret_key = os.environ.get("SESSION_SECRET", "business-platform-secret-key-2025")
 
-# Configure database - support both PostgreSQL and MotherDuck
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
-app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
-    "pool_recycle": 300,
-    "pool_pre_ping": True,
-}
+# Configure database - DuckDB (replacing PostgreSQL)
+db_path = os.path.join(os.path.dirname(__file__), '..', 'business_platform.duckdb')
 
-# Initialize SQLAlchemy
-db = SQLAlchemy(model_class=Base)
-db.init_app(app)
+# Initialize DuckDB service
+from services.duckdb_service import init_duckdb_service
+duckdb_service = init_duckdb_service(db_path)
+
+# Remove SQLAlchemy completely for simplicity
+# No database seeding - empty database ready for real data
 
 # Print startup message only for admin routes
 import os
@@ -48,11 +47,8 @@ try:
 except ImportError as e:
     logging.warning(f"Could not register template helpers: {e}")
 
-# Create database tables
-with app.app_context():
-    # Import models to create tables
-    import models.models_db  # noqa: F401
-    db.create_all()
+# DuckDB tables are created automatically by the service
+# No seeding or sample data - clean database ready for real business data
 
 # Routes will be imported in main.py to avoid circular imports
 logging.info("App initialized successfully")
