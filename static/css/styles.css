@@ -51,11 +51,11 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.1;
 }
 
-/* Navigation - Updated to match hero section */
+/* Navigation - Matte medium blue */
 .navbar {
     transition: all 0.3s ease;
     padding: 0.2rem 0;
-    background: linear-gradient(135deg, #1a5f3f 0%, #007bff 100%) !important;
+    background: #4472C4 !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
