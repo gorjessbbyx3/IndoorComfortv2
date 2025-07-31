@@ -34,15 +34,16 @@
     }
 
     .navbar .btn-outline-primary {
-        border: 2px solid #1a365d;
-        color: #1a365d;
-        background: transparent;
+        border: 2px solid #4472C4;
+        color: #4472C4;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
     }
 
     .navbar .btn-outline-primary:hover {
-        background: #1a365d;
+        background: #4472C4;
         color: white;
-        border-color: #1a365d;
+        border-color: #4472C4;
     }
 
     .navbar .btn-warning {
@@ -77,13 +78,15 @@
         }
     }
 
-    /* Enhanced navbar styling - matte medium blue */
+    /* Enhanced navbar styling - blurry transparent background */
     .navbar {
-        background: #4472C4 !important;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        background: rgba(68, 114, 196, 0.15) !important;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         padding-top: 0.25rem;
         padding-bottom: 0.25rem;
+        border-bottom: 1px solid rgba(68, 114, 196, 0.2);
     }
 
     /* Update navbar text colors for better contrast on dark background */
