@@ -139,6 +139,14 @@ function initializeFormHandlers() {
             validateQuoteForm(e);
         });
     }
+
+    // Hero Quote form (on landing page)
+    const heroQuoteForm = document.getElementById('heroQuoteForm');
+    if (heroQuoteForm) {
+        heroQuoteForm.addEventListener('submit', function(e) {
+            validateHeroQuoteForm(e);
+        });
+    }
 }
 
 // Modal Handlers
@@ -328,6 +336,101 @@ function validateQuoteForm(e) {
         e.preventDefault();
         showValidationErrors(errors);
     }
+}
+
+function validateHeroQuoteForm(e) {
+    const form = e.target;
+    const name = form.querySelector('[name="name"]');
+    const email = form.querySelector('[name="email"]');
+    const phone = form.querySelector('[name="phone"]');
+    const serviceType = form.querySelector('[name="service_type"]');
+
+    let isValid = true;
+    const errors = [];
+
+    if (!name || !name.value.trim()) {
+        errors.push('Name is required');
+        isValid = false;
+    }
+
+    if (!email || !email.value.trim()) {
+        errors.push('Email is required');
+        isValid = false;
+    } else if (!isValidEmail(email.value)) {
+        errors.push('Please enter a valid email address');
+        isValid = false;
+    }
+
+    if (!phone || !phone.value.trim()) {
+        errors.push('Phone number is required');
+        isValid = false;
+    }
+
+    if (!serviceType || !serviceType.value) {
+        errors.push('Please select a service type');
+        isValid = false;
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+        showValidationErrors(errors);
+    } else {
+        // Submit the form via AJAX or redirect to quote page
+        e.preventDefault();
+        submitHeroQuoteForm(form);
+    }
+}
+
+function submitHeroQuoteForm(form) {
+    const formData = new FormData(form);
+    const quoteData = Object.fromEntries(formData.entries());
+    
+    // Show loading state
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+    submitBtn.disabled = true;
+
+    // Submit to backend
+    fetch('/contact', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            contact_name: quoteData.name,
+            contact_email: quoteData.email,
+            contact_phone: quoteData.phone,
+            contact_message: `Service Request: ${quoteData.service_type}\n\nDescription: ${quoteData.description || 'No additional details provided'}`,
+            service_type: quoteData.service_type
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Quote Submitted!';
+            submitBtn.classList.remove('btn-primary');
+            submitBtn.classList.add('btn-success');
+            
+            // Reset form after delay
+            setTimeout(() => {
+                form.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-success');
+                submitBtn.classList.add('btn-primary');
+            }, 3000);
+        } else {
+            throw new Error(data.error || 'Submission failed');
+        }
+    })
+    .catch(error => {
+        console.error('Error submitting quote:', error);
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        alert('There was an error submitting your quote. Please try again or call us directly.');
+    });
 }
 
 // Utility Functions

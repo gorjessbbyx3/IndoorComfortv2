@@ -72,6 +72,7 @@ class MicroInteractions {
     
     initRippleEffects() {
         document.addEventListener('click', (e) => {
+            if (!e.target) return;
             const element = e.target.closest('.btn, .card, .ripple-effect');
             if (!element || element.disabled) return;
 

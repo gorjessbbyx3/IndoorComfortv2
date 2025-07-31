@@ -338,17 +338,93 @@
 
 
 
+    {% else %}
+        <!-- Public Content -->
+        <main>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="container mt-3">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4">
+                        <h5 class="text-white mb-3">Indoor Comfort HSV</h5>
+                        <p class="mb-3">Your trusted HVAC contractor in Huntsville, Alabama. Professional service with 25+ years of experience.</p>
+                        <div class="d-flex">
+                            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="text-white me-3"><i class="fab fa-google"></i></a>
+                            <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 mb-4">
+                        <h6 class="text-white mb-3">Services</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="/air-conditioning" class="text-white-50">Air Conditioning</a></li>
+                            <li><a href="/heating" class="text-white-50">Heating</a></li>
+                            <li><a href="/indoor-air-quality" class="text-white-50">Air Quality</a></li>
+                            <li><a href="/emergency-hvac" class="text-white-50">Emergency</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 mb-4">
+                        <h6 class="text-white mb-3">Company</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="/about-us" class="text-white-50">About Us</a></li>
+                            <li><a href="/financing-specials" class="text-white-50">Specials</a></li>
+                            <li><a href="/contact" class="text-white-50">Contact</a></li>
+                            <li><a href="/quote-request" class="text-white-50">Get Quote</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <h6 class="text-white mb-3">Contact Info</h6>
+                        <p class="mb-2"><i class="fas fa-phone me-2"></i> (256) 885-0430</p>
+                        <p class="mb-2"><i class="fas fa-envelope me-2"></i> info@indoorcomforthsv.com</p>
+                        <p class="mb-3"><i class="fas fa-map-marker-alt me-2"></i> Huntsville, Alabama</p>
+                        <p class="small text-white-50">Licensed & Insured • BBB A+ Rated • Woman & Veteran Owned</p>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0 small text-white-50">&copy; 2025 Indoor Comfort HSV. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="tel:256-885-0430" class="btn btn-warning btn-sm">
+                            <i class="fas fa-phone me-1"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
     {% endif %}
 
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Safe initialization utilities - load first -->
+    <script src="{{ url_for('static', filename='js/safe-init.js') }}"></script>
+    
+    <!-- Main application scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
     {% if template_type == 'admin' %}
         <!-- Admin specific scripts -->
         <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
         <script src="{{ url_for('static', filename='js/micro-interactions.js') }}"></script>
         <script src="{{ url_for('static', filename='js/contextual-tooltips.js') }}"></script>
         <script src="{{ url_for('static', filename='js/confirmation-modals.js') }}"></script>

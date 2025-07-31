@@ -15,7 +15,7 @@ class ConfirmationModal {
     }
     
     createModalHTML() {
-        if (document.getElementById('confirmationModal')) return;
+        if (!document || !document.body || document.getElementById('confirmationModal')) return;
         
         const modalHTML = `
             <div class="modal fade" id="confirmationModal" tabindex="-1" data-bs-backdrop="static">
@@ -54,6 +54,11 @@ class ConfirmationModal {
         const details = document.getElementById('confirmModalDetails');
         const detailsText = document.getElementById('confirmModalDetailsText');
         const actionBtn = document.getElementById('confirmModalAction');
+        
+        if (!modal || !title || !message || !details || !detailsText || !actionBtn) {
+            console.warn('Confirmation modal elements not found');
+            return null;
+        }
         
         // Set content
         title.innerHTML = `<i class="${options.icon || 'fas fa-exclamation-triangle text-warning'} me-2"></i>${options.title || 'Confirm Action'}`;
