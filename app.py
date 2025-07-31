@@ -196,12 +196,12 @@ def consultation():
             message = request.form.get('message')
 
             # Save to vector database
-            if vector_service:
+            if vector_service and name and email and phone:
                 success = vector_service.insert_contact(
                     name=name,
                     email=email,
                     phone=phone,
-                    message=f"Service: {service}\nBudget: {budget_range}\nMessage: {message}"
+                    message=f"Service: {service or 'Not specified'}\nBudget: {budget_range or 'Not specified'}\nMessage: {message or 'No message'}"
                 )
 
             flash('Thank you for your consultation request. We will contact you soon!', 'success')
@@ -339,7 +339,7 @@ def client_portal_dashboard():
     # Get user timezone from session or default to UTC
     user_timezone = session.get('user_timezone', 'UTC')
 
-    portal_data = portal_service.get_client_portal_data(client_id, job_id, user_timezone=user_timezone)
+    portal_data = portal_service.get_client_portal_data(client_id, job_id)
 
     return render_template('portal/client/dashboard.html', portal_data=portal_data, user_timezone=user_timezone)
 
