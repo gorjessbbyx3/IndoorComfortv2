@@ -1,4 +1,3 @@
-
 {% extends "public/base.html" %}
 {% block title %}Air Conditioning Services - Installation & Repair in Huntsville, AL{% endblock %}
 {% block description %}Professional AC installation, repair, and maintenance services in Huntsville, Alabama. Expert cooling solutions with 24/7 emergency service available.{% endblock %}
@@ -190,7 +189,7 @@
                 </p>
             </div>
         </div>
-        
+
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="problem-card">
@@ -398,24 +397,38 @@
     .emergency-banner {
         text-align: center;
     }
-    
+
     .emergency-banner .btn {
         margin-top: 1rem;
     }
-    
+
     .service-detail-card {
         padding: 2rem 1.5rem;
         margin-bottom: 2rem;
     }
-    
+
     .service-header {
         flex-direction: column;
         text-align: center;
     }
-    
+
     .service-header .service-icon {
         margin: 0 auto 1rem;
     }
 }
 </style>
+
+<section class="page-header bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- Replace the image here -->
+                <img src="{{ url_for('static', filename='images/Your-Comfort-Is-Our-1-Priority_1753957575841.webp') }}" 
+                 class="img-fluid rounded shadow-lg mb-4" 
+                 alt="Your Comfort Is Our Priority - Professional AC Services">
+            </div>
+        </div>
+    </div>
+</section>
+
 {% endblock %}
