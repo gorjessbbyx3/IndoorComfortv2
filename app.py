@@ -372,14 +372,88 @@ def admin_dashboard():
         logging.error(f"Error loading dashboard stats: {e}")
         return render_template('admin/dashboard/main.html', stats={})
 
+# Import and register image scraper service
+from services.image_scraper_service import ImageScraperService
+
+# Image scraper routes
+@app.route('/admin/image-scraper')
+def image_scraper_dashboard():
+    """Image scraper dashboard for admins"""
+    try:
+        scraper = ImageScraperService()
+        existing_images = scraper.get_scraped_images_inventory()
+        
+        return render_template('admin/image_scraper.html', 
+                             existing_images=existing_images,
+                             total_images=len(existing_images))
+    except Exception as e:
+        logging.error(f"Error loading scraper dashboard: {str(e)}")
+        flash('Error loading image scraper dashboard', 'error')
+        return redirect(url_for('admin_dashboard'))
+
+@app.route('/api/scrape-images', methods=['POST'])
+def scrape_images():
+    """API endpoint to trigger image scraping"""
+    try:
+        data = request.get_json() or {}
+        scrape_type = data.get('type', 'all')  # 'all', 'hero', 'service'
+        
+        scraper = ImageScraperService()
+        
+        scraped_images = []
+        
+        if scrape_type == 'all':
+            scraped_images = scraper.scrape_website_images()
+        elif scrape_type == 'hero':
+            scraped_images = scraper.get_hero_images()
+        elif scrape_type == 'service':
+            scraped_images = scraper.get_service_images()
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Invalid scrape type. Use: all, hero, or service'
+            }), 400
+            
+        return jsonify({
+            'success': True,
+            'scraped_count': len(scraped_images),
+            'images': scraped_images,
+            'message': f'Successfully scraped {len(scraped_images)} images from IndoorComfortHSV.com'
+        })
+        
+    except Exception as e:
+        logging.error(f"Error scraping images: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/scraped-images')
+def get_scraped_images():
+    """Get list of all scraped images"""
+    try:
+        scraper = ImageScraperService()
+        images = scraper.get_scraped_images_inventory()
+        
+        return jsonify({
+            'success': True,
+            'images': images,
+            'total': len(images)
+        })
+        
+    except Exception as e:
+        logging.error(f"Error getting scraped images: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
 # Register blueprints
 from routes_portal import portal_bp
 from routes_admin import admin_bp
-from routes_scraper import scraper_bp
 
 app.register_blueprint(portal_bp)
 app.register_blueprint(admin_bp, url_prefix='/admin')
-app.register_blueprint(scraper_bp)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

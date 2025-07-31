@@ -1,0 +1,126 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roomGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0F8FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E6F3FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="filterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E8E8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D0D0D0;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="airParticle" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#4682B4;stop-opacity:0.3" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#roomGradient)"/>
+  
+  <!-- Room Floor -->
+  <rect x="0" y="500" width="800" height="100" fill="#D2B48C"/>
+  
+  <!-- Room Walls -->
+  <rect x="0" y="100" width="100" height="400" fill="#F5F5DC"/>
+  <rect x="700" y="100" width="100" height="400" fill="#F5F5DC"/>
+  <rect x="100" y="100" width="600" height="50" fill="#F5F5DC"/>
+  
+  <!-- HVAC System with Air Purification -->
+  <rect x="300" y="200" width="200" height="120" fill="url(#filterGradient)" stroke="#999" stroke-width="3"/>
+  
+  <!-- Air Filter Section -->
+  <rect x="320" y="220" width="60" height="80" fill="#FFFFFF" stroke="#CCC" stroke-width="2"/>
+  
+  <!-- Filter Media -->
+  <line x1="325" y1="230" x2="375" y2="230" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="240" x2="375" y2="240" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="250" x2="375" y2="250" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="260" x2="375" y2="260" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="270" x2="375" y2="270" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="280" x2="375" y2="280" stroke="#1A365D" stroke-width="1"/>
+  <line x1="325" y1="290" x2="375" y2="290" stroke="#1A365D" stroke-width="1"/>
+  
+  <!-- UV Light Section -->
+  <rect x="400" y="220" width="80" height="30" fill="#9370DB" stroke="#6A0DAD" stroke-width="2"/>
+  <rect x="405" y="225" width="70" height="20" fill="#E6E6FA"/>
+  <text x="440" y="240" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="10" font-weight="bold">UV LIGHT</text>
+  
+  <!-- Fan Unit -->
+  <circle cx="440" cy="280" r="20" fill="#2C3E50" stroke="#1A252F" stroke-width="2"/>
+  <circle cx="440" cy="280" r="5" fill="#ff6600"/>
+  
+  <!-- Fan Blades -->
+  <line x1="425" y1="280" x2="455" y2="280" stroke="#ff6600" stroke-width="3"/>
+  <line x1="440" y1="265" x2="440" y2="295" stroke="#ff6600" stroke-width="3"/>
+  
+  <!-- Air Quality Particles (Before Filtration) -->
+  <!-- Dirty air particles -->
+  <circle cx="200" cy="180" r="3" fill="#8B4513" opacity="0.7"/>
+  <circle cx="220" cy="200" r="2" fill="#696969" opacity="0.7"/>
+  <circle cx="180" cy="220" r="4" fill="#A0522D" opacity="0.7"/>
+  <circle cx="240" cy="190" r="3" fill="#808080" opacity="0.7"/>
+  <circle cx="160" cy="210" r="2" fill="#654321" opacity="0.7"/>
+  <circle cx="200" cy="230" r="3" fill="#708090" opacity="0.7"/>
+  
+  <!-- Pollutant indicators -->
+  <circle cx="190" cy="170" r="2" fill="#FF6347" opacity="0.8"/>
+  <circle cx="230" cy="180" r="2" fill="#FF4500" opacity="0.8"/>
+  <circle cx="170" cy="200" r="2" fill="#DC143C" opacity="0.8"/>
+  
+  <!-- Clean Air Particles (After Filtration) -->
+  <circle cx="550" cy="180" r="2" fill="url(#airParticle)"/>
+  <circle cx="570" cy="200" r="1" fill="url(#airParticle)"/>
+  <circle cx="530" cy="220" r="2" fill="url(#airParticle)"/>
+  <circle cx="590" cy="190" r="1" fill="url(#airParticle)"/>
+  <circle cx="560" cy="210" r="2" fill="url(#airParticle)"/>
+  <circle cx="580" cy="230" r="1" fill="url(#airParticle)"/>
+  
+  <!-- Air Flow Arrows -->
+  <!-- Dirty air entering -->
+  <path d="M 270 250 L 290 240 L 280 250 L 290 260 Z" fill="#8B4513"/>
+  <text x="250" y="255" text-anchor="middle" fill="#8B4513" font-family="Arial" font-size="12" font-weight="bold">Dirty Air</text>
+  
+  <!-- Clean air exiting -->
+  <path d="M 520 250 L 540 240 L 530 250 L 540 260 Z" fill="#1A365D"/>
+  <text x="560" y="255" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="12" font-weight="bold">Clean Air</text>
+  
+  <!-- Air Quality Monitor -->
+  <rect x="600" y="350" width="120" height="80" fill="#2C3E50" stroke="#1A252F" stroke-width="2"/>
+  <rect x="610" y="360" width="100" height="40" fill="#000"/>
+  
+  <!-- AQI Display -->
+  <text x="660" y="375" text-anchor="middle" fill="#00FF00" font-family="Arial" font-size="14" font-weight="bold">AQI: 15</text>
+  <text x="660" y="390" text-anchor="middle" fill="#00FF00" font-family="Arial" font-size="12">GOOD</text>
+  
+  <!-- Quality Indicators -->
+  <circle cx="630" cy="415" r="8" fill="#00FF00"/>
+  <text x="645" y="420" fill="white" font-family="Arial" font-size="10" font-weight="bold">CLEAN</text>
+  
+  <circle cx="680" cy="415" r="8" fill="#1A365D"/>
+  <text x="695" y="420" fill="white" font-family="Arial" font-size="10" font-weight="bold">SAFE</text>
+  
+  <!-- HEPA Filter Detail -->
+  <rect x="100" y="350" width="120" height="100" fill="#FFFFFF" stroke="#CCC" stroke-width="2"/>
+  <text x="160" y="370" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="12" font-weight="bold">HEPA Filter</text>
+  
+  <!-- Filter efficiency bars -->
+  <rect x="110" y="380" width="100" height="8" fill="#E0E0E0"/>
+  <rect x="110" y="380" width="95" height="8" fill="#00FF00"/>
+  <text x="160" y="400" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="10">99.97% Efficiency</text>
+  
+  <rect x="110" y="410" width="100" height="8" fill="#E0E0E0"/>
+  <rect x="110" y="410" width="85" height="8" fill="#32CD32"/>
+  <text x="160" y="430" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="10">0.3μm Particles</text>
+  
+  <!-- Ventilation System -->
+  <rect x="350" y="50" width="100" height="30" fill="#A0A0A0" stroke="#808080" stroke-width="2"/>
+  <text x="400" y="70" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">VENTILATION</text>
+  
+  <!-- Fresh air inlet -->
+  <path d="M 380 100 L 400 90 L 390 100 L 400 110 Z" fill="#00FF00"/>
+  <text x="420" y="105" fill="#00FF00" font-family="Arial" font-size="10" font-weight="bold">Fresh Air</text>
+  
+  <!-- Professional Service Text -->
+  <text x="400" y="550" text-anchor="middle" fill="#1A365D" font-family="Arial" font-size="24" font-weight="bold">Indoor Air Quality Solutions</text>
+  <text x="400" y="575" text-anchor="middle" fill="#ff6600" font-family="Arial" font-size="16">HEPA Filtration • UV Purification • Ventilation</text>
+</svg>
