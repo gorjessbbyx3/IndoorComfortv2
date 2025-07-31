@@ -76,9 +76,20 @@ p {
     transition: all 0.3s ease;
     padding: 0.3rem 0;
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
     backdrop-filter: none;
     box-shadow: none;
+    border: none !important;
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Force navbar to be completely transparent */
+.navbar,
+.navbar * {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
 }
 
 

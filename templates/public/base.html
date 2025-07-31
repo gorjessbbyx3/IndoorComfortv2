@@ -34,16 +34,16 @@
     }
 
     .navbar .btn-outline-primary {
-        border: 2px solid #4472C4;
-        color: #4472C4;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(5px);
+        border: 2px solid #ff6600;
+        color: #ff6600;
+        background: transparent;
+        backdrop-filter: none;
     }
 
     .navbar .btn-outline-primary:hover {
-        background: #4472C4;
+        background: #ff6600;
         color: white;
-        border-color: #4472C4;
+        border-color: #ff6600;
     }
 
     .navbar .btn-warning {
@@ -127,9 +127,43 @@
     /* Clean professional navbar styling */
     .navbar {
         background: transparent !important;
+        background-color: transparent !important;
         box-shadow: none;
         padding: 1rem 0;
         transition: all 0.3s ease;
+    }
+    
+    /* Force all navbar backgrounds to be transparent */
+    .navbar,
+    .navbar::before,
+    .navbar::after,
+    .navbar *,
+    .navbar .container,
+    .navbar .container-fluid {
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+    
+    /* Override Bootstrap navbar-dark background */
+    .navbar-dark,
+    .navbar[class*="navbar-dark"],
+    .bg-dark,
+    .bg-primary,
+    .bg-secondary {
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+    
+    /* Nuclear option - remove all backgrounds from navigation */
+    nav[class*="navbar"],
+    .navbar-expand-lg,
+    .navbar-expand-lg::before,
+    .navbar-expand-lg::after {
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border: none !important;
+        box-shadow: none !important;
     }
 
     /* Navbar scroll effect */
@@ -364,7 +398,7 @@
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
     <!-- Professional Navigation -->
-    <nav class="navbar navbar-expand-lg" style="position: fixed; top: 0; width: 100%; z-index: 1050; background: transparent !important;">
+    <nav class="navbar navbar-expand-lg" style="position: fixed; top: 0; width: 100%; z-index: 1050; background: transparent !important; background-color: transparent !important; border: none !important;">
         <div class="container">
 
 
