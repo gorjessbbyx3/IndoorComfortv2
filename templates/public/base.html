@@ -104,7 +104,7 @@
             transform: none !important;
             border: none;
             box-shadow: none;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.95);
             margin: 0.5rem 0;
         }
 
@@ -232,15 +232,15 @@
 
     /* Simple mobile toggle button */
     .navbar-toggler {
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        border: 1px solid rgba(68, 114, 196, 0.3);
         border-radius: 4px;
         padding: 0.4rem 0.6rem;
         transition: all 0.3s ease;
     }
 
     .navbar-toggler:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(68, 114, 196, 0.1);
+        border-color: rgba(68, 114, 196, 0.5);
     }
 
     .navbar-toggler:focus {
@@ -364,7 +364,7 @@
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
     <!-- Professional Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
+    <nav class="navbar navbar-expand-lg" style="position: fixed; top: 0; width: 100%; z-index: 1050; background: transparent !important;">
         <div class="container">
 
 
