@@ -529,7 +529,7 @@ def get_enhanced_file_storage():
     """Get or create enhanced file storage service"""
     global enhanced_file_storage
     if enhanced_file_storage is None:
-        from services.duckdb_service import DuckDBService
-        db_service = DuckDBService('business_platform.duckdb')
+        from services.duckdb_service import get_duckdb_service
+        db_service = get_duckdb_service()
         enhanced_file_storage = EnhancedFileStorageService(db_service)
     return enhanced_file_storage

@@ -649,10 +649,10 @@ def get_enhanced_photo_management():
     """Get or create enhanced photo management service"""
     global enhanced_photo_management
     if enhanced_photo_management is None:
-        from services.duckdb_service import DuckDBService
+        from services.duckdb_service import get_duckdb_service
         from services.enhanced_file_storage_service import get_enhanced_file_storage
         
-        db_service = DuckDBService('business_platform.duckdb')
+        db_service = get_duckdb_service()
         file_storage = get_enhanced_file_storage()
         enhanced_photo_management = EnhancedPhotoManagementService(db_service, file_storage)
     return enhanced_photo_management

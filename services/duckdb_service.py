@@ -10,13 +10,23 @@ from datetime import datetime
 logger = logging.getLogger(__name__)
 
 class DuckDBService:
-    def __init__(self, db_path):
-        self.db_path = db_path
+    def __init__(self, db_path=None):
+        # Use MotherDuck cloud database instead of local file
+        self.motherduck_token = os.environ.get('MOTHERDUCK_TOKEN')
+        if self.motherduck_token:
+            # Connect to MotherDuck cloud database
+            self.connection_string = f"md:?motherduck_token={self.motherduck_token}"
+            logger.info("Using MotherDuck cloud database")
+        else:
+            # Fallback to local DuckDB if no MotherDuck token
+            self.db_path = db_path or 'business_platform.duckdb'
+            self.connection_string = self.db_path
+            logger.warning("No MOTHERDUCK_TOKEN found, using local DuckDB")
         self.init_database()
     
     def get_connection(self):
-        """Get DuckDB connection"""
-        return duckdb.connect(self.db_path)
+        """Get DuckDB connection (MotherDuck or local)"""
+        return duckdb.connect(self.connection_string)
     
     def init_database(self):
         """Initialize DuckDB database with basic tables (no seeding)"""
@@ -171,7 +181,14 @@ class DuckDBService:
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_file_id ON file_access_log(file_id)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_date ON file_access_log(access_date)")
                 
-                logger.info("DuckDB database initialized successfully")
+                # Create or use database in MotherDuck
+                if self.motherduck_token:
+                    db_name = os.environ.get('MOTHERDUCK_DATABASE', 'business_platform')
+                    conn.execute(f"CREATE DATABASE IF NOT EXISTS {db_name}")
+                    conn.execute(f"USE {db_name}")
+                    logger.info(f"MotherDuck database '{db_name}' initialized successfully")
+                else:
+                    logger.info("Local DuckDB database initialized successfully")
                 
         except Exception as e:
             logger.error(f"Error initializing DuckDB database: {e}")

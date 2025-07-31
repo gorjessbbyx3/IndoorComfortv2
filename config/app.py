@@ -20,10 +20,17 @@ static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'stat
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 app.secret_key = os.environ.get("SESSION_SECRET", "business-platform-secret-key-2025")
 
-# Configure database - DuckDB (replacing PostgreSQL)
-db_path = os.path.join(os.path.dirname(__file__), '..', 'business_platform.duckdb')
+# Configure database - MotherDuck cloud DuckDB
+# Check for MotherDuck token, fallback to local DuckDB
+motherduck_token = os.environ.get('MOTHERDUCK_TOKEN')
+if motherduck_token:
+    print("🌍 Using MotherDuck cloud database")
+    db_path = None  # MotherDuck doesn't need local file
+else:
+    print("⚠️  No MOTHERDUCK_TOKEN found, using local DuckDB")
+    db_path = os.path.join(os.path.dirname(__file__), '..', 'business_platform.duckdb')
 
-# Initialize DuckDB service
+# Initialize DuckDB service (MotherDuck or local)
 from services.duckdb_service import init_duckdb_service
 duckdb_service = init_duckdb_service(db_path)
 

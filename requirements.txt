@@ -25,3 +25,4 @@ trafilatura
 flask-login
 flask-wtf
 openai
+duckdb[motherduck]
