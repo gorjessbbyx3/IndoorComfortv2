@@ -71,6 +71,11 @@ def get_services():
 def init_services():
     """Initialize all application services"""
     try:
+        # Initialize PostgreSQL service
+        from services.postgresql_service import init_postgresql_service
+        db_service = init_postgresql_service()
+        logging.info("✓ PostgreSQL service initialized")
+
         # Initialize Upstash Vector service
         vector_service = init_upstash_vector_service()
         logging.info("✓ Upstash Vector service initialized")
@@ -158,10 +163,78 @@ def consultation():
     services = get_services()
     return render_template('public/consultation.html', services=services)
 
-@app.route('/contact')
+@app.route('/contact', methods=['GET', 'POST'])
 def contact():
-    """Contact page - redirects to consultation"""
-    return redirect(url_for('consultation'))
+    """Contact form page with database integration"""
+    if request.method == 'POST':
+        try:
+            # Get form data
+            name = request.form.get('name', '').strip()
+            email = request.form.get('email', '').strip()
+            phone = request.form.get('phone', '').strip()
+            service = request.form.get('service', '').strip()
+            budget_range = request.form.get('budget_range', '').strip()
+            urgency = request.form.get('urgency', '').strip()
+            address = request.form.get('address', '').strip()
+            message = request.form.get('message', '').strip()
+
+            # Validate required fields
+            if not all([name, email, phone, message]):
+                flash('Please fill in all required fields.', 'error')
+                return redirect(url_for('contact'))
+
+            # Create comprehensive message for storage
+            full_message = f"""
+HVAC Service Request
+
+Customer Details:
+- Name: {name}
+- Email: {email}
+- Phone: {phone}
+- Address: {address if address else 'Not provided'}
+
+Service Information:
+- Service Needed: {service if service else 'General inquiry'}
+- Budget Range: {budget_range if budget_range else 'Not specified'}
+- Urgency: {urgency if urgency else 'Normal'}
+
+Message:
+{message}
+            """.strip()
+
+            # Save to PostgreSQL database
+            from services.postgresql_service import get_postgresql_service
+            db_service = get_postgresql_service()
+            
+            if db_service:
+                # Insert into contact_messages table
+                contact_id = db_service.execute_query("""
+                    INSERT INTO contact_messages 
+                    (name, email, phone, message, source, status, response_sent, follow_up_date)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_DATE + INTERVAL '1 day')
+                    RETURNING id
+                """, (name, email, phone, full_message, 'contact_form', 'new', False))
+
+            # Also save to vector database for AI search
+            if vector_service:
+                vector_service.insert_contact(
+                    name=name,
+                    email=email,
+                    phone=phone,
+                    message=full_message
+                )
+
+            flash('Thank you for contacting Indoor Comfort Systems! We will respond within 24 hours.', 'success')
+            logging.info(f"New contact form submission from {name} - {service}")
+            
+        except Exception as e:
+            flash('Sorry, there was an error processing your request. Please call us directly at (256) 885-0430.', 'error')
+            logging.error(f"Error processing contact form: {e}")
+
+        return redirect(url_for('contact'))
+
+    # GET request - show contact form
+    return render_template('public/contact.html')
 
 @app.route('/admin')
 def admin():

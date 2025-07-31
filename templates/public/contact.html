@@ -1,0 +1,248 @@
+
+{% extends "public/base.html" %}
+
+{% block title %}Contact Us - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 100px;">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold text-primary mb-3">Contact Indoor Comfort Systems</h1>
+            <p class="lead mb-4">Professional HVAC Services in Huntsville, Alabama</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <div class="row text-center">
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-phone text-primary fa-2x mb-2"></i>
+                                    <h5>Call Us</h5>
+                                    <p class="mb-0">
+                                        <a href="tel:256-885-0430" class="text-decoration-none">(256) 885-0430</a>
+                                    </p>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-envelope text-primary fa-2x mb-2"></i>
+                                    <h5>Email Us</h5>
+                                    <p class="mb-0">
+                                        <a href="mailto:info@indoorcomforthsv.com" class="text-decoration-none">info@indoorcomforthsv.com</a>
+                                    </p>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-clock text-primary fa-2x mb-2"></i>
+                                    <h5>Emergency</h5>
+                                    <p class="mb-0">24/7 Service Available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">
+                        <i class="fas fa-paper-plane me-2"></i>Send Us a Message
+                    </h3>
+                    <p class="mb-0 mt-2">We'll respond within 24 hours</p>
+                </div>
+                <div class="card-body p-4">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" action="/contact" id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label fw-semibold">
+                                    <i class="fas fa-user me-1"></i>Full Name *
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" required 
+                                       placeholder="Enter your full name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label fw-semibold">
+                                    <i class="fas fa-envelope me-1"></i>Email Address *
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" required 
+                                       placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label fw-semibold">
+                                    <i class="fas fa-phone me-1"></i>Phone Number *
+                                </label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required 
+                                       placeholder="(256) 555-0123">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="service" class="form-label fw-semibold">
+                                    <i class="fas fa-wrench me-1"></i>Service Needed
+                                </label>
+                                <select class="form-select" id="service" name="service">
+                                    <option value="">Select a service</option>
+                                    <option value="AC Repair">Air Conditioning Repair</option>
+                                    <option value="AC Installation">AC Installation</option>
+                                    <option value="Heating Repair">Heating System Repair</option>
+                                    <option value="Heating Installation">Heating Installation</option>
+                                    <option value="Indoor Air Quality">Indoor Air Quality</option>
+                                    <option value="Ductwork">Ductwork Services</option>
+                                    <option value="Maintenance">Maintenance Contract</option>
+                                    <option value="Emergency">Emergency Service</option>
+                                    <option value="Commercial">Commercial HVAC</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="budget_range" class="form-label fw-semibold">
+                                    <i class="fas fa-dollar-sign me-1"></i>Budget Range
+                                </label>
+                                <select class="form-select" id="budget_range" name="budget_range">
+                                    <option value="">Select budget range</option>
+                                    <option value="Under $500">Under $500</option>
+                                    <option value="$500-$1000">$500 - $1,000</option>
+                                    <option value="$1000-$3000">$1,000 - $3,000</option>
+                                    <option value="$3000-$5000">$3,000 - $5,000</option>
+                                    <option value="$5000-$10000">$5,000 - $10,000</option>
+                                    <option value="$10000+">$10,000+</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="urgency" class="form-label fw-semibold">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Urgency Level
+                                </label>
+                                <select class="form-select" id="urgency" name="urgency">
+                                    <option value="Normal">Normal - Within 1-2 days</option>
+                                    <option value="High">High - Within 24 hours</option>
+                                    <option value="Emergency">Emergency - ASAP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label fw-semibold">
+                                <i class="fas fa-map-marker-alt me-1"></i>Property Address
+                            </label>
+                            <input type="text" class="form-control" id="address" name="address" 
+                                   placeholder="Street address, city, zip code">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label fw-semibold">
+                                <i class="fas fa-comment me-1"></i>Describe Your HVAC Issue *
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="4" required 
+                                      placeholder="Please describe your HVAC problem, symptoms, when it started, or any other relevant details..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Your information is secure and will only be used to contact you about your HVAC needs.
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Areas -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-light border-0">
+                <div class="card-body text-center py-5">
+                    <h3 class="mb-4">Service Areas</h3>
+                    <p class="lead mb-4">Proudly serving Huntsville, Alabama and surrounding areas</p>
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>Huntsville
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>Madison
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>Decatur
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>Athens
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    submitBtn.disabled = true;
+    
+    // Get form data
+    const formData = new FormData(this);
+    
+    // Submit to backend
+    fetch('/contact', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            // Show success message
+            submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Message Sent!';
+            submitBtn.classList.remove('btn-primary');
+            submitBtn.classList.add('btn-success');
+            
+            // Reset form after delay
+            setTimeout(() => {
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-success');
+                submitBtn.classList.add('btn-primary');
+                window.location.reload();
+            }, 2000);
+        } else {
+            throw new Error('Failed to send message');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        alert('There was an error sending your message. Please call us directly at (256) 885-0430.');
+    });
+});
+</script>
+{% endblock %}

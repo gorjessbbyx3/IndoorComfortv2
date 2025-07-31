@@ -434,6 +434,86 @@ def delete_service(service_id):
         logging.error(f"Error deleting service: {e}")
         return jsonify({'success': False, 'message': str(e)}), 500
 
+@admin_bp.route('/api/messages')
+def api_messages():
+    """Get contact messages for admin inbox"""
+    if not check_admin_auth():
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    try:
+        db = get_postgresql_service()
+        if not db:
+            return jsonify({'success': False, 'error': 'Database not available'}), 500
+        
+        messages = db.execute_query("""
+            SELECT id, name, email, phone, message, submission_date, 
+                   source, status, response_sent, follow_up_date
+            FROM contact_messages 
+            ORDER BY submission_date DESC
+        """)
+        
+        # Convert messages to proper format
+        formatted_messages = []
+        for msg in messages:
+            # Extract service from message content
+            service = 'General'
+            if msg and 'Service Needed:' in str(msg.get('message', '')):
+                try:
+                    lines = str(msg['message']).split('\n')
+                    for line in lines:
+                        if 'Service Needed:' in line:
+                            service = line.split('Service Needed:')[1].strip()
+                            break
+                except:
+                    service = 'General'
+            
+            formatted_messages.append({
+                'id': msg['id'],
+                'name': msg['name'],
+                'email': msg['email'],
+                'phone': msg['phone'],
+                'message': msg['message'],
+                'service': service,
+                'status': msg['status'],
+                'submission_date': msg['submission_date'].isoformat() if msg['submission_date'] else None,
+                'response_sent': bool(msg['response_sent'])
+            })
+        
+        return jsonify({
+            'success': True,
+            'messages': formatted_messages
+        })
+        
+    except Exception as e:
+        logging.error(f"Error getting messages: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@admin_bp.route('/api/messages/<int:message_id>/respond', methods=['POST'])
+def mark_message_responded(message_id):
+    """Mark message as responded"""
+    if not check_admin_auth():
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    try:
+        db = get_postgresql_service()
+        if not db:
+            return jsonify({'success': False, 'message': 'Database not available'}), 500
+        
+        result = db.execute_query("""
+            UPDATE contact_messages 
+            SET status = 'responded', response_sent = TRUE, follow_up_date = CURRENT_DATE
+            WHERE id = %s
+        """, (message_id,))
+        
+        return jsonify({
+            'success': True,
+            'message': 'Message marked as responded'
+        })
+        
+    except Exception as e:
+        logging.error(f"Error updating message: {e}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
 # Error handlers for admin section
 @admin_bp.errorhandler(404)
 def admin_not_found(error):

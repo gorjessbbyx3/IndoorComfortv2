@@ -161,6 +161,11 @@ class PostgreSQLService:
                 )
             """)
 
+            # Create indexes for contact_messages
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_contact_messages_status ON contact_messages(status)")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_contact_messages_date ON contact_messages(submission_date)")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_contact_messages_source ON contact_messages(source)")
+
             # Create consultations table
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS consultations (

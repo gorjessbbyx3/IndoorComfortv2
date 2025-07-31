@@ -184,12 +184,13 @@ function loadMessages() {
                 updateStatistics(data.messages);
                 filterMessages();
             } else {
-                showToast('Failed to load messages', 'error');
+                showToast('Failed to load messages: ' + (data.error || 'Unknown error'), 'error');
+                loadDemoMessages();
             }
         })
         .catch(error => {
             console.error('Error loading messages:', error);
-            // Load demo data for now
+            showToast('Failed to connect to server', 'error');
             loadDemoMessages();
         });
 }
@@ -366,15 +367,32 @@ function viewMessage(messageId) {
 }
 
 function markResponded(messageId) {
-    // In a real implementation, this would update the database
-    const message = currentMessages.find(m => m.id === messageId);
-    if (message) {
-        message.status = 'responded';
-        message.response_sent = true;
-        filterMessages();
-        updateStatistics(currentMessages);
-        showToast('Message marked as responded', 'success');
-    }
+    fetch(`/admin/api/messages/${messageId}/respond`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update local message data
+            const message = currentMessages.find(m => m.id === messageId);
+            if (message) {
+                message.status = 'responded';
+                message.response_sent = true;
+            }
+            filterMessages();
+            updateStatistics(currentMessages);
+            showToast('Message marked as responded', 'success');
+        } else {
+            showToast('Failed to update message: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating message:', error);
+        showToast('Failed to update message', 'error');
+    });
 }
 
 function refreshInbox() {
