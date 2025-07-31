@@ -252,7 +252,7 @@
                         {% endif %}
                     {% endwith %}
 
-                    {% block content %}{% endblock %}
+                    {% block admin_content %}{% endblock %}
                 </div>
             </div>
         </div>
@@ -293,7 +293,7 @@
                     {% endif %}
                 {% endwith %}
                 
-                {% block content %}{% endblock %}
+                {% block portal_content %}{% endblock %}
             </div>
         </div>
     
@@ -331,7 +331,7 @@
                             <a class="nav-link" href="{{ url_for('public_contact') }}">Contact</a>
                         </li>
                         <li class="nav-item">
-                            <a class="btn btn-primary ms-2" href="{{ url_for('consultation') }}">Get Instant Quote</a>
+                            <a class="btn btn-primary ms-2" href="{{ url_for('public_consultation') }}">Get Instant Quote</a>
                         </li>
                     </ul>
                 </div>
@@ -373,7 +373,7 @@
                         <ul class="list-unstyled">
                             <li><a href="{{ url_for('public_pricing') }}">Pricing</a></li>
                             <li><a href="{{ url_for('spankks_skool') }}">Learning Center</a></li>
-                            <li><a href="{{ url_for('consultation') }}">Free Consultation</a></li>
+                            <li><a href="{{ url_for('public_consultation') }}">Free Consultation</a></li>
                             <li><a href="{{ url_for('public_about') }}">About Us</a></li>
                             <li><a href="{{ url_for('public_contact') }}">Contact</a></li>
                         </ul>
