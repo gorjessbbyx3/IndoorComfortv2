@@ -14,26 +14,161 @@ The application follows a simple Flask MVC pattern with the following structure:
 - **Deployment**: Configured for Replit with Gunicorn WSGI server
 - **Environment**: Nix-based development environment with DuckDB integration
 
-## Key Components
+## Project File Structure
 
-### Application Structure
-- `main.py` - Main application entry point for production
-- `app.py` - Flask application factory and configuration
-- `routes.py` - All route handlers and business logic
-- `models.py` - Data models (ContactMessage, Booking, BookingStorage)
+### Root Directory
+```
+/
+├── app.py                    # Main Flask application with routes and configuration
+├── main.py                   # Application entry point - imports from app.py
+├── pyproject.toml           # Python project dependencies (Flask, DuckDB, Gunicorn)
+├── package.json             # Node.js dependencies (Next.js, React, TypeScript)
+├── requirements.txt         # Python requirements backup
+├── replit.md               # Project documentation (this file)
+└── uv.lock                 # UV package manager lock file
+```
 
-### Frontend Components
-- **Base Template** (`templates/base.html`) - Main layout with navigation
-- **Public Pages**: Home, About, Gallery, Reviews, Contact, Consultation
-- **Admin Interface**: Separate admin dashboard with authentication
+### Services Directory (`/services/`)
+**Comprehensive business services architecture - 26 service modules:**
+- `ai_service.py` - Groq AI integration for business intelligence
+- `duckdb_service.py` - Database operations and data management
+- `email_service.py` - Email notifications and communications
+- `notification_service.py` - System notifications and alerts
+- `storage_service.py` - File and data storage management
+- `enhanced_file_storage_service.py` - Advanced file management with deduplication
+- `enhanced_photo_management_service.py` - Photo processing with GPS extraction
+- `pdf_service.py` - PDF generation for quotes and invoices
+- `financial_reporting_service.py` - Business financial analytics
+- `job_tracking_service.py` - Project and job management
+- `calendar_enhancement_service.py` - Scheduling and calendar integration
+- `workflow_automation_service.py` - Business process automation
+- `customer_engagement_service.py` - Customer relationship management
+- `portal_service.py` - Client and staff portal functionality
+- Plus 12 additional specialized services for inventory, payments, analytics, etc.
+
+### Templates Directory (`/templates/`)
+**Three-tier template architecture:**
+```
+templates/
+├── public/                  # Customer-facing website (11 files)
+│   ├── base.html           # Public site base template
+│   ├── air_conditioning.html
+│   ├── heating_services.html
+│   ├── indoor_air_quality.html
+│   ├── consultation.html
+│   ├── about_us.html
+│   └── [6 more HVAC pages]
+├── admin/                   # Business management portal
+│   ├── core/               # Admin authentication and core
+│   ├── dashboard/          # Management dashboards
+│   └── sections/           # Admin feature sections
+├── portal/                  # Client/staff access portals
+│   ├── client/             # Customer portal templates
+│   ├── staff/              # Employee portal templates
+│   └── core/               # Portal authentication
+├── common/                  # Shared template components
+│   ├── alerts.html         # Bootstrap alert components
+│   └── forms.html          # Reusable form elements
+└── home.html               # Legacy home template
+```
+
+### Static Assets (`/static/`)
+**Professional frontend assets:**
+```
+static/
+├── css/                     # Stylesheets (4 files)
+│   ├── styles.css          # Main application styles
+│   ├── mobile-responsive.css
+│   ├── micro-interactions.css
+│   └── contextual-tooltips.css
+├── js/                      # JavaScript functionality (8 files)
+│   ├── main.js             # Core application JavaScript
+│   ├── safe-init.js        # Safe initialization utilities
+│   ├── smart-logo.js       # Dynamic logo management
+│   ├── advanced-ai.js      # AI integration features
+│   └── [4 more JS modules]
+├── images/                  # Visual assets
+│   ├── annette-hales-logo.svg # Company logo (SVG format)
+│   ├── annette-hales-logo.png # Company logo (PNG backup)
+│   └── hvac-hero-bg.jpg    # Hero section background
+└── pdfs/                    # Generated documents (60+ files)
+    ├── quote_*.pdf         # Customer quotes
+    └── invoice_*.pdf       # Generated invoices
+```
+
+### Authentication & Utilities
+```
+auth/
+├── __init__.py
+├── auth_service.py         # Basic authentication service
+└── enhanced_auth_service.py # Advanced authentication features
+
+utils/
+├── __init__.py
+├── phone_formatter.py     # Phone number formatting utilities
+└── template_helpers.py    # Template helper functions
+```
+
+### Node.js Integration
+- Complete Next.js application with TypeScript
+- Groq AI chat functionality
+- Tailwind CSS styling
+- React components for modern UI
+- API integration with Flask backend
+
+## Application Workflow - Starting the Application
+
+### Method 1: Using Replit Workflows (Recommended)
+**Primary Workflow: `flask-app`**
+1. Click "Run" button in Replit or use workflow panel
+2. Replit automatically executes: `python main.py`
+3. Application starts on port 5000 with debug mode enabled
+4. Access via browser at project URL
+
+**Backup Workflow: `flask-server`**
+- Alternative startup method: `python3 main.py`
+- Note: May fail if port 5000 is already in use
+
+### Method 2: Manual Shell Commands
+```bash
+# Install dependencies (if needed)
+pip install -r requirements.txt
+
+# Start Flask application
+python main.py
+# OR
+python app.py
+```
+
+### Application Startup Sequence
+1. **main.py** imports Flask app from app.py
+2. **app.py** initializes Flask with:
+   - Secret key from environment variable
+   - Debug mode enabled for development
+   - Host binding to 0.0.0.0 (accessible externally)
+   - Port 5000 configuration
+3. **Routes Registration**: All routes automatically loaded
+   - Public routes: /, /about, /services, /air-conditioning, etc.
+   - Admin routes: /admin, /admin/dashboard
+   - API routes: Various service endpoints
+4. **Services Initialization**: Background services start
+5. **Template Engine**: Jinja2 templates ready for rendering
+6. **Static Assets**: CSS, JS, images served from /static/
+
+### Environment Configuration
+- **Development**: Debug mode ON, detailed error messages
+- **Production**: Gunicorn WSGI server with auto-scaling
+- **Database**: DuckDB file created automatically if missing
+- **Secrets**: Session key from SESSION_SECRET environment variable
+
+### Key Application Features
+- **Customer Website**: Professional HVAC services showcase
+- **Quote System**: AI-powered quote generation with Groq
+- **Admin Dashboard**: Business management interface
+- **File Management**: Comprehensive file storage and photo management
+- **AI Integration**: Groq AI for business intelligence and customer insights
 - **Responsive Design**: Mobile-first Bootstrap 5 implementation
-
-### Data Models
-- **ContactMessage**: Customer inquiries with AI analysis and priority scoring
-- **ServiceRequest**: Handyman service requests with AI recommendations
-- **Lead**: Lead management with AI scoring and follow-up suggestions
-- **Staff**: Employee management (basic structure in place)
-- **HandymanStorage**: In-memory storage manager for all business data
+- **Professional Branding**: Annette Hale's Indoor Comfort Systems theme
 
 ## Data Flow
 
