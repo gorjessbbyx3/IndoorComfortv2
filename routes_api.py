@@ -5,14 +5,16 @@ import os
 from config.app import app
 
 @app.route('/api/health', methods=['GET'])
+@app.route('/api/health-check', methods=['GET'])
 def api_health_check():
-    """Health check endpoint for Next.js integration"""
+    """Health check endpoint for Next.js integration (supports both /api/health and /api/health-check)"""
     try:
         from services.duckdb_service import init_duckdb_service
         db_service = init_duckdb_service('business_platform.duckdb')
         contacts_count = len(db_service.get_contacts())
         
         return jsonify({
+            'success': True,
             'status': 'connected',
             'message': 'Flask backend is running with DuckDB',
             'contacts_count': contacts_count,
@@ -22,6 +24,7 @@ def api_health_check():
     except Exception as e:
         logging.error(f"Health check error: {e}")
         return jsonify({
+            'success': False,
             'status': 'error',
             'message': f'Backend error: {str(e)}',
             'contacts_count': 0
@@ -430,14 +433,7 @@ def api_dashboard_metrics():
             'week_appointments': 0
         }), 500
 
-@app.route('/api/health-check', methods=['GET'])
-def api_health_check():
-    """Health check endpoint"""
-    return jsonify({
-        'success': True,
-        'status': 'healthy',
-        'timestamp': datetime.now().isoformat()
-    })
+# Duplicate health check endpoint removed - using /api/health instead
 
 @app.route('/api/notifications', methods=['GET'])
 def api_get_notifications():
