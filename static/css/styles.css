@@ -34,8 +34,8 @@
 body {
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    color: #495057;
-    background-color: var(--white);
+    color: #2c3e50;
+    background-color: #f8f9fa;
     font-size: 20px; /* Further increased base font size */
 }
 
@@ -45,7 +45,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
-    color: #343a40;
+    color: #1a365d;
 }
 
 h1 { font-size: 4rem; }
@@ -382,7 +382,7 @@ main {
 }
 
 .service-card {
-    background: white;
+    background: #ffffff;
     padding: 2.5rem;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
@@ -391,6 +391,7 @@ main {
     border: 1px solid rgba(68, 114, 196, 0.1);
     position: relative;
     overflow: hidden;
+    color: #2c3e50;
 }
 
 .service-card::before {
