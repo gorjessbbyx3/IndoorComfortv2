@@ -51,6 +51,11 @@ def public_contact():
     """Contact page"""
     return render_template('public/contact.html')
 
+@app.route('/quote-request')
+def public_quote_request():
+    """Quote request page"""
+    return render_template('quote_request.html')
+
 @app.route('/pricing')
 def public_pricing():
     """Pricing page"""
