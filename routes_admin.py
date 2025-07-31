@@ -83,7 +83,7 @@ def dashboard():
         # Get database service
         db = get_postgresql_service()
         
-        # Get dashboard statistics
+        # Initialize default statistics
         stats = {
             'total_contacts': 0,
             'total_services': 0,
@@ -92,6 +92,19 @@ def dashboard():
             'active_jobs': 0,
             'total_revenue': 0
         }
+        
+        # Try to get vector service data as fallback
+        try:
+            from services.upstash_vector_service import UpstashVectorService
+            vector_service = UpstashVectorService()
+            contacts = vector_service.get_contacts() if vector_service else []
+            if contacts:
+                stats['total_contacts'] = len(contacts)
+                stats['recent_contacts'] = contacts[:5]  # Get first 5 contacts
+        except Exception as vector_error:
+            logging.warning(f"Vector service unavailable: {vector_error}")
+        
+        # Get database statistics
         
         if db:
             # Get contact count

@@ -1,4 +1,4 @@
-{% extends "admin/core/base.html" %}
+{% extends "admin/sections/base.html" %}
 
 {% block title %}Dashboard - Admin{% endblock %}
 
@@ -9,7 +9,7 @@
             <h1>Admin Dashboard</h1>
         </div>
     </div>
-    
+
     <div class="row mt-4">
         <div class="col-md-4">
             <div class="card">
@@ -36,7 +36,7 @@
             </div>
         </div>
     </div>
-    
+
     {% if stats.recent_contacts %}
     <div class="row mt-4">
         <div class="col-12">

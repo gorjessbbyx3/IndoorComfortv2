@@ -348,34 +348,11 @@ def client_portal_dashboard():
 
     return render_template('portal/client/dashboard.html', portal_data=portal_data, user_timezone=user_timezone)
 
-@app.route('/admin/dashboard')
-def admin_dashboard():
-    """Admin dashboard with enhanced features"""
-    try:
-        contacts = []
-        if vector_service:
-            contacts = vector_service.get_contacts()
+# Admin dashboard route moved to routes_admin.py blueprint
 
-        # Enhanced dashboard stats
-        total_contacts = len(contacts)
-        recent_contacts = len([c for c in contacts if 'created_at' in c])
-
-        # Calculate conversion metrics
-        services_requested = {}
-        for contact in contacts:
-            service = contact.get('service', 'General Inquiry')
-            services_requested[service] = services_requested.get(service, 0) + 1
-
-        stats = {
-            'total_contacts': total_contacts,
-            'recent_contacts': recent_contacts,
-            'services_requested': services_requested
-        }
-
-        return render_template('admin/dashboard/main.html', stats=stats)
-    except Exception as e:
-        logging.error(f"Error loading dashboard stats: {e}")
-        return render_template('admin/dashboard/main.html', stats={})
+# Register admin blueprint
+from routes_admin import admin_bp
+app.register_blueprint(admin_bp)
 
 # Import and register image scraper service
 from services.image_scraper_service import ImageScraperService
