@@ -1,7 +1,7 @@
 import os
 import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
-from services.duckdb_service import DuckDBService
+from services.postgresql_service import PostgreSQLService
 
 # Configure logging
 logging.basicConfig(
@@ -13,8 +13,8 @@ logging.basicConfig(
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
 
-# Initialize DuckDB service (MotherDuck cloud storage)
-db_service = DuckDBService()
+# Initialize PostgreSQL service
+db_service = PostgreSQLService()
 
 # Initialize services data in database if not exists
 def init_services_data():
