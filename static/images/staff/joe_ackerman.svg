@@ -1,0 +1,28 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="150" cy="150" r="150" fill="#4472C4"/>
+  
+  <!-- Accent circle -->
+  <circle cx="150" cy="150" r="130" fill="none" stroke="#ff6600" stroke-width="3"/>
+  
+  <!-- Person silhouette -->
+  <g transform="translate(150, 150)">
+    <!-- Head -->
+    <circle cx="0" cy="-30" r="35" fill="white" opacity="0.9"/>
+    
+    <!-- Body -->
+    <ellipse cx="0" cy="40" rx="55" ry="75" fill="white" opacity="0.9"/>
+    
+    <!-- Shirt collar -->
+    <path d="M -25 -5 L -15 15 L 0 10 L 15 15 L 25 -5" fill="#4472C4" opacity="0.8"/>
+  </g>
+  
+  <!-- Initials overlay -->
+  <text x="150" y="170" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" 
+        font-size="48" font-weight="bold" fill="#ff6600" opacity="0.8">
+    JA
+  </text>
+  
+  <!-- Professional border -->
+  <circle cx="150" cy="150" r="148" fill="none" stroke="#ff6600" stroke-width="4"/>
+</svg>
