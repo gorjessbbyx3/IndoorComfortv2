@@ -12,7 +12,9 @@ from utils import phone_formatter
 # Import fallback services and models
 # Import models
 try:
-    from models.models import HandymanStorage, Contact, Job, Quote, Invoice
+    from models.models import HandymanStorage as ModelsHandymanStorage, Contact as ModelsContact, Job, Quote, Invoice
+    HandymanStorage = ModelsHandymanStorage
+    Contact = ModelsContact
 except ImportError:
     # Create fallback classes if models not available
     class HandymanStorage:
@@ -91,269 +93,152 @@ def admin_home_redirect():
 
 def get_dashboard_stats():
     """Get comprehensive dashboard statistics from DuckDB"""
+    # Initialize variables to avoid undefined variable errors
+    stats = {
+        'overview': {
+            'total_revenue': 0,
+            'active_jobs': 0,
+            'pending_quotes': 0,
+            'overdue_invoices': 0
+        },
+        'recent_activity': [],
+        'upcoming_jobs': [],
+        'kpis': {
+            'conversion_rate': 0,
+            'avg_job_value': 0,
+            'customer_satisfaction': 0,
+            'staff_utilization': 0
+        },
+        'quick_actions': [
+            {'title': 'Generate Quote', 'url': '/generate-quote', 'icon': 'fas fa-file-invoice'},
+            {'title': 'View Calendar', 'url': '/admin/calendar', 'icon': 'fas fa-calendar-plus'},
+            {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-user-plus'},
+            {'title': 'Staff Management', 'url': '/admin/staff', 'icon': 'fas fa-users'},
+            {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'},
+            {'title': 'Job Tracking', 'url': '/admin/jobs', 'icon': 'fas fa-tasks'},
+            {'title': 'Inventory', 'url': '/admin/inventory', 'icon': 'fas fa-boxes'},
+            {'title': 'Analytics', 'url': '/admin/analytics', 'icon': 'fas fa-analytics'}
+        ]
+    }
+    
+    use_database = True  # Initialize use_database variable
+    storage_service = None  # Initialize storage_service variable
+    
     try:
         from services.duckdb_service import get_duckdb_service
         db_service = get_duckdb_service()
         
-        with db_service.get_connection() as conn:
-            # Get authentic data from DuckDB database
-            try:
-                result = conn.execute("SELECT COUNT(*) as count FROM contacts").fetchone()
-                total_clients = result[0] if result else 0
-            except:
-                total_clients = 0
-                
-            try:
-                result = conn.execute("SELECT COUNT(*) as count FROM quotes").fetchone()
-                total_quotes = result[0] if result else 0
-            except:
-                total_quotes = 0
-                
-            try:
-                result = conn.execute("SELECT COALESCE(SUM(total_amount), 0) as revenue FROM invoices WHERE status = 'paid'").fetchone()
-                total_revenue = float(result[0]) if result and result[0] else 0.0
-            except:
-                total_revenue = 0.0
-                
-            try:
-                result = conn.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')").fetchone()
-                active_jobs = result[0] if result else 0
-            except:
-                active_jobs = 0
-                
-            try:
-                result = conn.execute("SELECT COUNT(*) as count FROM quotes WHERE status = 'pending'").fetchone()
-                pending_quotes = result[0] if result else 0
-            except:
-                pending_quotes = 0
-                
-            try:
-                result = conn.execute("SELECT COUNT(*) as count FROM invoices WHERE status = 'overdue'").fetchone()
-                overdue_invoices = result[0] if result else 0
-            except:
-                overdue_invoices = 0
-                
-            # Get upcoming jobs
-            try:
-                upcoming_jobs_result = conn.execute("SELECT * FROM jobs WHERE status = 'scheduled' ORDER BY created_at DESC LIMIT 5").fetchall()
-                upcoming_jobs = [dict(zip([desc[0] for desc in conn.description], row)) for row in upcoming_jobs_result]
-            except:
-                upcoming_jobs = []
-                
-                stats = {
-                    'overview': {
-                        'total_revenue': total_revenue,
-                        'active_jobs': active_jobs,
-                        'pending_quotes': pending_quotes,
-                        'overdue_invoices': overdue_invoices
-                    },
-                    'recent_activity': [],
-                    'upcoming_jobs': upcoming_jobs,
-                    'kpis': {
-                        'conversion_rate': 0,
-                        'avg_job_value': 0,
-                        'customer_satisfaction': 0,
-                        'staff_utilization': 0
-                    },
-                    'quick_actions': [
-                        {'title': 'Generate Quote', 'url': '/generate-quote', 'icon': 'fas fa-file-invoice'},
-                        {'title': 'View Calendar', 'url': '/admin/calendar', 'icon': 'fas fa-calendar-plus'},
-                        {'title': 'Customer CRM', 'url': '/admin/crm', 'icon': 'fas fa-user-plus'},
-                        {'title': 'Staff Management', 'url': '/admin/staff', 'icon': 'fas fa-users'},
-                        {'title': 'Financial Reports', 'url': '/admin/financial', 'icon': 'fas fa-chart-line'},
-                        {'title': 'Job Tracking', 'url': '/admin/jobs', 'icon': 'fas fa-tasks'},
-                        {'title': 'Inventory', 'url': '/admin/inventory', 'icon': 'fas fa-boxes'},
-                        {'title': 'Analytics', 'url': '/admin/analytics', 'icon': 'fas fa-analytics'}
-                    ]
-                }
-
-        # Load authentic business data from PostgreSQL database
-        if use_database:
-            try:
-                from config.app import db
-
-                # Query authentic PostgreSQL data directly using SQL
-                with db.engine.connect() as conn:
-                    # Get invoice data for revenue calculations
-                    invoice_result = conn.execute(db.text("""
-                        SELECT status, total_paid as total_amount, paid_at as payment_date 
-                        FROM invoices 
-                        ORDER BY created_at DESC
-                    """))
-                    invoices_db = [dict(row._mapping) for row in invoice_result]
-
-                    # Get quotes data
-                    quotes_result = conn.execute(db.text("""
-                        SELECT quote_id, status, total, created_at, client_id
-                        FROM quotes 
-                        ORDER BY created_at DESC
-                    """))
-                    quotes_db = [dict(row._mapping) for row in quotes_result]
-
-                    # Get jobs data
-                    jobs_result = conn.execute(db.text("""
-                        SELECT job_id, status, service_type, scheduled_date, client_id
-                        FROM jobs 
-                        ORDER BY timestamp_created DESC
-                    """))
-                    jobs_db = [dict(row._mapping) for row in jobs_result]
-
-                    # Get client names for recent activity
-                    clients_result = conn.execute(db.text("""
-                        SELECT client_id, name 
-                        FROM clients
-                    """))
-                    clients_lookup = {row.client_id: row.name for row in clients_result}
-
-                # Calculate metrics from database data
-                paid_invoices = [i for i in invoices_db if i.get('status') == 'paid']
-                stats['overview']['total_revenue'] = sum(float(i.get('total_amount', 0)) for i in paid_invoices)
-                stats['overview']['active_jobs'] = len([j for j in jobs_db if j.get('status') in ['scheduled', 'in_progress']])
-                stats['overview']['pending_quotes'] = len([q for q in quotes_db if q.get('status') == 'pending'])
-                stats['overview']['overdue_invoices'] = len([i for i in invoices_db if i.get('status') == 'overdue'])
-
-                # Recent activity from database
-                recent_activity = []
-
-                # Add recent quotes with client names
-                for quote in quotes_db[:3]:
-                    client_name = clients_lookup.get(quote.get('client_id'), 'Unknown Client')
-                    created_at = quote.get('created_at')
-                    time_str = 'Recently'
-                    if created_at:
-                        if isinstance(created_at, str):
-                            time_str = created_at.split('T')[0]
-                        else:
-                            time_str = created_at.strftime('%Y-%m-%d')
-
-                    recent_activity.append({
-                        'action': f"Quote {quote.get('quote_id', 'Unknown')} generated for {client_name}",
-                        'time': time_str,
-                        'type': 'quote'
-                    })
-
-                # Add recent payments
-                for payment in paid_invoices[:2]:
-                    payment_date = payment.get('payment_date')
-                    time_str = 'Recently'
-                    if payment_date:
-                        if isinstance(payment_date, str):
-                            time_str = payment_date.split('T')[0]
-                        else:
-                            time_str = payment_date.strftime('%Y-%m-%d')
-
-                    recent_activity.append({
-                        'action': f"Payment received ${payment.get('total_amount', 0)}",
-                        'time': time_str,
-                        'type': 'payment'
-                    })
-
-                stats['recent_activity'] = recent_activity[:5]
-
-                # Calculate authentic KPIs from database
-                if quotes_db:
-                    accepted_quotes = len([q for q in quotes_db if q.get('status') == 'accepted'])
-                    conversion_rate = (accepted_quotes / len(quotes_db)) * 100
-                    stats['kpis']['conversion_rate'] = round(conversion_rate, 1)
-
-                if paid_invoices:
-                    avg_value = sum(float(i.get('total_amount', 0)) for i in paid_invoices) / len(paid_invoices)
-                    stats['kpis']['avg_job_value'] = round(avg_value, 2)
-                elif quotes_db:
-                    # Use quote values if no paid invoices yet
-                    avg_value = sum(float(q.get('total', 0)) for q in quotes_db) / len(quotes_db)
-                    stats['kpis']['avg_job_value'] = round(avg_value, 2)
-
+        if db_service:
+            with db_service.get_connection() as conn:
+                # Get authentic data from DuckDB database
+                try:
+                    result = conn.execute("SELECT COUNT(*) as count FROM contacts").fetchone()
+                    total_clients = result[0] if result else 0
+                except:
+                    total_clients = 0
+                    
+                try:
+                    result = conn.execute("SELECT COUNT(*) as count FROM quotes").fetchone()
+                    total_quotes = result[0] if result else 0
+                except:
+                    total_quotes = 0
+                    
+                try:
+                    result = conn.execute("SELECT COALESCE(SUM(total_amount), 0) as revenue FROM invoices WHERE status = 'paid'").fetchone()
+                    total_revenue = float(result[0]) if result and result[0] else 0.0
+                except:
+                    total_revenue = 0.0
+                    
+                try:
+                    result = conn.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')").fetchone()
+                    active_jobs = result[0] if result else 0
+                except:
+                    active_jobs = 0
+                    
+                try:
+                    result = conn.execute("SELECT COUNT(*) as count FROM quotes WHERE status = 'pending'").fetchone()
+                    pending_quotes = result[0] if result else 0
+                except:
+                    pending_quotes = 0
+                    
+                try:
+                    result = conn.execute("SELECT COUNT(*) as count FROM invoices WHERE status = 'overdue'").fetchone()
+                    overdue_invoices = result[0] if result else 0
+                except:
+                    overdue_invoices = 0
+                    
                 # Get upcoming jobs
-                upcoming_jobs = [j for j in jobs_db if j.get('status') == 'scheduled'][:3]
-                stats['upcoming_jobs'] = []
-                for job in upcoming_jobs:
-                    scheduled_date = job.get('scheduled_date')
-                    date_str = 'TBD'
-                    if scheduled_date:
-                        if isinstance(scheduled_date, str):
-                            date_str = scheduled_date.split('T')[0]
-                        else:
-                            date_str = scheduled_date.strftime('%Y-%m-%d')
+                try:
+                    upcoming_jobs_result = conn.execute("SELECT * FROM jobs WHERE status = 'scheduled' ORDER BY created_at DESC LIMIT 5").fetchall()
+                    upcoming_jobs = [dict(zip([desc[0] for desc in conn.description], row)) for row in upcoming_jobs_result if conn.description]
+                except:
+                    upcoming_jobs = []
+                    
+                # Update stats with DuckDB data
+                stats['overview'].update({
+                    'total_revenue': total_revenue,
+                    'active_jobs': active_jobs,
+                    'pending_quotes': pending_quotes,
+                    'overdue_invoices': overdue_invoices
+                })
+                stats['upcoming_jobs'] = upcoming_jobs
 
-                    stats['upcoming_jobs'].append({
-                        'client': clients_lookup.get(job.get('client_id'), 'Unknown'),
-                        'service': job.get('service_type', 'Service'),
-                        'date': date_str,
-                        'status': job.get('status', 'scheduled')
-                    })
+        # Initialize storage service for fallback
+        try:
+            from services.storage_service import storage_service
+        except ImportError:
+            storage_service = None
+            logging.warning("Storage service not available")
 
-            except Exception as db_error:
-                logging.error(f"Database query error: {db_error}")
-                use_database = False
-
-        # Fallback to JSON only if database fails
-        if not use_database and storage_service:
-            try:
-                invoices = storage_service.load_data('invoices.json') or []
-                quotes = storage_service.load_data('quotes.json') or []
-                jobs = storage_service.load_data('jobs.json') or []
-                contacts = storage_service.get_all_contacts() or []
-
-                paid_invoices = [i for i in invoices if i.get('status') == 'paid']
-                stats['overview']['total_revenue'] = sum(float(i.get('total_amount', 0)) for i in paid_invoices)
-                stats['overview']['active_jobs'] = len([j for j in jobs if j.get('status') in ['scheduled', 'in_progress']])
-                stats['overview']['pending_quotes'] = len([q for q in quotes if q.get('status') == 'pending'])
-                stats['overview']['overdue_invoices'] = len([i for i in invoices if i.get('status') == 'overdue'])
-
-                # Recent activity from JSON data
-                recent_activity = []
-
-                # Add recent quotes
-                recent_quotes = sorted([q for q in quotes if q.get('created_date')], 
-                                     key=lambda x: x.get('created_date', ''), reverse=True)[:3]
-                for quote in recent_quotes:
-                    recent_activity.append({
-                        'action': f"Quote {quote.get('quote_id', 'Unknown')} generated for {quote.get('client_name', 'Client')}",
-                        'time': 'Recently',
-                        'type': 'quote'
-                    })
-
-                # Add recent payments
-                recent_payments = sorted([i for i in paid_invoices if i.get('payment_date')], 
-                                       key=lambda x: x.get('payment_date', ''), reverse=True)[:2]
-                for payment in recent_payments:
-                    recent_activity.append({
-                        'action': f"Payment received ${payment.get('total_amount', 0)} - {payment.get('invoice_id', 'Unknown')}",
-                        'time': 'Recently',
-                        'type': 'payment'
-                    })
-
-                stats['recent_activity'] = recent_activity[:5]
-
-                # Calculate KPIs
-                if quotes and invoices:
-                    paid_quote_ids = [i.get('quote_id') for i in paid_invoices if i.get('quote_id')]
-                    conversion_rate = (len(paid_quote_ids) / len(quotes)) * 100 if quotes else 0
-                    stats['kpis']['conversion_rate'] = round(conversion_rate, 1)
-
-                if paid_invoices:
-                    avg_value = sum(float(i.get('total_amount', 0)) for i in paid_invoices) / len(paid_invoices)
-                    stats['kpis']['avg_job_value'] = round(avg_value, 2)
-
-            except Exception as fallback_error:
-                logging.error(f"Fallback data loading error: {fallback_error}")
-
-        return stats
+        # Skip PostgreSQL section since this is a DuckDB-based application
+        # DuckDB data has already been loaded above
+        
     except Exception as e:
-        logging.error(f"Dashboard stats error: {e}")
-        return {
-            'overview': {'total_revenue': 0, 'active_jobs': 0, 'pending_quotes': 0, 'overdue_invoices': 0},
-            'recent_activity': [],
-            'upcoming_jobs': [],
-            'kpis': {'conversion_rate': 0, 'avg_job_value': 0, 'customer_satisfaction': 0, 'staff_utilization': 0},
-            'quick_actions': [
-                {'title': 'Inbox', 'url': '/admin/inbox', 'icon': 'fas fa-inbox'},
-                {'title': 'Quote Builder', 'url': '/admin/sections/quote-builder', 'icon': 'fas fa-file-invoice'},
-                {'title': 'Customer CRM', 'url': '/admin/sections/crm', 'icon': 'fas fa-users'},
-                {'title': 'Calendar', 'url': '/admin/sections/calendar', 'icon': 'fas fa-calendar-plus'}
-            ]
-        }
+        logging.error(f"Error getting dashboard stats: {e}")
+        use_database = False
+        
+    # Fallback to JSON only if database fails
+    if not use_database and storage_service:
+        try:
+            invoices = storage_service.load_data('invoices.json') or []
+            quotes = storage_service.load_data('quotes.json') or []
+            jobs = storage_service.load_data('jobs.json') or []
+            contacts = storage_service.get_all_contacts() or []
+
+            paid_invoices = [i for i in invoices if i.get('status') == 'paid']
+            stats['overview']['total_revenue'] = sum(float(i.get('total_amount', 0)) for i in paid_invoices)
+            stats['overview']['active_jobs'] = len([j for j in jobs if j.get('status') in ['scheduled', 'in_progress']])
+            stats['overview']['pending_quotes'] = len([q for q in quotes if q.get('status') == 'pending'])
+            stats['overview']['overdue_invoices'] = len([i for i in invoices if i.get('status') == 'overdue'])
+
+            # Recent activity from JSON data
+            recent_activity = []
+
+            # Add recent quotes
+            recent_quotes = sorted([q for q in quotes if q.get('created_date')], 
+                                 key=lambda x: x.get('created_date', ''), reverse=True)[:3]
+            for quote in recent_quotes:
+                recent_activity.append({
+                    'action': f"Quote {quote.get('quote_id', 'Unknown')} generated for {quote.get('client_name', 'Client')}",
+                    'time': 'Recently',
+                    'type': 'quote'
+                })
+
+            # Add recent payments
+            recent_payments = sorted([i for i in paid_invoices if i.get('payment_date')], 
+                                   key=lambda x: x.get('payment_date', ''), reverse=True)[:2]
+            for payment in recent_payments:
+                recent_activity.append({
+                    'action': f"Payment received ${payment.get('total_amount', 0)} - {payment.get('invoice_id', 'Unknown')}",
+                    'time': 'Recently',
+                    'type': 'payment'
+                })
+
+            stats['recent_activity'] = recent_activity[:5]
+        except Exception as e:
+            logging.error(f"Error loading JSON fallback data: {e}")
+    
+    return stats
 
 # Legacy admin routes - public routes handled by routes_public.py
 

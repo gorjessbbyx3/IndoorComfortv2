@@ -525,38 +525,7 @@ class HandymanStorage:
         except Exception as e:
             logging.error(f"Error saving invoices: {e}")
 
-    def _save_contacts_to_file(self):
-        """Save contacts to JSON file"""
-        try:
-            import os
-            import json
-            os.makedirs('data', exist_ok=True)
-            
-            contacts_data = []
-            for contact in self.contacts:
-                contact_dict = {
-                    'id': contact.id,
-                    'name': contact.name,
-                    'email': contact.email,
-                    'phone': contact.phone,
-                    'address': contact.address,
-                    'notes': contact.notes,
-                    'tags': contact.tags,
-                    'created_date': contact.created_date,
-                    'job_history': contact.job_history,
-                    'total_spent': contact.total_spent,
-                    'last_contact': contact.last_contact,
-                    'preferred_contact': contact.preferred_contact,
-                    'status': contact.status
-                }
-                contacts_data.append(contact_dict)
-            
-            with open('data/contacts.json', 'w') as f:
-                json.dump(contacts_data, f, indent=2)
-            logging.info(f"Saved {len(contacts_data)} contacts to file")
-            
-        except Exception as e:
-            logging.error(f"Error saving contacts: {e}")
+
 
     def get_all_quotes(self):
         """Get all quotes"""
