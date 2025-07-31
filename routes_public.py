@@ -56,10 +56,7 @@ def public_services():
     return render_template('public/services.html', 
                          services_by_category=services_by_category)
 
-@app.route('/contact')
-def public_contact():
-    """Contact page"""
-    return render_template('public/contact.html')
+
 
 @app.route('/quote-request')
 def public_quote_request():
@@ -119,7 +116,7 @@ def contact_submit():
     return render_template('public/contact.html')
 
 @app.route('/consultation', methods=['GET', 'POST'])
-def public_consultation():
+def public_consultation_handler():
     """Public consultation booking page"""
     if request.method == 'POST':
         # Handle consultation form submission

@@ -13,7 +13,7 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
-runButton = "Start HVAC App"
+runButton = "Start HVAC App (Alt Port)"
 
 [[workflows.workflow]]
 name = "Run Flask App"
@@ -61,6 +61,15 @@ mode = "sequential"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "python main.py"
+
+[[workflows.workflow]]
+name = "Start HVAC App (Alt Port)"
+author = 45713853
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python -c \"import os; os.environ['PORT']='5001'; exec(open('main.py').read())\""
 
 [agent]
 integrations = ["python_openai==1.0.0", "web_scraper==1.0.0", "flask_authentication==1.0.0"]
