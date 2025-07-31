@@ -78,16 +78,17 @@
 
     /* Enhanced navbar styling */
     .navbar {
-        background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('/static/images/navbar-bg.png') center/cover !important;
+        background: transparent !important;
         backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        box-shadow: none;
     }
     </style>
 </head>
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
+    <nav class="navbar navbar-expand-lg navbar-light" style="position: fixed; top: 0; width: 100%; z-index: 1050; background: transparent;">
+</nav>
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="/">
                         <img src="{{ url_for('static', filename='images/annette-hales-logo.jpg') }}" 
