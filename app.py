@@ -297,10 +297,7 @@ Message:
     # GET request - show contact form
     return render_template('public/contact.html')
 
-@app.route('/admin')
-def admin():
-    """Simple admin page"""
-    return render_template('admin/core/login.html')
+# Removed duplicate admin route - handled by admin blueprint
 
 @app.route('/portal')
 def client_portal_login():
@@ -355,6 +352,7 @@ def client_portal_dashboard():
 def image_scraper_dashboard():
     """Image scraper dashboard for admins"""
     try:
+        from services.image_scraper_service import ImageScraperService
         scraper = ImageScraperService()
         existing_images = scraper.get_scraped_images_inventory()
 
