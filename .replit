@@ -13,6 +13,7 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
+runButton = "Run Flask App"
 
 [[workflows.workflow]]
 name = "Run Flask App"

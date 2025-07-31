@@ -4,16 +4,31 @@
 {% block title %}Indoor Comfort HSV - Premier HVAC Services in Huntsville, Alabama{% endblock %}
 
 {% block content %}
+<!-- Top Banner with Offers -->
+<div class="top-banner bg-warning text-dark py-2">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <strong><i class="fas fa-gift me-2"></i>Current Deals: $500 OFF New System Install | $25 OFF Service Parts</strong>
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="me-3"><i class="fas fa-star text-warning"></i> <strong>4.9/5 Google Rating</strong></span>
+                <span><i class="fas fa-shield-alt text-success"></i> <strong>Locally Owned & Operated</strong></span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Emergency Alert Bar -->
 <div class="emergency-alert bg-danger text-white py-2">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-8">
+            <div class="col-md-9">
                 <i class="fas fa-exclamation-triangle me-2"></i>
-                <strong>24/7 Emergency HVAC Service Available</strong> - System failure? Call now!
+                <strong>24/7 Emergency HVAC Service Available</strong> - System failure? We're here for you!
             </div>
-            <div class="col-md-4 text-end">
-                <a href="tel:256-885-0430" class="btn btn-light btn-sm">
+            <div class="col-md-3 text-end">
+                <a href="tel:256-885-0430" class="btn btn-light btn-sm fw-bold">
                     <i class="fas fa-phone me-1"></i>(256) 885-0430
                 </a>
             </div>
@@ -29,11 +44,19 @@
     <div class="container hero-content">
         <div class="row align-items-center min-vh-100">
             <div class="col-lg-6">
+                <div class="company-badge mb-3">
+                    <span class="badge bg-light text-dark px-3 py-2">
+                        <i class="fas fa-home me-2"></i>Locally Owned & Operated. Not Consolidated.
+                    </span>
+                </div>
                 <h1 class="display-3 fw-bold text-white mb-4">
-                    Huntsville's #1 HVAC Experts
+                    Your Trusted HVAC Contractor in Huntsville, AL
                 </h1>
+                <h2 class="h4 text-warning mb-4">
+                    <i class="fas fa-robot me-2"></i>Get a FREE AI-Powered Quote Today and Experience Top-Rated Service!
+                </h2>
                 <p class="lead text-white mb-4">
-                    Reliable heating, cooling, and indoor air quality solutions for North Alabama homes and businesses. 25+ years of trusted service.
+                    Now serving nationwide through our partner network! Experience our award-winning service with 25+ years of expertise, enhanced by AI technology for instant quotes and superior customer support.
                 </p>
                 <div class="hero-features mb-4">
                     <div class="feature-item">
@@ -41,31 +64,50 @@
                         <span>24/7 Emergency Service</span>
                     </div>
                     <div class="feature-item">
-                        <i class="fas fa-certificate text-warning"></i>
-                        <span>Licensed & Insured</span>
+                        <i class="fas fa-award text-warning"></i>
+                        <span>Carrier President Award Winner</span>
                     </div>
                     <div class="feature-item">
                         <i class="fas fa-star text-warning"></i>
-                        <span>5-Star Customer Rating</span>
+                        <span>4.9/5 Google Rating</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-globe text-warning"></i>
+                        <span>Now Serving Nationwide</span>
                     </div>
                 </div>
                 <div class="hero-actions">
-                    <a href="/quote-request" class="btn btn-warning btn-lg me-3">
-                        <i class="fas fa-calculator me-2"></i>Get Free Quote
+                    <a href="/quote-request" class="btn btn-warning btn-lg me-3 pulse-button">
+                        <i class="fas fa-magic me-2"></i>Get AI Quote
                     </a>
                     <a href="tel:256-885-0430" class="btn btn-outline-light btn-lg">
                         <i class="fas fa-phone me-2"></i>Call Now
                     </a>
                 </div>
                 <div class="trust-indicators mt-4">
-                    <div class="trust-badge">BBB A+ Rated</div>
-                    <div class="trust-badge">Licensed & Insured</div>
-                    <div class="trust-badge">NATE Certified</div>
+                    <div class="trust-badge">
+                        <i class="fas fa-certificate me-1"></i>BBB A+ Rated
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-shield-alt me-1"></i>Licensed & Insured
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-tools me-1"></i>NATE Certified
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-trophy me-1"></i>Woman & Veteran Owned
+                    </div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="hero-form-card">
-                    <h3 class="text-center mb-4">Get Your Free Estimate</h3>
+                    <div class="form-header text-center mb-4">
+                        <h3 class="mb-2">Get Your FREE AI-Powered Quote</h3>
+                        <p class="text-muted small mb-0">
+                            <i class="fas fa-robot text-primary me-1"></i>Instant intelligent analysis 
+                            <i class="fas fa-shield-alt text-success ms-2 me-1"></i>No obligation
+                        </p>
+                    </div>
                     <form id="heroQuoteForm" class="needs-validation" novalidate>
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -100,10 +142,40 @@
                             </div>
                         </div>
                         <p class="text-muted text-center mt-2 small">
-                            <i class="fas fa-shield-alt me-1"></i>
-                            No obligation • Free estimates • Same-day response
+                            <i class="fas fa-shield-alt me-1"></i>No obligation 
+                            <i class="fas fa-clock ms-2 me-1"></i>Instant AI analysis
+                            <i class="fas fa-phone ms-2 me-1"></i>Same-day response
                         </p>
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current Deals Section -->
+<section class="py-4 bg-gradient-warning">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="h3 fw-bold text-dark mb-4">
+                <i class="fas fa-fire text-danger me-2"></i>Current Deals
+            </h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4">
+                    <div class="deal-card">
+                        <h3 class="text-primary">$500 OFF</h3>
+                        <h4>New System Install</h4>
+                        <p class="small text-muted">*On new installations only. Cannot be combined with any other offers or promotions.</p>
+                        <a href="/quote-request?deal=new-system" class="btn btn-primary">Claim Offer</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="deal-card">
+                        <h3 class="text-success">$25 OFF</h3>
+                        <h4>Install Service Part</h4>
+                        <p class="small text-muted">*Any install. Cannot be combined with any other offers. Does not apply to diagnostic fee.</p>
+                        <a href="/quote-request?deal=service-part" class="btn btn-success">Claim Offer</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -114,8 +186,8 @@
 <section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold">Complete HVAC Solutions</h2>
-            <p class="lead text-muted">From emergency repairs to new installations, we've got you covered</p>
+            <h2 class="display-5 fw-bold">HVAC Services Tailored to Your Needs</h2>
+            <p class="lead text-muted">Looking for a reliable HVAC company? Our expert team offers a wide range of services to keep your home comfortable year-round.</p>
         </div>
         
         <div class="row g-4">
@@ -182,31 +254,60 @@
     </div>
 </section>
 
-<!-- Why Choose Us -->
-<section class="py-5 bg-light">
+<!-- Trust Badges Section -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3 class="h5 text-muted mb-4">Trusted by thousands of customers nationwide</h3>
+            <div class="trust-badges-slider">
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/120x80/1a5f3f/white?text=Carrier+Award" alt="Carrier President Award" class="trust-logo">
+                </div>
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/80x80/dc3545/white?text=Google+4.9" alt="Google 4.9 Rating" class="trust-logo">
+                </div>
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/100x80/28a745/white?text=BBB+A%2B" alt="BBB A+ Rating" class="trust-logo">
+                </div>
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/100x80/007bff/white?text=NATE+Cert" alt="NATE Certified" class="trust-logo">
+                </div>
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/100x80/fd7e14/white?text=EPA+Cert" alt="EPA Certified" class="trust-logo">
+                </div>
+                <div class="trust-badge-item">
+                    <img src="https://via.placeholder.com/100x80/6c757d/white?text=Angi+4.8" alt="Angi 4.8 Rating" class="trust-logo">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Annette Hale's Indoor Comfort Systems -->
+<section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold">Why Huntsville Trusts Us</h2>
-            <p class="lead text-muted">25+ years of excellence in HVAC services</p>
+            <h2 class="display-5 fw-bold">Why Choose Annette Hale's Indoor Comfort Systems?</h2>
+            <p class="lead text-muted">Now serving nationwide with the same award-winning service</p>
         </div>
         
         <div class="row g-4">
             <div class="col-lg-3 col-md-6">
                 <div class="why-choose-item text-center">
                     <div class="why-icon">
-                        <i class="fas fa-clock"></i>
+                        <i class="fas fa-star"></i>
                     </div>
-                    <h5>24/7 Emergency Service</h5>
-                    <p>Round-the-clock emergency repairs when you need us most.</p>
+                    <h5>5-Star Rated Service</h5>
+                    <p>Our dedication to quality has earned us top ratings from customers nationwide.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="why-choose-item text-center">
                     <div class="why-icon">
-                        <i class="fas fa-certificate"></i>
+                        <i class="fas fa-clock"></i>
                     </div>
-                    <h5>Licensed & Insured</h5>
-                    <p>Fully licensed, bonded, and insured for your peace of mind.</p>
+                    <h5>24/7 Emergency Availability</h5>
+                    <p>We're here whenever you need us—day or night, weekends included—without any surprise fees.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -214,17 +315,62 @@
                     <div class="why-icon">
                         <i class="fas fa-tools"></i>
                     </div>
-                    <h5>Expert Technicians</h5>
-                    <p>NATE-certified technicians with extensive training and experience.</p>
+                    <h5>25+ Years of Expertise</h5>
+                    <p>With 25+ years of experience, our woman and veteran-owned business is committed to delivering trustworthy, personalized service.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="why-choose-item text-center">
                     <div class="why-icon">
-                        <i class="fas fa-shield-alt"></i>
+                        <i class="fas fa-dollar-sign"></i>
                     </div>
-                    <h5>Satisfaction Guarantee</h5>
-                    <p>100% satisfaction guarantee on all our work and services.</p>
+                    <h5>Upfront Pricing & Easy Financing</h5>
+                    <p>Enjoy clear, upfront pricing and flexible financing options designed to fit your budget and needs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- What We Do Differently -->
+        <div class="mt-5">
+            <h3 class="text-center mb-4">What We Do Differently</h3>
+            <p class="text-center text-muted mb-5">Choosing the best HVAC company for your needs can be challenging, but we strive to make your decision easy. Here's how Annette Hale's Indoor Comfort Systems goes above and beyond to ensure your satisfaction:</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="differentiator-card">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/200x150/1a5f3f/white?text=HVAC+Repair" alt="HVAC Repair" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-8">
+                                <h5>Enhanced with AI Technology</h5>
+                                <ul class="differentiator-list">
+                                    <li><strong>AI-Powered Instant Quotes</strong> - Get accurate estimates in minutes</li>
+                                    <li><strong>Guaranteed 2-Hour Appointment Windows</strong> - We respect your time</li>
+                                    <li><strong>Detailed Inspection Reports with Photos</strong> - Complete documentation</li>
+                                    <li><strong>Customer Portal Access</strong> - Track your service history online</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="differentiator-card">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/200x150/007bff/white?text=Customer+Service" alt="Customer Service" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-8">
+                                <h5>Nationwide Network</h5>
+                                <ul class="differentiator-list">
+                                    <li><strong>Same-Day Repairs</strong> - Most repairs completed same day</li>
+                                    <li><strong>Respect for Your Home</strong> - Shoe covers and protective gear</li>
+                                    <li><strong>Post-Service Follow-Up</strong> - We ensure your satisfaction</li>
+                                    <li><strong>Quality and Comfort Commitment</strong> - Your comfort is our priority</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -416,22 +562,49 @@
     </div>
 </section>
 
-<!-- Call to Action -->
-<section class="py-5 bg-secondary text-white">
+<!-- Emergency Service CTA -->
+<section class="py-5 bg-gradient-danger text-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
-                <h2 class="display-6 fw-bold mb-3">Ready to Get Started?</h2>
+                <div class="emergency-badge mb-3">
+                    <span class="badge bg-warning text-dark px-3 py-2">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Is your HVAC system down?
+                    </span>
+                </div>
+                <h2 class="display-6 fw-bold mb-3">24/7 Emergency Service Available</h2>
                 <p class="lead mb-0">
-                    Contact us today for a free estimate on your HVAC needs. We're here to help!
+                    Heating and cooling emergencies don't wait for a convenient time to happen, and we understand that. That's why we offer around-the-clock service for when those unanticipated emergencies come up.
                 </p>
             </div>
-            <div class="col-lg-4 text-lg-end">
+            <div class="col-lg-4 text-lg-center">
+                <div class="emergency-info">
+                    <h3 class="h1 fw-bold">24/7</h3>
+                    <h4>Emergency</h4>
+                    <h5>Service Available</h5>
+                    <a href="tel:256-885-0430" class="btn btn-light btn-lg mt-3">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="display-6 fw-bold mb-3">Work With the Best HVAC Company!</h2>
+            <p class="lead mb-4">
+                Serving customers nationwide since 1997, Annette Hale's Indoor Comfort Systems brings heating and cooling expertise to every job. Now enhanced with AI technology for instant quotes and superior service.
+            </p>
+            <div class="cta-buttons">
                 <a href="tel:256-885-0430" class="btn btn-warning btn-lg me-3">
-                    <i class="fas fa-phone me-2"></i>Call Now
+                    <i class="fas fa-phone me-2"></i>(256) 885-0430
                 </a>
                 <a href="/quote-request" class="btn btn-outline-light btn-lg">
-                    Get Quote
+                    <i class="fas fa-robot me-2"></i>Get AI Quote
                 </a>
             </div>
         </div>
@@ -449,6 +622,148 @@
     --hvac-accent: #ffc107;
     --hvac-success: #28a745;
     --hvac-danger: #dc3545;
+}
+
+/* Top Banner */
+.top-banner {
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+/* Deal Cards */
+.deal-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.deal-card:hover {
+    transform: translateY(-5px);
+}
+
+.deal-card h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ffeb3b 100%);
+}
+
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+}
+
+/* Trust Badges */
+.trust-badges-slider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.trust-badge-item {
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.trust-badge-item:hover {
+    opacity: 1;
+}
+
+.trust-logo {
+    max-height: 60px;
+    max-width: 100px;
+    object-fit: contain;
+}
+
+/* Company Badge */
+.company-badge .badge {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Pulse Animation for AI Quote Button */
+.pulse-button {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+/* Differentiator Cards */
+.differentiator-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.differentiator-list {
+    list-style: none;
+    padding: 0;
+}
+
+.differentiator-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.differentiator-list li:before {
+    content: '⚡';
+    position: absolute;
+    left: 0;
+    color: var(--hvac-accent);
+    font-weight: bold;
+}
+
+/* Emergency Info */
+.emergency-info {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.emergency-badge .badge {
+    font-size: 1rem;
+    animation: flash 2s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Form Header Enhancement */
+.form-header h3 {
+    color: var(--hvac-primary);
+    font-weight: bold;
+}
+
+/* CTA Buttons */
+.cta-buttons .btn {
+    min-width: 200px;
+    margin-bottom: 1rem;
 }
 
 /* Emergency Alert */
