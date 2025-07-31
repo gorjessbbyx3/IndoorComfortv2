@@ -84,31 +84,31 @@
         padding-top: 0.25rem;
         padding-bottom: 0.25rem;
     }
-    
+
     /* Update navbar text colors for better contrast on dark background */
     .navbar-nav .nav-link {
         color: rgba(255, 255, 255, 0.9) !important;
         font-weight: 500;
     }
-    
+
     .navbar-nav .nav-link:hover {
         color: #ffc107 !important;
         background-color: rgba(255, 255, 255, 0.1);
     }
-    
+
     .navbar-brand .brand-text {
         color: white !important;
     }
-    
+
     .navbar-brand .brand-tagline {
         color: rgba(255, 255, 255, 0.7) !important;
     }
-    
+
     /* Phone number styling for dark navbar */
     .navbar .text-primary {
         color: #ffc107 !important;
     }
-    
+
     .navbar .text-muted {
         color: rgba(255, 255, 255, 0.7) !important;
     }
@@ -121,8 +121,11 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="/">
                         <img src="{{ url_for('static', filename='images/annette-hales-new-logo.png') }}" 
-                             alt="Annette Hales Indoor Comfort Systems, Inc." height="60" 
-                             onerror="this.style.display='none'">
+                             alt="Annette Hales Indoor Comfort Systems, Inc." 
+                             height="45" 
+                             style="width: auto; max-width: 250px; object-fit: contain; filter: brightness(1.1);"
+                             onerror="console.log('Logo failed to load'); this.style.display='none'"
+                             onload="console.log('Logo loaded successfully')">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -255,7 +258,7 @@
                     <ul class="list-unstyled">
                         <li><a href="/about" class="text-white-50 text-decoration-none">About Us</a></li>
                         <li><a href="/reviews" class="text-white-50 text-decoration-none">Reviews</a></li>
-                        <li><a href="/financing" class="text-white-50 text-decoration-none">Financing</a></li>
+                        <li><a href="/financing" class="text-white-50text-decoration-none">Financing</a></li>
                         <li><a href="/contact" class="text-white-50 text-decoration-none">Contact</a></li>
                         <li><a href="/portal" class="text-white-50 text-decoration-none">Client Portal</a></li>
                     </ul>

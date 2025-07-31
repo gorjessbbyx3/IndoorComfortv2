@@ -500,6 +500,32 @@ main {
     background-color: var(--hvac-accent) !important;
 }
 
+/* Image Loading and Display */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    max-width: 100%;
+    height: auto;
+}
+
+.service-category-card {
+    background-attachment: scroll !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Logo specific styles */
+.navbar-brand img {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Ensure background images load */
+.service-category-card[style*="background-image"] {
+    background-size: cover !important;
+    background-position: center !important;
+    position: relative;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .hero-section {
