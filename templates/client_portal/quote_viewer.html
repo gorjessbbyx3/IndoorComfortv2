@@ -12,7 +12,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
         }
-        
+
         .quote-viewer {
             background: white;
             border-radius: 15px;
@@ -21,29 +21,29 @@
             max-width: 800px;
             overflow: hidden;
         }
-        
+
         .quote-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 30px;
             text-align: center;
         }
-        
+
         .quote-content {
             padding: 40px;
         }
-        
+
         .company-logo {
             max-width: 150px;
             margin-bottom: 20px;
         }
-        
+
         .quote-number {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 10px;
         }
-        
+
         .quote-status {
             padding: 8px 20px;
             border-radius: 25px;
@@ -51,55 +51,55 @@
             display: inline-block;
             margin-top: 10px;
         }
-        
+
         .status-pending { background: #fff3cd; color: #856404; }
         .status-accepted { background: #d4edda; color: #155724; }
         .status-rejected { background: #f8d7da; color: #721c24; }
-        
+
         .client-info, .quote-details {
             background: #f8f9fa;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 20px;
         }
-        
+
         .quote-table {
             margin: 30px 0;
         }
-        
+
         .quote-table table {
             background: white;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        
+
         .quote-table th {
             background: #667eea;
             color: white;
             font-weight: 600;
             padding: 15px;
         }
-        
+
         .quote-table td {
             padding: 15px;
             border-bottom: 1px solid #dee2e6;
         }
-        
+
         .quote-totals {
             background: #e7f3ff;
             padding: 20px;
             border-radius: 10px;
             margin-top: 20px;
         }
-        
+
         .total-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
             font-size: 1.1rem;
         }
-        
+
         .total-row.final {
             border-top: 2px solid #667eea;
             padding-top: 15px;
@@ -107,13 +107,13 @@
             font-size: 1.3rem;
             color: #667eea;
         }
-        
+
         .action-buttons {
             text-align: center;
             padding: 30px;
             background: #f8f9fa;
         }
-        
+
         .btn-accept {
             background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
             border: none;
@@ -125,12 +125,12 @@
             margin: 0 10px;
             transition: transform 0.3s ease;
         }
-        
+
         .btn-accept:hover {
             transform: translateY(-2px);
             color: white;
         }
-        
+
         .btn-request-changes {
             background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
             border: none;
@@ -142,12 +142,12 @@
             margin: 0 10px;
             transition: transform 0.3s ease;
         }
-        
+
         .btn-request-changes:hover {
             transform: translateY(-2px);
             color: white;
         }
-        
+
         .contact-info {
             background: #fff3cd;
             padding: 20px;
@@ -155,7 +155,7 @@
             margin-top: 20px;
             text-align: center;
         }
-        
+
         .signature-pad {
             border: 2px dashed #dee2e6;
             border-radius: 10px;
@@ -164,7 +164,7 @@
             text-align: center;
             background: #f8f9fa;
         }
-        
+
         .accepted-badge {
             background: #28a745;
             color: white;
@@ -175,16 +175,16 @@
             align-items: center;
             gap: 10px;
         }
-        
+
         @media (max-width: 768px) {
             .quote-viewer {
                 margin: 20px;
             }
-            
+
             .quote-content {
                 padding: 20px;
             }
-            
+
             .btn-accept, .btn-request-changes {
                 display: block;
                 width: 100%;
@@ -318,6 +318,9 @@
         </div>
     </div>
 
+    <!-- This template should be moved to templates/portal/client/ for consistency -->
+    <!-- Use templates/portal/client/main.html instead -->
+
     <!-- Request Changes Modal -->
     <div class="modal fade" id="changesModal" tabindex="-1">
         <div class="modal-dialog">
@@ -367,7 +370,7 @@
 
         function confirmAcceptance() {
             const signature = document.getElementById('clientSignature').value.trim();
-            
+
             if (!signature) {
                 alert('Please enter your full name as a digital signature.');
                 return;
@@ -406,7 +409,7 @@
         function submitChanges() {
             const form = document.getElementById('changesForm');
             const formData = new FormData(form);
-            
+
             const changesData = {
                 quote_number: quoteNumber,
                 changes_requested: formData.get('changes_requested'),
