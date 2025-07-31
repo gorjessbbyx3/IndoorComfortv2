@@ -52,7 +52,7 @@
                 </button>
             </li>
         </ul>
-        
+
         <!-- Tab Content -->
         <div class="tab-content" id="analyticsTabContent">
             <!-- Revenue Analysis Tab -->
@@ -86,7 +86,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row mt-4">
                     <div class="col-md-6">
                         <div class="card">
@@ -110,7 +110,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Customer Insights Tab -->
             <div class="tab-pane fade" id="customer" role="tabpanel">
                 <div class="row">
@@ -139,7 +139,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row mt-4">
                     <div class="col-md-8">
                         <div class="card">
@@ -179,7 +179,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Operations Tab -->
             <div class="tab-pane fade" id="operational" role="tabpanel">
                 <div class="row">
@@ -208,7 +208,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row mt-4">
                     <div class="col-md-6">
                         <div class="card">
@@ -248,7 +248,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Forecasting Tab -->
             <div class="tab-pane fade" id="predictive" role="tabpanel">
                 <div class="row">
@@ -271,7 +271,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row mt-4">
                     <div class="col-12">
                         <div class="card">
@@ -284,7 +284,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row mt-4">
                     <div class="col-md-6">
                         <div class="card">
@@ -305,7 +305,111 @@
                             </div>
                             <div class="card-body">
                                 <div id="aiRecommendations">
-                                    <div class="text-muted">AI recommendations will appear as data accumulates.</div>
+                                    <div id="advancedAIContent">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <h6 class="card-title text-primary">
+                                                        <i class="fas fa-brain"></i> AI Strategic Insights
+                                                    </h6>
+                                                    <div id="aiStrategicInsights">
+                                                        <div class="d-flex justify-content-center">
+                                                            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <h6 class="card-title text-success">
+                                                        <i class="fas fa-chart-line"></i> Predictive Analytics
+                                                    </h6>
+                                                    <div id="aiPredictiveAnalytics">
+                                                        <div class="d-flex justify-content-center">
+                                                            <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-3">
+                                        <div class="col-12">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <h6 class="card-title text-info mb-0">
+                                                            <i class="fas fa-robot"></i> AI Business Assistant
+                                                        </h6>
+                                                        <button class="btn btn-sm btn-outline-info" onclick="refreshAIAnalysis()">
+                                                            <i class="fas fa-sync-alt"></i> Refresh Analysis
+                                                        </button>
+                                                    </div>
+                                                    <div id="aiChatInterface">
+                                                        <div class="mb-3" style="height: 200px; overflow-y: auto; border: 1px solid #e9ecef; border-radius: 0.375rem; padding: 10px;" id="aiChatHistory">
+                                                            <div class="text-muted text-center">Ask me anything about your business...</div>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="aiChatInput" placeholder="Ask AI about your business performance, strategies, or insights...">
+                                                            <button class="btn btn-info" onclick="sendAIMessage()">
+                                                                <i class="fas fa-paper-plane"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-3">
+                                        <div class="col-md-4">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <h6 class="card-title text-warning">
+                                                        <i class="fas fa-lightbulb"></i> Market Opportunities
+                                                    </h6>
+                                                    <div id="aiMarketOpportunities">
+                                                        <div class="d-flex justify-content-center">
+                                                            <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <h6 class="card-title text-danger">
+                                                        <i class="fas fa-exclamation-triangle"></i> Risk Assessment
+                                                    </h6>
+                                                    <div id="aiRiskAssessment">
+                                                        <div class="d-flex justify-content-center">
+                                                            <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <h6 class="card-title text-purple">
+                                                        <i class="fas fa-cogs"></i> Operational Insights
+                                                    </h6>
+                                                    <div id="aiOperationalInsights">
+                                                        <div class="d-flex justify-content-center">
+                                                            <div class="spinner-border spinner-border-sm text-purple" role="status"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 </div>
                             </div>
                         </div>
@@ -339,10 +443,10 @@ function updateBusinessHealth(health) {
     const scoreElement = document.getElementById('healthScore');
     const progressElement = document.getElementById('healthProgress');
     const descriptionElement = document.getElementById('healthDescription');
-    
+
     scoreElement.textContent = `${score}%`;
     progressElement.style.width = `${score}%`;
-    
+
     if (score >= 80) {
         scoreElement.className = 'badge bg-success ms-2';
         progressElement.className = 'progress-bar bg-success';
@@ -366,12 +470,12 @@ function updateRevenueAnalytics(revenue) {
     document.getElementById('monthlyRevenue').textContent = `$${revenue.monthly_total || 0}`;
     document.getElementById('avgJobValue').textContent = `$${revenue.avg_job_value || 0}`;
     document.getElementById('profitMargin').textContent = `${revenue.profit_margin || 0}%`;
-    
+
     // Update revenue charts if data exists
     if (revenue.by_service && Object.keys(revenue.by_service).length > 0) {
         createRevenueByServiceChart(revenue.by_service);
     }
-    
+
     if (revenue.monthly_trend && revenue.monthly_trend.length > 0) {
         createMonthlyRevenueChart(revenue.monthly_trend);
     }
@@ -382,7 +486,7 @@ function updateCustomerInsights(customers) {
     document.getElementById('repeatCustomers').textContent = customers.repeat || 0;
     document.getElementById('customerLifetimeValue').textContent = `$${customers.lifetime_value || 0}`;
     document.getElementById('customerSatisfaction').textContent = customers.satisfaction ? `${customers.satisfaction}%` : 'N/A';
-    
+
     // Update acquisition sources table
     updateAcquisitionSourcesTable(customers.acquisition_sources || []);
 }
@@ -392,7 +496,7 @@ function updateOperationalMetrics(operations) {
     document.getElementById('avgJobDuration').textContent = `${operations.avg_duration || 0} days`;
     document.getElementById('staffUtilization').textContent = `${operations.staff_utilization || 0}%`;
     document.getElementById('onTimeCompletion').textContent = `${operations.on_time_completion || 0}%`;
-    
+
     // Update staff performance table
     updateStaffPerformanceTable(operations.staff_performance || []);
 }
@@ -401,7 +505,7 @@ function updateForecasting(forecasting) {
     document.getElementById('projectedRevenue').textContent = `$${forecasting.next_month_revenue || 0}`;
     document.getElementById('demandForecast').textContent = forecasting.projected_jobs || 0;
     document.getElementById('seasonalTrend').textContent = forecasting.seasonal_trend || 'N/A';
-    
+
     // Update market insights and recommendations
     updateMarketInsights(forecasting.market_insights || []);
     updateAIRecommendations(forecasting.recommendations || []);
@@ -409,12 +513,12 @@ function updateForecasting(forecasting) {
 
 function updateAcquisitionSourcesTable(sources) {
     const tbody = document.getElementById('acquisitionSourcesTable');
-    
+
     if (sources.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No customer acquisition data available</td></tr>';
         return;
     }
-    
+
     tbody.innerHTML = sources.map(source => `
         <tr>
             <td>${source.name}</td>
@@ -427,12 +531,12 @@ function updateAcquisitionSourcesTable(sources) {
 
 function updateStaffPerformanceTable(performance) {
     const tbody = document.getElementById('staffPerformanceTable');
-    
+
     if (performance.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No staff performance data available</td></tr>';
         return;
     }
-    
+
     tbody.innerHTML = performance.map(staff => `
         <tr>
             <td>${staff.name}</td>
@@ -445,12 +549,12 @@ function updateStaffPerformanceTable(performance) {
 
 function updateMarketInsights(insights) {
     const container = document.getElementById('marketInsights');
-    
+
     if (insights.length === 0) {
         container.innerHTML = '<div class="text-muted">Market analysis requires historical data to generate insights.</div>';
         return;
     }
-    
+
     container.innerHTML = insights.map(insight => `
         <div class="mb-2">
             <strong>${insight.title}</strong>
@@ -461,12 +565,12 @@ function updateMarketInsights(insights) {
 
 function updateAIRecommendations(recommendations) {
     const container = document.getElementById('aiRecommendations');
-    
+
     if (recommendations.length === 0) {
         container.innerHTML = '<div class="text-muted">AI recommendations will appear as data accumulates.</div>';
         return;
     }
-    
+
     container.innerHTML = recommendations.map(rec => `
         <div class="alert alert-info small mb-2">
             <strong>${rec.category}</strong>: ${rec.recommendation}
@@ -479,7 +583,7 @@ function showEmptyAnalytics() {
     document.getElementById('healthScore').textContent = 'N/A';
     document.getElementById('healthProgress').style.width = '0%';
     document.getElementById('healthDescription').textContent = 'No business data available for analysis.';
-    
+
     // Reset all metric values to 0 or N/A
     const metricElements = [
         'monthlyRevenue', 'avgJobValue', 'profitMargin', 'totalCustomers',
@@ -487,7 +591,7 @@ function showEmptyAnalytics() {
         'avgJobDuration', 'staffUtilization', 'onTimeCompletion',
         'projectedRevenue', 'demandForecast'
     ];
-    
+
     metricElements.forEach(id => {
         const element = document.getElementById(id);
         if (element) {
@@ -496,7 +600,7 @@ function showEmptyAnalytics() {
                                  id.includes('Duration') ? '0 days' : '0';
         }
     });
-    
+
     document.getElementById('customerSatisfaction').textContent = 'N/A';
     document.getElementById('seasonalTrend').textContent = 'N/A';
 }

@@ -1,4 +1,3 @@
-
 from flask import Blueprint, jsonify, request
 from services.duckdb_service import get_duckdb_service
 import logging
@@ -10,7 +9,7 @@ def dashboard_metrics():
     """Get dashboard metrics from DuckDB"""
     try:
         db_service = get_duckdb_service()
-        
+
         with db_service.get_connection() as conn:
             # Get counts from each table
             stats = {
@@ -21,42 +20,42 @@ def dashboard_metrics():
                 'total_invoices': 0,
                 'total_revenue': 0.0
             }
-            
+
             try:
                 result = conn.execute("SELECT COUNT(*) FROM quotes").fetchone()
                 stats['total_quotes'] = result[0] if result else 0
             except:
                 pass
-                
+
             try:
                 result = conn.execute("SELECT COUNT(*) FROM quotes WHERE status = 'pending'").fetchone()
                 stats['pending_quotes'] = result[0] if result else 0
             except:
                 pass
-                
+
             try:
                 result = conn.execute("SELECT COUNT(*) FROM quotes WHERE status = 'accepted'").fetchone()
                 stats['accepted_quotes'] = result[0] if result else 0
             except:
                 pass
-                
+
             try:
                 result = conn.execute("SELECT COUNT(*) FROM contacts").fetchone()
                 stats['total_contacts'] = result[0] if result else 0
             except:
                 pass
-                
+
             try:
                 result = conn.execute("SELECT COALESCE(SUM(total_amount), 0) FROM invoices WHERE status = 'paid'").fetchone()
                 stats['total_revenue'] = float(result[0]) if result and result[0] else 0.0
             except:
                 pass
-            
+
             return jsonify({
                 'success': True,
                 'stats': stats
             })
-            
+
     except Exception as e:
         logging.error(f"Dashboard metrics error: {e}")
         return jsonify({
@@ -80,6 +79,8 @@ from datetime import datetime
 import logging
 import os
 from config.app import app
+from services.ai_service import ai_service
+from services.advanced_ai_analytics import advanced_ai_analytics
 
 @app.route('/api/health', methods=['GET'])
 @app.route('/api/health-check', methods=['GET'])
@@ -89,7 +90,7 @@ def api_health_check():
         from services.duckdb_service import init_duckdb_service
         db_service = init_duckdb_service('business_platform.duckdb')
         contacts_count = len(db_service.get_contacts())
-        
+
         return jsonify({
             'success': True,
             'status': 'connected',
@@ -376,7 +377,7 @@ def api_get_jobs():
         from services.storage_service import StorageService
         storage_service = StorageService()
         jobs = storage_service.load_data('jobs.json')
-        
+
         return jsonify({
             'success': True,
             'jobs': jobs or []
@@ -390,19 +391,19 @@ def api_admin_create_job():
     """Create new job from admin dashboard"""
     try:
         data = request.get_json()
-        
+
         if not data:
             return jsonify({'success': False, 'error': 'No data provided'}), 400
-        
+
         # Validate required fields
         required_fields = ['client_name', 'service_type', 'scheduled_date']
         for field in required_fields:
             if not data.get(field):
                 return jsonify({'success': False, 'error': f'Missing required field: {field}'}), 400
-        
+
         # Generate job ID
         job_id = f"JOB{int(datetime.now().timestamp() * 1000)}"
-        
+
         # Create job data
         job_data = {
             'job_id': job_id,
@@ -415,14 +416,14 @@ def api_admin_create_job():
             'created_at': datetime.now().isoformat(),
             'created_by': 'admin'
         }
-        
+
         # Save job
         from services.storage_service import StorageService
         storage = StorageService()
         jobs = storage.load_data('jobs.json') or []
         jobs.append(job_data)
         storage.save_data('jobs.json', jobs)
-        
+
         return jsonify({'success': True, 'job_id': job_id})
     except Exception as e:
         logging.error(f"Error creating job: {e}")
@@ -454,10 +455,10 @@ def api_admin_create_staff():
     """Create new staff member"""
     try:
         data = request.get_json()
-        
+
         # Generate staff ID
         staff_id = f"SPK{str(len(data.get('existing_staff', [])) + 1).zfill(3)}"
-        
+
         # Create staff member
         staff_member = {
             'staff_id': staff_id,
@@ -470,14 +471,14 @@ def api_admin_create_staff():
             'current_status': 'available',
             'created_at': datetime.now().isoformat()
         }
-        
+
         # Save staff member
         from services.storage_service import StorageService
         storage = StorageService()
         staff_list = storage.load_data('staff.json') or []
         staff_list.append(staff_member)
         storage.save_data('staff.json', staff_list)
-        
+
         return jsonify({'success': True, 'staff_id': staff_id})
     except Exception as e:
         logging.error(f"Error creating staff: {e}")
@@ -489,19 +490,19 @@ def api_dashboard_metrics():
     try:
         import psycopg2
         import psycopg2.extras
-        
+
         with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 # Get metrics from authentic database
                 cur.execute("SELECT COUNT(*) as count FROM quotes")
                 total_quotes = cur.fetchone()['count']
-                
+
                 cur.execute("SELECT COUNT(*) as count FROM clients")
                 total_clients = cur.fetchone()['count']
-                
+
                 cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
                 active_jobs = cur.fetchone()['count']
-                
+
                 return jsonify({
                     'success': True,
                     'total_requests': total_quotes,
@@ -526,13 +527,13 @@ def api_get_notifications():
     """Get all notifications from PostgreSQL database"""
     try:
         from services.database_service import database_service
-        
+
         import psycopg2.extras
         with database_service.get_connection() as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute("SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50")
                 notifications = [dict(row) for row in cur.fetchall()]
-        
+
         return jsonify({'success': True, 'notifications': notifications})
     except Exception as e:
         logging.error(f"Error loading notifications: {e}")
@@ -545,13 +546,13 @@ def api_complete_notification(notification_id):
         from services.storage_service import StorageService
         storage = StorageService()
         notifications = storage.load_data('system_notifications.json') or []
-        
+
         for notification in notifications:
             if notification.get('id') == notification_id:
                 notification['status'] = 'completed'
                 notification['completed_at'] = datetime.now().isoformat()
                 break
-        
+
         storage.save_data('system_notifications.json', notifications)
         return jsonify({'success': True})
     except Exception as e:
@@ -565,7 +566,7 @@ def api_get_job_details(job_id):
         from services.storage_service import StorageService
         storage = StorageService()
         jobs = storage.load_data('jobs.json') or []
-        
+
         job = next((j for j in jobs if j.get('job_id') == job_id), None)
         if job:
             return jsonify({'success': True, 'job': job})
@@ -581,17 +582,17 @@ def api_update_job_status(job_id):
     try:
         data = request.get_json()
         new_status = data.get('status')
-        
+
         from services.storage_service import StorageService
         storage = StorageService()
         jobs = storage.load_data('jobs.json') or []
-        
+
         for job in jobs:
             if job.get('job_id') == job_id:
                 job['status'] = new_status
                 job['updated_at'] = datetime.now().isoformat()
                 break
-        
+
         storage.save_data('jobs.json', jobs)
         return jsonify({'success': True})
     except Exception as e:
@@ -607,7 +608,7 @@ def api_get_client_details(client_id):
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute("SELECT * FROM clients WHERE client_id = %s", (client_id,))
                 client = cur.fetchone()
-                
+
                 if client:
                     return jsonify({'success': True, 'client': dict(client)})
                 else:
@@ -622,7 +623,7 @@ def api_get_clients_list():
     try:
         from services.database_service import database_service
         contacts = database_service.get_all_clients()
-        
+
         clients = [{'client_id': c.get('id'), 'name': c.get('name')} for c in contacts]
         return jsonify(clients)
     except Exception as e:
@@ -635,11 +636,11 @@ def api_get_staff_list():
     try:
         from services.enhanced_staff_service import EnhancedStaffService
         from services.storage_service import StorageService
-        
+
         storage_service = StorageService()
         staff_service = EnhancedStaffService(storage_service)
         staff_data = staff_service.get_all_staff()
-        
+
         staff_list = [{'staff_id': s.get('staff_id'), 'name': s.get('name')} for s in staff_data]
         return jsonify(staff_list)
     except Exception as e:
@@ -653,11 +654,11 @@ def api_export_jobs():
         from services.storage_service import StorageService
         storage = StorageService()
         jobs = storage.load_data('jobs.json') or []
-        
+
         # Create CSV content
         import csv
         import io
-        
+
         output = io.StringIO()
         writer = csv.DictWriter(output, fieldnames=['job_id', 'client_name', 'service_type', 'status', 'scheduled_date', 'location'])
         writer.writeheader()
@@ -670,7 +671,7 @@ def api_export_jobs():
                 'scheduled_date': job.get('scheduled_date', ''),
                 'location': job.get('location', '')
             })
-        
+
         from flask import Response
         return Response(
             output.getvalue(),
@@ -687,29 +688,29 @@ def api_dashboard_metrics_main():
     try:
         import psycopg2
         import psycopg2.extras
-        
+
         with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 # Get total clients
                 cur.execute("SELECT COUNT(*) as count FROM clients")
                 total_clients = cur.fetchone()['count']
-                
+
                 # Get total quotes
                 cur.execute("SELECT COUNT(*) as count FROM quotes")
                 total_quotes = cur.fetchone()['count']
-                
+
                 # Get total revenue from paid invoices
                 cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
                 total_revenue = float(cur.fetchone()['revenue'])
-                
+
                 # Get active jobs
                 cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('in_progress', 'scheduled')")
                 active_jobs = cur.fetchone()['count']
-                
+
                 # Get recent contacts (last 7 days)
                 cur.execute("SELECT COUNT(*) as count FROM clients WHERE created_at >= NOW() - INTERVAL '7 days'")
                 recent_contacts = cur.fetchone()['count']
-                
+
                 return jsonify({
                     'success': True,
                     'total_contacts': total_clients,
@@ -719,7 +720,7 @@ def api_dashboard_metrics_main():
                     'recent_contacts': recent_contacts,
                     'last_updated': datetime.now().isoformat()
                 })
-                
+
     except Exception as e:
         logging.error(f"Error fetching dashboard metrics: {e}")
         return jsonify({
@@ -743,11 +744,11 @@ def api_admin_dashboard_activity():
                 # Get recent jobs
                 cur.execute("SELECT * FROM jobs ORDER BY created_at DESC LIMIT 10")
                 recent_jobs = [dict(row) for row in cur.fetchall()]
-                
+
                 # Get recent quotes
                 cur.execute("SELECT * FROM quotes ORDER BY created_at DESC LIMIT 10")
                 recent_quotes = [dict(row) for row in cur.fetchall()]
-                
+
                 return jsonify({
                     'success': True,
                     'recent_jobs': recent_jobs,
@@ -767,13 +768,13 @@ def api_admin_dashboard_stats():
                 # Get comprehensive stats
                 cur.execute("SELECT COUNT(*) as count FROM clients")
                 total_clients = cur.fetchone()['count']
-                
+
                 cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status = 'active'")
                 active_jobs = cur.fetchone()['count']
-                
+
                 cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
                 total_revenue = float(cur.fetchone()['revenue'])
-                
+
                 return jsonify({
                     'success': True,
                     'total_clients': total_clients,
@@ -803,155 +804,5 @@ def api_analytics_comprehensive():
     """Get comprehensive analytics from PostgreSQL"""
     try:
         import psycopg2.extras
-        
+
         with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Get comprehensive business analytics
-                cur.execute("SELECT COUNT(*) as count FROM clients")
-                total_clients = cur.fetchone()['count']
-                
-                cur.execute("SELECT COUNT(*) as count FROM quotes")
-                total_quotes = cur.fetchone()['count']
-                
-                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
-                total_revenue = float(cur.fetchone()['revenue'])
-                
-                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
-                active_jobs = cur.fetchone()['count']
-                
-                analytics = {
-                    'business_overview': {
-                        'total_clients': total_clients,
-                        'total_quotes': total_quotes,
-                        'total_revenue': total_revenue,
-                        'active_jobs': active_jobs
-                    },
-                    'performance_metrics': {
-                        'conversion_rate': (total_quotes / total_clients * 100) if total_clients > 0 else 0,
-                        'average_job_value': (total_revenue / active_jobs) if active_jobs > 0 else 0
-                    },
-                    'data_source': 'Authentic PostgreSQL database'
-                }
-                
-                return jsonify({
-                    'success': True,
-                    'analytics': analytics
-                })
-    except Exception as e:
-        logging.error(f"Error fetching comprehensive analytics: {e}")
-        return jsonify({'success': False, 'analytics': {}}), 500
-
-@app.route('/api/admin/csv-stats', methods=['GET'])
-def api_admin_csv_stats():
-    """Get CSV management statistics"""
-    try:
-        import psycopg2.extras
-        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Get table counts
-                tables = ['clients', 'quotes', 'jobs', 'invoices', 'staff', 'service_types']
-                stats = {}
-                
-                for table in tables:
-                    cur.execute(f"SELECT COUNT(*) as count FROM {table}")
-                    stats[table] = cur.fetchone()['count']
-                
-                return jsonify({'success': True, 'stats': stats})
-    except Exception as e:
-        logging.error(f"Error fetching CSV stats: {e}")
-        return jsonify({'success': False, 'stats': {}}), 500
-
-@app.route('/api/admin/financial-reports/pl', methods=['GET'])
-def api_financial_reports_pl():
-    """Get Profit & Loss report"""
-    try:
-        period = request.args.get('period', 'month')
-        import psycopg2.extras
-        
-        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Revenue from paid invoices
-                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
-                revenue = float(cur.fetchone()['revenue'])
-                
-                # Expenses (placeholder - would need expense tracking)
-                expenses = revenue * 0.3  # Estimated 30% expenses
-                profit = revenue - expenses
-                
-                return jsonify({
-                    'success': True,
-                    'period': period,
-                    'revenue': revenue,
-                    'expenses': expenses,
-                    'profit': profit,
-                    'profit_margin': (profit / revenue * 100) if revenue > 0 else 0
-                })
-    except Exception as e:
-        logging.error(f"Error generating P&L report: {e}")
-        return jsonify({'success': False}), 500
-
-@app.route('/api/admin/financial-reports/cashflow', methods=['GET'])
-def api_financial_reports_cashflow():
-    """Get cash flow report"""
-    try:
-        import psycopg2.extras
-        
-        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Cash in (paid invoices)
-                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as cash_in FROM invoices WHERE status = 'paid'")
-                cash_in = float(cur.fetchone()['cash_in'])
-                
-                # Cash out (estimated expenses)
-                cash_out = cash_in * 0.25
-                net_cash_flow = cash_in - cash_out
-                
-                return jsonify({
-                    'success': True,
-                    'cash_in': cash_in,
-                    'cash_out': cash_out,
-                    'net_cash_flow': net_cash_flow
-                })
-    except Exception as e:
-        logging.error(f"Error generating cash flow report: {e}")
-        return jsonify({'success': False}), 500
-
-@app.route('/api/admin/financial-reports/tax', methods=['GET'])
-def api_financial_reports_tax():
-    """Get tax summary report"""
-    try:
-        import psycopg2.extras
-        
-        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Get total revenue for tax calculations
-                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
-                revenue = float(cur.fetchone()['revenue'])
-                
-                # Hawaii GET tax (4.712%)
-                hawaii_get_tax = revenue * 0.04712
-                
-                # Estimated federal tax (22%)
-                estimated_federal_tax = revenue * 0.22
-                
-                return jsonify({
-                    'success': True,
-                    'revenue': revenue,
-                    'hawaii_get_tax': hawaii_get_tax,
-                    'estimated_federal_tax': estimated_federal_tax,
-                    'total_tax_liability': hawaii_get_tax + estimated_federal_tax
-                })
-    except Exception as e:
-        logging.error(f"Error generating tax report: {e}")
-        return jsonify({'success': False}), 500
-
-@app.route('/api/admin/financial-reports/email', methods=['POST'])
-def api_email_financial_report():
-    """Email financial report"""
-    try:
-        return jsonify({'success': True, 'message': 'Financial report emailed successfully'})
-    except Exception as e:
-        logging.error(f"Error emailing financial report: {e}")
-        return jsonify({'success': False, 'error': str(e)}), 500
-
-# MailerLite API endpoints
