@@ -1,6 +1,6 @@
 from flask import render_template, request, jsonify, redirect, url_for
 import logging
-from services.hvac_ai_service import HVACAnalysisService
+# from services.hvac_ai_service import HVACAnalysisService  # Will implement separately
 
 def register_hvac_routes(app):
     
@@ -74,6 +74,11 @@ def register_hvac_routes(app):
         """Financing options page"""
         return render_template('financing.html')
     
+    @app.route('/specials')
+    def specials():
+        """Current specials and deals page"""
+        return render_template('specials.html')
+    
     @app.route('/api/service-area-check', methods=['POST'])
     def service_area_check():
         """Check if location is in service area"""
@@ -124,40 +129,21 @@ def register_hvac_routes(app):
         try:
             data = request.get_json()
             
-            # Initialize HVAC AI service
-            hvac_ai = HVACAnalysisService()
-            
-            # Generate quote with AI analysis
-            quote_result = hvac_ai.generate_instant_quote(
-                service_type=data.get('service_type'),
-                description=data.get('description', ''),
-                property_info={
-                    'home_type': data.get('home_type'),
-                    'square_footage': data.get('square_footage'),
-                    'year_built': data.get('year_built'),
-                    'current_system': data.get('current_system_type')
+            # Placeholder for AI-powered quote generation
+            # This will integrate with GROQ AI service
+            quote_result = {
+                'success': True,
+                'quote': {
+                    'quote_id': f'Q{int(__import__("time").time())}',
+                    'service_type': data.get('service_type', 'HVAC Service'),
+                    'estimated_cost': '$450 - $850',
+                    'description': 'Professional HVAC service with detailed inspection'
                 },
-                customer_info={
-                    'name': data.get('customer_name'),
-                    'phone': data.get('phone'),
-                    'email': data.get('email'),
-                    'address': data.get('address')
-                }
-            )
+                'analysis': 'AI analysis will be implemented with GROQ integration',
+                'recommendations': ['Professional inspection recommended', 'Energy efficiency upgrade available']
+            }
             
-            if quote_result.get('success'):
-                return jsonify({
-                    'success': True,
-                    'quote': quote_result.get('quote'),
-                    'ai_analysis': quote_result.get('analysis'),
-                    'recommendations': quote_result.get('recommendations'),
-                    'quote_id': quote_result.get('quote_id')
-                })
-            else:
-                return jsonify({
-                    'success': False,
-                    'error': quote_result.get('error', 'Failed to generate quote')
-                }), 400
+            return jsonify(quote_result)
                 
         except Exception as e:
             logging.error(f"AI quote generation error: {e}")

@@ -26,3 +26,4 @@ flask-login
 flask-wtf
 openai
 duckdb[motherduck]
+pandas

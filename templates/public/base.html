@@ -139,7 +139,8 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
         <div class="container">
             <a class="navbar-brand" href="/">
-                <i class="fas fa-snowflake me-2 text-primary"></i>
+                <img src="{{ url_for('static', filename='images/annette-hales-logo.svg') }}" 
+                     alt="Annette Hale's Indoor Comfort Systems" height="40" class="me-2">
                 Indoor Comfort HSV
             </a>
 
@@ -157,33 +158,46 @@
                             Services
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/air-conditioning">Air Conditioning</a></li>
-                            <li><a class="dropdown-item" href="/heating">Heating Services</a></li>
-                            <li><a class="dropdown-item" href="/indoor-air-quality">Indoor Air Quality</a></li>
+                            <li><a class="dropdown-item" href="/air-conditioning">
+                                <i class="fas fa-snowflake me-2"></i>Air Conditioning
+                            </a></li>
+                            <li><a class="dropdown-item" href="/heating">
+                                <i class="fas fa-fire me-2"></i>Heating
+                            </a></li>
+                            <li><a class="dropdown-item" href="/indoor-air-quality">
+                                <i class="fas fa-leaf me-2"></i>Indoor Air Quality
+                            </a></li>
+                            <li><a class="dropdown-item" href="/commercial-hvac">
+                                <i class="fas fa-building me-2"></i>Commercial HVAC
+                            </a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="/emergency-hvac">Emergency Service</a></li>
-                            <li><a class="dropdown-item" href="/commercial-hvac">Commercial HVAC</a></li>
+                            <li><a class="dropdown-item" href="/emergency-hvac">
+                                <i class="fas fa-exclamation-circle text-danger me-2"></i>24/7 Emergency
+                            </a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/about-us">About Us</a>
+                        <a class="nav-link" href="/financing">Financing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/specials">Specials</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/service-areas">Service Areas</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/testimonials">Reviews</a>
+                        <a class="nav-link" href="/about-us">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/financing">Financing</a>
+                        <a class="nav-link" href="/contact">Contact</a>
                     </li>
                 </ul>
                 <div class="navbar-nav">
-                    <a href="tel:256-885-0430" class="btn btn-outline-primary me-2">
-                        <i class="fas fa-phone me-1"></i>(256) 885-0430
+                    <a class="btn btn-warning fw-bold me-2" href="/quote-request">
+                        <i class="fas fa-robot me-1"></i>Get AI Quote
                     </a>
-                    <a href="/quote-request" class="btn btn-primary">
-                        Get Quote
+                    <a class="btn btn-outline-danger" href="tel:256-885-0430">
+                        <i class="fas fa-phone me-1"></i>Call Now
                     </a>
                 </div>
             </div>

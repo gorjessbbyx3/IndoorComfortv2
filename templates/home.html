@@ -19,8 +19,8 @@
     </div>
 </div>
 
-<!-- Emergency Alert Bar -->
-<div class="emergency-alert bg-danger text-white py-2">
+<!-- Emergency Alert Bar - Transparent Overlay -->
+<div class="emergency-alert-overlay">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-9">
@@ -629,6 +629,37 @@
     font-size: 0.9rem;
     font-weight: 500;
     border-bottom: 2px solid #f8f9fa;
+}
+
+/* Emergency Alert Overlay */
+.emergency-alert-overlay {
+    position: fixed;
+    top: 80px; /* Below navigation */
+    left: 0;
+    right: 0;
+    background: rgba(220, 53, 69, 0.95);
+    color: white;
+    padding: 12px 0;
+    z-index: 1020;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Adjust hero section to account for alert bar */
+.hero-section {
+    margin-top: 60px; /* Account for alert bar */
 }
 
 /* Deal Cards */

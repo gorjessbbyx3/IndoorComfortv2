@@ -1,0 +1,24 @@
+<svg width="160" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- HVAC Icon Background -->
+  <rect x="2" y="2" width="36" height="36" rx="6" fill="#1a5f3f" opacity="0.1"/>
+  
+  <!-- Snowflake Icon -->
+  <g transform="translate(8, 8)">
+    <path d="M12 2 L12 22 M2 12 L22 12 M5.636 5.636 L18.364 18.364 M18.364 5.636 L5.636 18.364" 
+          stroke="#1a5f3f" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="6" r="1.5" fill="#1a5f3f"/>
+    <circle cx="12" cy="18" r="1.5" fill="#1a5f3f"/>
+    <circle cx="6" cy="12" r="1.5" fill="#1a5f3f"/>
+    <circle cx="18" cy="12" r="1.5" fill="#1a5f3f"/>
+  </g>
+  
+  <!-- Company Name -->
+  <text x="48" y="16" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a5f3f">
+    Indoor Comfort HSV
+  </text>
+  
+  <!-- Tagline -->
+  <text x="48" y="28" font-family="Arial, sans-serif" font-size="8" fill="#666">
+    Annette Hale's HVAC Systems
+  </text>
+</svg>

@@ -1,0 +1,179 @@
+{% extends "public/base.html" %}
+
+{% block title %}Current Specials & Deals - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="hero-section py-5">
+    <div class="container">
+        <div class="text-center text-white">
+            <div class="hero-badge mb-3">
+                <span class="badge bg-warning text-dark px-3 py-2">
+                    <i class="fas fa-fire me-2"></i>Limited Time Offers
+                </span>
+            </div>
+            <h1 class="display-4 fw-bold mb-4">Current Specials & Deals</h1>
+            <p class="lead">Save money on your HVAC needs with our exclusive offers</p>
+        </div>
+    </div>
+</div>
+
+<!-- Current Deals -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="deal-card h-100">
+                    <div class="deal-header bg-primary text-white text-center p-4">
+                        <h2 class="display-4 fw-bold mb-0">$500 OFF</h2>
+                        <h3 class="h4">New System Install</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Complete system replacement</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Energy-efficient units</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Professional installation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Warranty included</li>
+                        </ul>
+                        <div class="mt-4">
+                            <p class="text-muted small">*On new installations only. Cannot be combined with any other offers or promotions. Valid through end of month.</p>
+                        </div>
+                        <div class="text-center">
+                            <a href="/quote-request?deal=new-system" class="btn btn-primary btn-lg">
+                                <i class="fas fa-gift me-2"></i>Claim This Offer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="deal-card h-100">
+                    <div class="deal-header bg-success text-white text-center p-4">
+                        <h2 class="display-4 fw-bold mb-0">$25 OFF</h2>
+                        <h3 class="h4">Install Service Part</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Any part installation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Same-day service available</li>
+                            <li><i class="fas fa-check text-success me-2"></i>All makes and models</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Quality guaranteed</li>
+                        </ul>
+                        <div class="mt-4">
+                            <p class="text-muted small">*Any install. Cannot be combined with any other offers. Does not apply to diagnostic fee. Valid through end of month.</p>
+                        </div>
+                        <div class="text-center">
+                            <a href="/quote-request?deal=service-part" class="btn btn-success btn-lg">
+                                <i class="fas fa-wrench me-2"></i>Claim This Offer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Financing Offer -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="financing-deal-card">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h3 class="fw-bold mb-3">
+                                <i class="fas fa-credit-card text-warning me-2"></i>
+                                0% Interest Financing Available
+                            </h3>
+                            <p class="lead mb-3">Qualified customers can get 0% interest financing for up to 18 months on new system installations.</p>
+                            <ul class="list-inline">
+                                <li class="list-inline-item">
+                                    <i class="fas fa-check text-success me-1"></i>Quick approval
+                                </li>
+                                <li class="list-inline-item">
+                                    <i class="fas fa-check text-success me-1"></i>Flexible terms
+                                </li>
+                                <li class="list-inline-item">
+                                    <i class="fas fa-check text-success me-1"></i>Same-day decisions
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <a href="/financing" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calculator me-2"></i>Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Service -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="emergency-deal-card">
+                    <div class="text-center text-white">
+                        <h3 class="fw-bold mb-3">
+                            <i class="fas fa-clock text-warning me-2"></i>
+                            24/7 Emergency Service - No Extra Charge
+                        </h3>
+                        <p class="lead mb-4">Emergency HVAC service available 24/7 with no weekend or holiday surcharges</p>
+                        <a href="tel:256-885-0430" class="btn btn-light btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call Now: (256) 885-0430
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="display-6 fw-bold mb-4">Ready to Save Money?</h2>
+            <p class="lead mb-4">Don't miss out on these limited-time offers. Contact us today!</p>
+            <div class="cta-buttons">
+                <a href="/quote-request" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-robot me-2"></i>Get AI Quote
+                </a>
+                <a href="tel:256-885-0430" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.deal-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.deal-card:hover {
+    transform: translateY(-10px);
+}
+
+.deal-header {
+    background: linear-gradient(135deg, var(--hvac-primary) 0%, #0d4e3b 100%);
+}
+
+.financing-deal-card {
+    background: linear-gradient(135deg, #ffc107 0%, #ffeb3b 100%);
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.emergency-deal-card {
+    background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}
