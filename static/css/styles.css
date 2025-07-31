@@ -137,11 +137,11 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Enhanced button spacing in navbar */
 .navbar .d-flex.gap-3 .btn {
-    min-width: 160px;
+    min-width: 140px;
     text-align: center;
     white-space: nowrap;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
     font-weight: 600;
     font-family: 'Roboto', 'Open Sans', sans-serif;
     border-radius: 25px;
@@ -169,8 +169,9 @@ h1, h2, h3, h4, h5, h6 {
     .navbar .d-flex.gap-3 .btn {
         width: 100%;
         min-width: auto;
-        padding: 0.875rem 1.75rem;
-        font-size: 1.1rem;
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
     }
 
     .navbar .me-5 {
