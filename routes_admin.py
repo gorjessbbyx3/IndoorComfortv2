@@ -297,21 +297,7 @@ def export_csv(data_type):
             return jsonify({'error': 'Invalid data type'}), 400
         
         # Convert to CSV format
-        if data:
-            import io
-            import csv
-            output = io.StringIO()
-            if len(data) > 0:
-                # Write header
-                fieldnames = data[0].keys()
-                writer = csv.DictWriter(output, fieldnames=fieldnames)
-                writer.writeheader()
-                # Write data rows
-                for row in data:
-                    writer.writerow(dict(row))
-            csv_data = output.getvalue()
-        else:
-            csv_data = f"# No {data_type} data found\n"
+        csv_data = csv_service.export_to_csv(data, data_type)
         
         return jsonify({
             'success': True,
