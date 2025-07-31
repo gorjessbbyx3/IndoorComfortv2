@@ -350,13 +350,6 @@ def client_portal_dashboard():
 
 # Admin dashboard route moved to routes_admin.py blueprint
 
-# Register admin blueprint
-from routes_admin import admin_bp
-app.register_blueprint(admin_bp)
-
-# Import and register image scraper service
-from services.image_scraper_service import ImageScraperService
-
 # Image scraper routes
 @app.route('/admin/image-scraper')
 def image_scraper_dashboard():
@@ -364,7 +357,7 @@ def image_scraper_dashboard():
     try:
         scraper = ImageScraperService()
         existing_images = scraper.get_scraped_images_inventory()
-        
+
         return render_template('admin/image_scraper.html', 
                              existing_images=existing_images,
                              total_images=len(existing_images))
@@ -379,11 +372,11 @@ def scrape_images():
     try:
         data = request.get_json() or {}
         scrape_type = data.get('type', 'all')  # 'all', 'hero', 'service'
-        
+
         scraper = ImageScraperService()
-        
+
         scraped_images = []
-        
+
         if scrape_type == 'all':
             scraped_images = scraper.scrape_website_images()
         elif scrape_type == 'hero':
@@ -395,14 +388,14 @@ def scrape_images():
                 'success': False,
                 'error': 'Invalid scrape type. Use: all, hero, or service'
             }), 400
-            
+
         return jsonify({
             'success': True,
             'scraped_count': len(scraped_images),
             'images': scraped_images,
             'message': f'Successfully scraped {len(scraped_images)} images from IndoorComfortHSV.com'
         })
-        
+
     except Exception as e:
         logging.error(f"Error scraping images: {str(e)}")
         return jsonify({
@@ -416,13 +409,13 @@ def get_scraped_images():
     try:
         scraper = ImageScraperService()
         images = scraper.get_scraped_images_inventory()
-        
+
         return jsonify({
             'success': True,
             'images': images,
             'total': len(images)
         })
-        
+
     except Exception as e:
         logging.error(f"Error getting scraped images: {str(e)}")
         return jsonify({
