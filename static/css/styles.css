@@ -1,4 +1,5 @@
 /* Indoor Comfort Systems - Professional HVAC Website Styles */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --primary-color: #1a365d;
@@ -54,37 +55,43 @@ h1, h2, h3, h4, h5, h6 {
 /* Navigation - Matte medium blue */
 .navbar {
     transition: all 0.3s ease;
-    padding: 0.2rem 0;
+    padding: 0.3rem 0;
     background: rgba(68, 114, 200, 0.7) !important;
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .navbar-brand {
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.4rem;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .brand-text {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: white !important;
     line-height: 1.2;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .brand-tagline {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: rgba(255, 255, 255, 0.7) !important;
     font-weight: 500;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .navbar-nav .nav-link {
-    font-weight: 500;
+    font-weight: 600;
     color: rgba(255, 255, 255, 0.9) !important;
-    padding: 0.75rem 1rem;
+    padding: 0.875rem 1.25rem;
     transition: all 0.3s ease;
-    border-radius: 6px;
-    margin: 0 0.25rem;
+    border-radius: 8px;
+    margin: 0 0.3rem;
+    font-size: 1rem;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .navbar-nav .nav-link:hover {
@@ -107,12 +114,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .dropdown-item {
-    padding: 0.875rem 1.75rem;
+    padding: 1rem 2rem;
     font-weight: 500;
     transition: all 0.3s ease;
     border-radius: 0;
     display: flex;
     align-items: center;
+    font-size: 0.95rem;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
 .dropdown-item:hover {
@@ -128,9 +137,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Enhanced button spacing in navbar */
 .navbar .d-flex.gap-3 .btn {
-    min-width: 140px;
+    min-width: 160px;
     text-align: center;
     white-space: nowrap;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    border-radius: 25px;
 }
 
 /* Mobile responsive adjustments */
@@ -155,6 +169,8 @@ h1, h2, h3, h4, h5, h6 {
     .navbar .d-flex.gap-3 .btn {
         width: 100%;
         min-width: auto;
+        padding: 0.875rem 1.75rem;
+        font-size: 1.1rem;
     }
 
     .navbar .me-5 {
