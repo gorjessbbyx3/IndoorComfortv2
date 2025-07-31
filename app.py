@@ -2,7 +2,6 @@ import os
 import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
 from services.duckdb_service import DuckDBService
-from utils.template_helpers import register_template_helpers
 
 # Configure logging
 logging.basicConfig(
@@ -13,9 +12,6 @@ logging.basicConfig(
 # Initialize Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
-
-# Register template helpers
-register_template_helpers(app)
 
 # Initialize DuckDB service (MotherDuck cloud storage)
 db_service = DuckDBService()
@@ -156,9 +152,24 @@ def client_portal_login():
     """Client portal login page"""
     return render_template('portal/client/login.html')
 
+@app.route('/portal/set-timezone', methods=['POST'])
+def set_user_timezone():
+    """Set user timezone in session"""
+    from flask import session, jsonify
+    try:
+        data = request.get_json()
+        if data and 'timezone' in data:
+            session['user_timezone'] = data['timezone']
+            return jsonify({'status': 'success', 'timezone': data['timezone']})
+        return jsonify({'status': 'error', 'message': 'Invalid timezone data'}), 400
+    except Exception as e:
+        logging.error(f"Error setting timezone: {e}")
+        return jsonify({'status': 'error', 'message': 'Server error'}), 500
+
 @app.route('/portal/dashboard')
 def client_portal_dashboard():
     """Client portal dashboard"""
+    from flask import session
     # This would normally check for authentication
     # For demo purposes, showing sample data
     from services.enhanced_client_portal_service import EnhancedClientPortalService
@@ -169,9 +180,12 @@ def client_portal_dashboard():
     client_id = "CUST001"
     job_id = "1"
 
-    portal_data = portal_service.get_client_portal_data(client_id, job_id)
+    # Get user timezone from session or default to UTC
+    user_timezone = session.get('user_timezone', 'UTC')
 
-    return render_template('portal/client/dashboard.html', portal_data=portal_data)
+    portal_data = portal_service.get_client_portal_data(client_id, job_id, user_timezone=user_timezone)
+
+    return render_template('portal/client/dashboard.html', portal_data=portal_data, user_timezone=user_timezone)
 
 @app.route('/admin/dashboard')
 def admin_dashboard():
