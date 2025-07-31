@@ -1,154 +1,420 @@
+
 {% extends "public/base.html" %}
-{% block title %}Air Conditioning Services - Indoor Comfort HSV{% endblock %}
+{% block title %}Air Conditioning Services - Installation & Repair in Huntsville, AL{% endblock %}
+{% block description %}Professional AC installation, repair, and maintenance services in Huntsville, Alabama. Expert cooling solutions with 24/7 emergency service available.{% endblock %}
 
 {% block content %}
-<div class="container mt-5 pt-5">
-    <div class="row">
-        <div class="col-lg-8">
-            <h1 class="display-4 fw-bold mb-4">Air Conditioning Services</h1>
-            <p class="lead">Stay cool and comfortable with our professional AC installation, repair, and maintenance services throughout Huntsville and North Alabama.</p>
-        </div>
-        <div class="col-lg-4">
-            <div class="emergency-contact-card">
-                <h5><i class="fas fa-exclamation-triangle text-danger"></i> Emergency AC Repair</h5>
-                <p>System down? We're available 24/7</p>
-                <a href="tel:256-885-0430" class="btn btn-danger">Call Now: (256) 885-0430</a>
+<!-- Page Header -->
+<section class="page-header bg-gradient-primary text-white py-5" style="margin-top: 76px;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Air Conditioning Services</h1>
+                <p class="lead mb-0">Expert AC installation, repair, and maintenance to keep you cool all summer long</p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="page-header-icon">
+                    <i class="fas fa-snowflake fa-5x text-info opacity-75"></i>
+                </div>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Service Categories -->
-    <div class="row g-4 my-5">
-        {% for service in services %}
-        <div class="col-lg-4">
-            <div class="service-detail-card">
-                <h4>{{ service.name }}</h4>
-                <p>{{ service.description }}</p>
-                <ul class="service-features">
-                    {% for feature in service.features %}
-                    <li>{{ feature }}</li>
-                    {% endfor %}
-                </ul>
-                <div class="pricing-range">
-                    <strong>Price Range: {{ service.price_range }}</strong>
-                </div>
-                <div class="mt-3">
-                    <a href="/quote-request?service={{ service.name }}" class="btn btn-primary">Get Quote</a>
-                    <a href="/schedule-appointment?service={{ service.name }}" class="btn btn-outline-primary">Schedule Service</a>
-                </div>
+<!-- Emergency Banner -->
+<div class="emergency-banner bg-danger text-white py-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    AC Emergency? We're available 24/7 for immediate assistance!
+                </h5>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="tel:256-885-0430" class="btn btn-warning fw-bold">
+                    <i class="fas fa-phone me-2"></i>Call Now: (256) 885-0430
+                </a>
             </div>
         </div>
-        {% endfor %}
-    </div>
-
-    <!-- Why Choose Our AC Services -->
-    <section class="py-5 bg-light rounded">
-        <div class="container">
-            <h2 class="text-center mb-4">Why Choose Our AC Services?</h2>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="feature-item">
-                        <i class="fas fa-tools text-primary me-3"></i>
-                        <div>
-                            <h5>Expert Installation</h5>
-                            <p>Professional installation ensuring optimal performance and energy efficiency.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="feature-item">
-                        <i class="fas fa-clock text-primary me-3"></i>
-                        <div>
-                            <h5>24/7 Emergency Service</h5>
-                            <p>Round-the-clock emergency repairs when your AC fails unexpectedly.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="feature-item">
-                        <i class="fas fa-certificate text-primary me-3"></i>
-                        <div>
-                            <h5>Licensed Technicians</h5>
-                            <p>NATE-certified technicians with extensive AC repair and installation experience.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="feature-item">
-                        <i class="fas fa-shield-alt text-primary me-3"></i>
-                        <div>
-                            <h5>Warranty Protection</h5>
-                            <p>Comprehensive warranties on all installation and repair work.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <div class="text-center py-5">
-        <h2>Ready to Cool Down?</h2>
-        <p class="lead">Get professional AC service from Huntsville's trusted HVAC experts.</p>
-        <a href="/quote-request" class="btn btn-primary btn-lg me-3">Get Free Quote</a>
-        <a href="tel:256-885-0430" class="btn btn-outline-primary btn-lg">Call Now</a>
     </div>
 </div>
 
+<!-- Services Overview -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="display-5 fw-bold text-primary mb-4">Complete Air Conditioning Solutions</h2>
+                <p class="lead text-muted">
+                    From emergency repairs to new installations, our certified technicians provide 
+                    comprehensive AC services to keep you comfortable year-round.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="service-detail-card h-100">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-tools text-primary"></i>
+                        </div>
+                        <h3>AC Installation & Replacement</h3>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Professional installation of new air conditioning systems including central air, 
+                        heat pumps, and ductless mini-split systems. We'll help you choose the right 
+                        system for your home and budget.
+                    </p>
+                    <ul class="service-features">
+                        <li>Free in-home consultations and estimates</li>
+                        <li>Energy-efficient system recommendations</li>
+                        <li>Professional installation by certified technicians</li>
+                        <li>Comprehensive warranties on all equipment</li>
+                        <li>Financing options available</li>
+                    </ul>
+                    <div class="pricing-info">
+                        <span class="price-label">Starting at</span>
+                        <span class="price-amount">$2,500</span>
+                    </div>
+                    <div class="service-cta">
+                        <a href="/consultation?service=ac_installation" class="btn btn-primary me-2">Get Quote</a>
+                        <a href="tel:256-885-0430" class="btn btn-outline-primary">Call Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card h-100">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-wrench text-danger"></i>
+                        </div>
+                        <h3>AC Repair Services</h3>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Fast, reliable AC repair services for all makes and models. Our experienced 
+                        technicians can diagnose and fix most AC problems the same day.
+                    </p>
+                    <ul class="service-features">
+                        <li>24/7 emergency repair service</li>
+                        <li>Same-day service available</li>
+                        <li>Upfront, honest pricing</li>
+                        <li>All repairs backed by warranty</li>
+                        <li>Service all major brands</li>
+                    </ul>
+                    <div class="pricing-info">
+                        <span class="price-label">Service calls from</span>
+                        <span class="price-amount">$89</span>
+                    </div>
+                    <div class="service-cta">
+                        <a href="/consultation?service=ac_repair" class="btn btn-danger me-2">Schedule Repair</a>
+                        <a href="tel:256-885-0430" class="btn btn-outline-danger">Emergency Call</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card h-100">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs text-success"></i>
+                        </div>
+                        <h3>Preventive Maintenance</h3>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Regular maintenance keeps your AC running efficiently, extends its lifespan, 
+                        and prevents costly breakdowns. Join our maintenance program for priority service.
+                    </p>
+                    <ul class="service-features">
+                        <li>Comprehensive system inspection</li>
+                        <li>Filter replacement and cleaning</li>
+                        <li>Refrigerant level check</li>
+                        <li>Electrical connection testing</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                    <div class="pricing-info">
+                        <span class="price-label">Maintenance plans from</span>
+                        <span class="price-amount">$149</span>
+                    </div>
+                    <div class="service-cta">
+                        <a href="/consultation?service=maintenance" class="btn btn-success me-2">Join Program</a>
+                        <a href="tel:256-885-0430" class="btn btn-outline-success">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="service-detail-card h-100">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-leaf text-info"></i>
+                        </div>
+                        <h3>Energy Efficiency Upgrades</h3>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Improve your AC's efficiency and reduce energy costs with our upgrade services 
+                        including smart thermostats, ductwork improvements, and high-efficiency systems.
+                    </p>
+                    <ul class="service-features">
+                        <li>Smart thermostat installation</li>
+                        <li>Ductwork sealing and insulation</li>
+                        <li>High-efficiency system upgrades</li>
+                        <li>Energy audits and assessments</li>
+                        <li>Rebate assistance programs</li>
+                    </ul>
+                    <div class="pricing-info">
+                        <span class="price-label">Upgrades from</span>
+                        <span class="price-amount">$299</span>
+                    </div>
+                    <div class="service-cta">
+                        <a href="/consultation?service=energy_upgrade" class="btn btn-info me-2">Get Assessment</a>
+                        <a href="tel:256-885-0430" class="btn btn-outline-info">Call Today</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Common AC Problems -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="h3 fw-bold text-primary mb-4">Common AC Problems We Fix</h2>
+                <p class="lead text-muted">
+                    Our experienced technicians can quickly diagnose and repair these common air conditioning issues:
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-thermometer-empty text-danger"></i>
+                    </div>
+                    <h5>AC Not Cooling</h5>
+                    <p class="text-muted">System running but not producing cold air, insufficient cooling, or uneven temperatures.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-power-off text-warning"></i>
+                    </div>
+                    <h5>AC Won't Turn On</h5>
+                    <p class="text-muted">Complete system failure, electrical issues, or thermostat problems preventing startup.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-tint text-info"></i>
+                    </div>
+                    <h5>Water Leaks</h5>
+                    <p class="text-muted">Condensate drain clogs, frozen coils, or refrigerant leaks causing water damage.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-volume-up text-primary"></i>
+                    </div>
+                    <h5>Strange Noises</h5>
+                    <p class="text-muted">Grinding, squealing, or banging sounds indicating mechanical problems.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-bolt text-warning"></i>
+                    </div>
+                    <h5>High Energy Bills</h5>
+                    <p class="text-muted">Inefficient operation leading to increased electricity costs and poor performance.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-wind text-success"></i>
+                    </div>
+                    <h5>Poor Air Flow</h5>
+                    <p class="text-muted">Weak airflow from vents due to clogged filters, ductwork issues, or fan problems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="h3 fw-bold mb-3">Need AC Service? We're Here to Help!</h2>
+                <p class="lead mb-0">
+                    Don't suffer through another hot Alabama summer. Contact Indoor Comfort Systems 
+                    today for professional air conditioning services you can trust.
+                </p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <a href="/consultation" class="btn btn-warning btn-lg px-4 py-3 fw-bold mb-3 d-block">
+                    <i class="fas fa-calendar-check me-2"></i>Schedule Service
+                </a>
+                <a href="tel:256-885-0430" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold d-block">
+                    <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <style>
-.emergency-contact-card {
-    background: #fff3cd;
-    border: 1px solid #ffeaa7;
-    border-radius: 10px;
-    padding: 1.5rem;
-    text-align: center;
+.emergency-banner {
+    animation: slideDown 0.5s ease-out;
 }
 
 .service-detail-card {
     background: white;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    height: 100%;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.service-detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.service-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.service-header .service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--light-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.service-header h3 {
+    margin: 0;
+    color: var(--hvac-primary);
+    font-size: 1.5rem;
 }
 
 .service-features {
     list-style: none;
     padding: 0;
+    margin: 1.5rem 0;
 }
 
 .service-features li {
     padding: 0.5rem 0;
-    border-bottom: 1px solid #eee;
-    position: relative;
     padding-left: 1.5rem;
+    position: relative;
+    color: var(--secondary-color);
 }
 
 .service-features li:before {
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--primary-color);
-    font-weight: bold;
+    color: var(--success-color);
+    font-weight: 700;
 }
 
-.pricing-range {
-    background: #f8f9fa;
+.pricing-info {
+    background: var(--light-color);
     padding: 1rem;
-    border-radius: 5px;
+    border-radius: 8px;
     text-align: center;
-    margin: 1rem 0;
+    margin: 1.5rem 0;
 }
 
-.feature-item {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 1.5rem;
+.price-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.25rem;
 }
 
-.feature-item i {
+.price-amount {
     font-size: 1.5rem;
-    margin-top: 0.25rem;
+    font-weight: 700;
+    color: var(--hvac-primary);
+}
+
+.service-cta {
+    text-align: center;
+}
+
+.problem-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.problem-card:hover {
+    transform: translateY(-3px);
+}
+
+.problem-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--light-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+}
+
+.problem-card h5 {
+    color: var(--hvac-primary);
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .emergency-banner {
+        text-align: center;
+    }
+    
+    .emergency-banner .btn {
+        margin-top: 1rem;
+    }
+    
+    .service-detail-card {
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .service-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .service-header .service-icon {
+        margin: 0 auto 1rem;
+    }
 }
 </style>
 {% endblock %}

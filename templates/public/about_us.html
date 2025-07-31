@@ -1,49 +1,287 @@
 
 {% extends "public/base.html" %}
 
-{% block title %}About Us - Indoor Comfort HSV{% endblock %}
+{% block title %}About Indoor Comfort Systems - Professional HVAC Services in Huntsville, AL{% endblock %}
+{% block description %}Learn about Indoor Comfort Systems, your trusted HVAC professionals in Huntsville, Alabama. Licensed, insured, and committed to your comfort.{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <h1 class="text-center mb-5">About Indoor Comfort HSV</h1>
-            
-            <div class="card">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col-md-4 text-center mb-4 mb-md-0">
-                            <img src="{{ url_for('static', filename='images/annette-hales-logo.svg') }}" 
-                                 alt="Indoor Comfort HSV" class="img-fluid" style="max-width: 200px;">
+<!-- Page Header -->
+<section class="page-header bg-gradient-primary text-white py-5" style="margin-top: 76px;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">About Indoor Comfort Systems</h1>
+                <p class="lead mb-0">Your trusted HVAC professionals serving Huntsville, Alabama and surrounding areas</p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="page-header-icon">
+                    <i class="fas fa-home fa-5x text-warning opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <h2 class="h3 fw-bold text-primary mb-4">Committed to Your Comfort Since Day One</h2>
+                    <p class="lead text-muted mb-4">
+                        At Indoor Comfort Systems, we understand that your home's comfort is essential to your 
+                        quality of life. That's why we've dedicated ourselves to providing exceptional HVAC 
+                        services that keep you comfortable year-round.
+                    </p>
+                    <p class="mb-4">
+                        Our team of licensed and certified technicians brings years of experience and a 
+                        commitment to excellence to every job. Whether you need emergency repairs, routine 
+                        maintenance, or a complete system installation, we're here to help.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-certificate text-primary me-3"></i>
+                            <span><strong>Licensed & Insured</strong> - Fully licensed HVAC contractors with comprehensive insurance coverage</span>
                         </div>
-                        <div class="col-md-8">
-                            <h3>Professional HVAC Services in Huntsville</h3>
-                            <p class="lead">Your trusted partner for indoor comfort solutions.</p>
-                            
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Licensed & Insured</li>
-                                <li><i class="fas fa-check text-success me-2"></i>24/7 Emergency Service</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Experienced Technicians</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Satisfaction Guaranteed</li>
-                            </ul>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-users text-primary me-3"></i>
+                            <span><strong>Experienced Team</strong> - Certified technicians with extensive training and experience</span>
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-clock text-primary me-3"></i>
+                            <span><strong>24/7 Service</strong> - Emergency HVAC service available around the clock</span>
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-handshake text-primary me-3"></i>
+                            <span><strong>100% Satisfaction</strong> - We guarantee your complete satisfaction with our work</span>
                         </div>
                     </div>
-                    
-                    <hr class="my-4">
-                    
-                    <div class="text-center">
-                        <h4>Contact Us Today</h4>
-                        <p>Ready to improve your indoor comfort? We're here to help!</p>
-                        <a href="tel:256-885-0430" class="btn btn-primary btn-lg me-3">
-                            <i class="fas fa-phone me-2"></i>Call Now
-                        </a>
-                        <a href="/contact" class="btn btn-outline-primary btn-lg">
-                            <i class="fas fa-envelope me-2"></i>Send Message
-                        </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image text-center">
+                    <img src="{{ url_for('static', filename='images/hvac-hero-bg.jpg') }}" 
+                         alt="Professional HVAC Technician" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Overview -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="h3 fw-bold text-center text-primary mb-5">Our Comprehensive HVAC Services</h2>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="service-overview-card text-center h-100">
+                    <div class="service-icon mx-auto mb-3">
+                        <i class="fas fa-snowflake text-info"></i>
+                    </div>
+                    <h4 class="h5 fw-bold">Air Conditioning</h4>
+                    <p class="text-muted">Installation, repair, and maintenance of all AC systems including central air, heat pumps, and ductless mini-splits.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="service-overview-card text-center h-100">
+                    <div class="service-icon mx-auto mb-3">
+                        <i class="fas fa-fire text-danger"></i>
+                    </div>
+                    <h4 class="h5 fw-bold">Heating Services</h4>
+                    <p class="text-muted">Complete heating solutions including furnace installation, heat pump services, and emergency heating repairs.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="service-overview-card text-center h-100">
+                    <div class="service-icon mx-auto mb-3">
+                        <i class="fas fa-leaf text-success"></i>
+                    </div>
+                    <h4 class="h5 fw-bold">Indoor Air Quality</h4>
+                    <p class="text-muted">Air purification systems, ductwork cleaning, humidity control, and ventilation solutions for healthier indoor air.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="row bg-light rounded-3 p-5 mb-5">
+            <div class="col-12">
+                <h2 class="h3 fw-bold text-center text-primary mb-5">Why Choose Indoor Comfort Systems?</h2>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="why-choose-item">
+                    <div class="d-flex align-items-start">
+                        <div class="why-choose-icon me-3">
+                            <i class="fas fa-tools text-warning"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold">Expert Installation & Repair</h5>
+                            <p class="text-muted mb-0">Our certified technicians ensure every installation and repair is done right the first time, following industry best practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="why-choose-item">
+                    <div class="d-flex align-items-start">
+                        <div class="why-choose-icon me-3">
+                            <i class="fas fa-dollar-sign text-success"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold">Fair & Transparent Pricing</h5>
+                            <p class="text-muted mb-0">No hidden fees or surprise charges. We provide upfront, honest pricing for all our services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="why-choose-item">
+                    <div class="d-flex align-items-start">
+                        <div class="why-choose-icon me-3">
+                            <i class="fas fa-shield-alt text-info"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold">Warranty Protection</h5>
+                            <p class="text-muted mb-0">All our work comes with comprehensive warranties to protect your investment and give you peace of mind.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="why-choose-item">
+                    <div class="d-flex align-items-start">
+                        <div class="why-choose-icon me-3">
+                            <i class="fas fa-map-marker-alt text-danger"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold">Local Huntsville Experts</h5>
+                            <p class="text-muted mb-0">We know the unique climate challenges of North Alabama and provide solutions tailored to our local conditions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Areas -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="h3 fw-bold text-primary mb-4">Serving North Alabama</h2>
+                <p class="lead text-muted mb-4">
+                    We proudly serve Huntsville and the surrounding communities with reliable, 
+                    professional HVAC services you can trust.
+                </p>
+                <div class="service-areas">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Huntsville</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Madison</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Decatur</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Athens</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Albertville</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="badge bg-primary fs-6 p-2">Guntersville</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="h3 fw-bold mb-3">Ready to Experience the Indoor Comfort Difference?</h2>
+                <p class="lead mb-0">
+                    Contact us today for professional HVAC services you can trust. We're here to keep 
+                    you comfortable year-round.
+                </p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <a href="/consultation" class="btn btn-warning btn-lg px-4 py-3 fw-bold mb-3 d-block">
+                    <i class="fas fa-calendar-check me-2"></i>Schedule Service
+                </a>
+                <a href="tel:256-885-0430" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold d-block">
+                    <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    padding: 4rem 0 3rem;
+}
+
+.page-header-icon {
+    opacity: 0.8;
+}
+
+.about-content .feature-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.service-overview-card {
+    padding: 2rem 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.service-overview-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-overview-card .service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--light-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.why-choose-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--light-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+}
+
+.service-areas .badge {
+    border-radius: 25px;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        text-align: center;
+        padding: 3rem 0 2rem;
+    }
+    
+    .about-content,
+    .about-image {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+}
+</style>
 {% endblock %}

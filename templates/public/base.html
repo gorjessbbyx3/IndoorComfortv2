@@ -1,14 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Indoor Comfort Systems{% endblock %}</title>
+    <title>{% block title %}Indoor Comfort Systems - Professional HVAC Services in Huntsville, AL{% endblock %}</title>
+    <meta name="description" content="{% block description %}Professional HVAC services for heating, cooling, and indoor air quality in Huntsville, Alabama. Licensed and insured with 24/7 emergency service.{% endblock %}">
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     
@@ -16,10 +20,15 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/">
-                <i class="fas fa-snowflake me-2"></i>Indoor Comfort Systems
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='images/annette-hales-logo.png') }}" 
+                     alt="Indoor Comfort Systems" height="45" class="me-3">
+                <div>
+                    <div class="brand-text">Indoor Comfort Systems</div>
+                    <div class="brand-tagline">Licensed HVAC Professionals</div>
+                </div>
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -32,24 +41,33 @@
                         <a class="nav-link" href="/">Home</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             Services
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="/air-conditioning">Air Conditioning</a></li>
-                            <li><a class="dropdown-item" href="/heating">Heating</a></li>
-                            <li><a class="dropdown-item" href="/indoor-air-quality">Air Quality</a></li>
-                            <li><a class="dropdown-item" href="/services">All Services</a></li>
+                            <li><a class="dropdown-item" href="/heating-services">Heating Services</a></li>
+                            <li><a class="dropdown-item" href="/indoor-air-quality">Indoor Air Quality</a></li>
+                            <li><a class="dropdown-item" href="/commercial-hvac">Commercial HVAC</a></li>
+                            <li><a class="dropdown-item" href="/emergency-hvac">Emergency Service</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/consultation">Get Quote</a>
+                        <a class="nav-link" href="/testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/financing">Financing</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/consultation">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tel:256-885-0430" class="btn btn-primary ms-2">
+                            <i class="fas fa-phone me-1"></i>Call Now
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -58,15 +76,18 @@
 
     <!-- Main Content -->
     <main>
+        <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                <div class="container mt-3">
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
-                            {{ message }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    {% endfor %}
+                <div class="flash-messages" style="margin-top: 76px;">
+                    <div class="container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
                 </div>
             {% endif %}
         {% endwith %}
@@ -74,7 +95,92 @@
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Bootstrap JS -->
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/annette-hales-logo.png') }}" 
+                             alt="Indoor Comfort Systems" height="40" class="me-3">
+                        <div>
+                            <h5 class="mb-0">Indoor Comfort Systems</h5>
+                            <small class="text-white-50">Licensed HVAC Professionals</small>
+                        </div>
+                    </div>
+                    <p class="text-white-50 mb-3">
+                        Professional HVAC services for Huntsville, Alabama and surrounding areas. 
+                        Your comfort is our priority.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-google"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/air-conditioning" class="text-white-50 text-decoration-none">Air Conditioning</a></li>
+                        <li><a href="/heating-services" class="text-white-50 text-decoration-none">Heating</a></li>
+                        <li><a href="/indoor-air-quality" class="text-white-50 text-decoration-none">Air Quality</a></li>
+                        <li><a href="/commercial-hvac" class="text-white-50 text-decoration-none">Commercial</a></li>
+                        <li><a href="/emergency-hvac" class="text-white-50 text-decoration-none">Emergency</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="/testimonials" class="text-white-50 text-decoration-none">Reviews</a></li>
+                        <li><a href="/financing" class="text-white-50 text-decoration-none">Financing</a></li>
+                        <li><a href="/consultation" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="fas fa-phone text-warning me-2"></i>
+                            <a href="tel:256-885-0430" class="text-white-50 text-decoration-none">(256) 885-0430</a>
+                        </p>
+                        <p class="mb-2">
+                            <i class="fas fa-envelope text-warning me-2"></i>
+                            <a href="mailto:info@indoorcomforthsv.com" class="text-white-50 text-decoration-none">info@indoorcomforthsv.com</a>
+                        </p>
+                        <p class="mb-2">
+                            <i class="fas fa-map-marker-alt text-warning me-2"></i>
+                            <span class="text-white-50">Huntsville, Alabama & Surrounding Areas</span>
+                        </p>
+                        <p class="mb-0">
+                            <i class="fas fa-clock text-warning me-2"></i>
+                            <span class="text-white-50">24/7 Emergency Service Available</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-secondary">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">
+                        &copy; 2024 Indoor Comfort Systems. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="tel:256-885-0430" class="btn btn-warning btn-sm">
+                        <i class="fas fa-phone me-1"></i>Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/safe-init.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
