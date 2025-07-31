@@ -36,6 +36,7 @@ body {
     line-height: 1.6;
     color: rgba(108, 117, 125, 0.8);
     background-color: var(--white);
+    font-size: 18px; /* Increased base font size */
 }
 
 /* Typography */
@@ -45,6 +46,23 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.2;
     margin-bottom: 1rem;
     color: rgba(73, 80, 87, 0.85);
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 2.2rem; }
+h4 { font-size: 1.8rem; }
+h5 { font-size: 1.5rem; }
+h6 { font-size: 1.2rem; }
+
+p { 
+    font-size: 1.1rem; 
+    line-height: 1.7; 
+}
+
+.lead {
+    font-size: 1.4rem;
+    font-weight: 500;
 }
 
 .display-1, .display-2, .display-3, .display-4, .display-5 {
@@ -90,7 +108,7 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.3s ease;
     border-radius: 8px;
     margin: 0 0.3rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-family: 'Roboto', 'Open Sans', sans-serif;
 }
 
@@ -436,6 +454,13 @@ main {
 .service-card h4 {
     color: var(--hvac-primary);
     margin-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.service-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
 }
 
 .service-list {
@@ -446,10 +471,12 @@ main {
 }
 
 .service-list li {
-    padding: 0.5rem 0;
+    padding: 0.8rem 0;
     padding-left: 1.5rem;
     position: relative;
     color: rgba(108, 117, 125, 0.7);
+    font-size: 1.1rem;
+    font-weight: 500;
 }
 
 .service-list li:before {
@@ -571,14 +598,14 @@ main {
 .btn {
     font-weight: 600;
     border-radius: 12px;
-    padding: 0.875rem 2rem;
+    padding: 1rem 2.2rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid transparent;
     position: relative;
     overflow: hidden;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
