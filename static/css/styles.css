@@ -1358,3 +1358,34 @@ img {
 .service-area-card:hover::before {
     opacity: 1;
 }
+
+/* Navbar scroll effect */
+    .navbar.scrolled {
+        background: rgba(26, 54, 93, 0.7) !important;
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+/* Navbar scroll effect */
+    .navbar.scrolled {
+        background: rgba(26, 54, 93, 0.7) !important;
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+.navbar-collapse {
+            background: rgba(26, 54, 93, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 8px;
+            margin-top: 1rem;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
