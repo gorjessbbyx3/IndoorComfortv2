@@ -137,6 +137,46 @@ def indoor_air_quality():
     services = get_services()
     return render_template('public/indoor_air_quality.html', services=services)
 
+@app.route('/services/air-conditioning')
+def air_conditioning_service():
+    """Air conditioning service page"""
+    services = get_services()
+    return render_template('public/air_conditioning.html', services=services)
+
+@app.route('/services/heating')
+def heating_service():
+    """Heating service page"""
+    services = get_services()
+    return render_template('public/heating_services.html', services=services)
+
+@app.route('/services/air-quality')
+def air_quality_service():
+    """Air quality service page"""
+    services = get_services()
+    return render_template('public/indoor_air_quality.html', services=services)
+
+@app.route('/services/commercial')
+def commercial_service():
+    """Commercial HVAC service page"""
+    services = get_services()
+    return render_template('public/commercial_hvac.html', services=services)
+
+@app.route('/services/emergency')
+def emergency_service():
+    """Emergency HVAC service page"""
+    services = get_services()
+    return render_template('public/emergency_hvac.html', services=services)
+
+@app.route('/reviews')
+def reviews():
+    """Reviews page"""
+    return render_template('public/testimonials.html')
+
+@app.route('/financing')
+def financing():
+    """Financing page"""
+    return render_template('public/financing.html')
+
 @app.route('/consultation', methods=['GET', 'POST'])
 def consultation():
     """Consultation request page"""
@@ -265,6 +305,12 @@ def set_user_timezone():
     except Exception as e:
         logging.error(f"Error setting timezone: {e}")
         return jsonify({'status': 'error', 'message': 'Server error'}), 500
+
+@app.route('/quote')
+def quote_request():
+    """Quote request page"""
+    services = get_services()
+    return render_template('public/quote_request.html', services=services)
 
 @app.route('/portal/dashboard')
 def client_portal_dashboard():
