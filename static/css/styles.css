@@ -164,13 +164,36 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* Hero Section */
+/* Professional Header Section with Animated Background */
 .hero-section {
     background: linear-gradient(135deg, var(--hvac-primary) 0%, var(--hvac-secondary) 100%);
     padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
     overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/static/images/hvacgif_1753959473989.gif') center/cover;
+    opacity: 0.15;
+    z-index: 1;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(26, 54, 93, 0.8) 0%, rgba(45, 90, 138, 0.7) 100%);
+    z-index: 2;
 }
 
 .hero-background {
@@ -282,16 +305,41 @@ main {
 .service-card {
     background: white;
     padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(68, 114, 196, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hvac-accent), #ff8c42);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
 }
 
 .service-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(68, 114, 196, 0.2);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: linear-gradient(135deg, var(--hvac-accent), #ff8c42);
+    color: white;
 }
 
 .service-icon {
@@ -794,4 +842,201 @@ img {
 .service-category-card:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: var(--shadow-2xl);
+}
+
+
+/* Professional Testimonial Sections */
+.testimonial-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    position: relative;
+    border-left: 4px solid var(--hvac-accent);
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--hvac-accent);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.testimonial-stars {
+    color: #ffc107;
+    margin-bottom: 0.5rem;
+}
+
+/* Professional Trust Badges */
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 3rem 0;
+}
+
+.trust-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    min-width: 150px;
+}
+
+.trust-badge:hover {
+    transform: translateY(-3px);
+}
+
+.trust-badge i {
+    font-size: 2.5rem;
+    color: var(--hvac-accent);
+    margin-bottom: 1rem;
+}
+
+.trust-badge h6 {
+    color: var(--hvac-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.trust-badge small {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Professional CTA Sections */
+.cta-enhanced {
+    background: linear-gradient(135deg, var(--hvac-primary) 0%, var(--hvac-secondary) 50%, var(--hvac-accent) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/static/images/hvac-repair-real.jpg') center/cover;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.cta-enhanced .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Emergency Service Banner */
+.emergency-banner {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.emergency-banner i {
+    animation: flash 1.5s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Professional Statistics Display */
+.stats-display {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 4rem 0;
+    border-top: 3px solid var(--hvac-accent);
+    border-bottom: 3px solid var(--hvac-accent);
+}
+
+.stat-counter {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.stat-counter .stat-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--hvac-primary);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.stat-counter .stat-label {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Professional Service Area Map Styling */
+.service-area-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+    padding: 5rem 0;
+}
+
+.service-area-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    border: 2px solid var(--hvac-accent);
+    position: relative;
+}
+
+.service-area-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--hvac-accent), var(--hvac-primary));
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-area-card:hover::before {
+    opacity: 1;
 }

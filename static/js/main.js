@@ -97,6 +97,88 @@ function initializeProfessionalNavigation() {
             link.addEventListener('click', function() {
                 if (navbarCollapse.classList.contains('show')) {
                     navbarToggler.click();
+
+
+// Professional Counter Animation
+function animateCounters() {
+    const counters = document.querySelectorAll('.stat-number[data-target]');
+    
+    const observerOptions = {
+        threshold: 0.7,
+        rootMargin: '0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+                observer.unobserve(counter);
+            }
+        });
+    }, observerOptions);
+    
+    counters.forEach(counter => observer.observe(counter));
+}
+
+// Professional Service Card Enhancements
+function enhanceServiceCards() {
+    const serviceCards = document.querySelectorAll('.service-card');
+    
+    serviceCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+            
+            const icon = this.querySelector('.service-icon');
+            if (icon) {
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+                icon.style.background = 'linear-gradient(135deg, #ff6600, #ff8c42)';
+                icon.style.color = 'white';
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+            
+            const icon = this.querySelector('.service-icon');
+            if (icon) {
+                icon.style.transform = '';
+                icon.style.background = '';
+                icon.style.color = '';
+            }
+        });
+    });
+}
+
+// Initialize professional enhancements
+document.addEventListener('DOMContentLoaded', function() {
+    animateCounters();
+    enhanceServiceCards();
+    
+    // Add professional loading animation
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
+    
+    window.addEventListener('load', function() {
+        document.body.style.opacity = '1';
+    });
+});
+
                 }
             });
         });
