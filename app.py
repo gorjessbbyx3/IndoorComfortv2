@@ -119,6 +119,11 @@ def about():
     """About page"""
     return render_template('public/about_us.html')
 
+@app.route('/team')
+def team():
+    """Meet our team page"""
+    return render_template('public/team.html')
+
 @app.route('/services')
 def services_page():
     """Services page"""

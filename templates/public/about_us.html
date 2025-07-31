@@ -1,7 +1,7 @@
 {% extends "public/base.html" %}
 
-{% block title %}Meet Our Team - Indoor Comfort Systems{% endblock %}
-{% block description %}Meet the professional HVAC team at Indoor Comfort Systems. Licensed, experienced technicians serving Huntsville, Alabama with 25+ years of expertise.{% endblock %}
+{% block title %}About Us - Indoor Comfort Systems{% endblock %}
+{% block description %}Learn about Indoor Comfort Systems - a veteran-owned HVAC company serving Huntsville, Alabama with over 25 years of experience in heating, cooling, and indoor air quality solutions.{% endblock %}
 
 {% block content %}
 <style>
@@ -95,12 +95,12 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
-                <h1 class="display-4 fw-bold mb-3">Meet Our Team</h1>
-                <p class="lead mb-0">Professional HVAC experts dedicated to your comfort and satisfaction</p>
+                <h1 class="display-4 fw-bold mb-3">About Indoor Comfort Systems</h1>
+                <p class="lead mb-0">Your trusted HVAC partner serving Huntsville, Alabama since 1995</p>
             </div>
             <div class="col-lg-4 text-center">
                 <div class="page-header-icon">
-                    <img src="/static/images/serving-huntsville-areas.jpg" alt="Our Professional Team" 
+                    <img src="/static/images/annette-hales-new-logo.png" alt="Indoor Comfort Systems Logo" 
                          style="height: 200px; width: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
                 </div>
             </div>
@@ -108,138 +108,120 @@
     </div>
 </section>
 
-<!-- Team Section -->
+<!-- Company Story Section -->
 <section class="py-5">
     <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Our Professional Team</h2>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle mb-4">
+                    Founded in 1995, Indoor Comfort Systems has been proudly serving the Huntsville, Alabama area with exceptional HVAC services for over 25 years. What started as a four-person operation has grown into a team of over 50 dedicated professionals.
+                </p>
+                <p class="mb-4">
+                    As a veteran-owned and woman-owned business, we bring values of integrity, dedication, and service excellence to every project. Our commitment to honest pricing, quality workmanship, and customer satisfaction has earned us a 4.9-star rating and the trust of thousands of North Alabama families and businesses.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-medal text-warning fa-2x me-3"></i>
+                            <div>
+                                <h6 class="mb-1 fw-bold">Veteran-Owned</h6>
+                                <small class="text-muted">Service with honor</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-female text-primary fa-2x me-3"></i>
+                            <div>
+                                <h6 class="mb-1 fw-bold">Woman-Owned</h6>
+                                <small class="text-muted">Leading with integrity</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="/static/images/hvac-repair-real.jpg" alt="HVAC Service" 
+                     class="img-fluid rounded shadow" style="max-height: 400px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">What We Do</h2>
             <p class="section-subtitle">
-                Once a four-person operation, we've grown to a staff of over 50 employees who are eager and ready to support you. 
-                All of our technicians are EPA certified and maintain a working knowledge of all types of HVAC equipment.
+                Complete HVAC solutions for residential and commercial customers in North Alabama
             </p>
         </div>
         
         <div class="row g-4">
-            <!-- Annette Hale -->
-            <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/hvac-repair-real.jpg" alt="Annette Hale" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">Annette Hale</h3>
-                        <p class="team-title">Owner</p>
-                        <p class="team-bio">
-                            Annette founded Indoor Comfort Systems as a woman and veteran-owned business with a vision to provide 
-                            honest, reliable HVAC services to the Huntsville community. Her commitment to excellence and customer 
-                            satisfaction has made the company a trusted name in North Alabama.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-star text-success me-2"></i>Business Owner</div>
-                            <div class="credential-item"><i class="fas fa-flag text-primary me-2"></i>Veteran-Owned</div>
-                            <div class="credential-item"><i class="fas fa-handshake text-info me-2"></i>Community Active</div>
-                        </div>
-                    </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-snowflake text-primary fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">Air Conditioning</h5>
+                    <p class="text-muted">Installation, repair, and maintenance of all AC systems</p>
                 </div>
             </div>
-            
-            <!-- Joe Ackerman -->
-            <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/residential-hvac-real.jpg" alt="Joe Ackerman" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">Joe Ackerman</h3>
-                        <p class="team-title">COO</p>
-                        <p class="team-bio">
-                            As Chief Operating Officer, Joe oversees daily operations ensuring our team delivers exceptional 
-                            service. His leadership and operational expertise help maintain our high standards of quality 
-                            and customer satisfaction across all projects.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-cogs text-primary me-2"></i>Operations Leader</div>
-                            <div class="credential-item"><i class="fas fa-users text-warning me-2"></i>Team Management</div>
-                            <div class="credential-item"><i class="fas fa-chart-line text-success me-2"></i>Process Optimization</div>
-                        </div>
-                    </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-fire text-danger fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">Heating Services</h5>
+                    <p class="text-muted">Furnace and heat pump services for year-round comfort</p>
                 </div>
             </div>
-            
-            <!-- April Goode -->
-            <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/serving-huntsville-areas.jpg" alt="April Goode" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">April Goode</h3>
-                        <p class="team-title">Controller</p>
-                        <p class="team-bio">
-                            April manages our financial operations with precision and attention to detail. Her expertise 
-                            ensures transparent pricing and efficient business operations that benefit both our team and 
-                            our customers.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-calculator text-primary me-2"></i>Financial Expert</div>
-                            <div class="credential-item"><i class="fas fa-chart-pie text-warning me-2"></i>Budget Management</div>
-                            <div class="credential-item"><i class="fas fa-file-invoice text-success me-2"></i>Transparent Pricing</div>
-                        </div>
-                    </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-leaf text-success fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">Indoor Air Quality</h5>
+                    <p class="text-muted">Air purification and ventilation solutions</p>
                 </div>
             </div>
-            
-            <!-- Jerry Pennington -->
-            <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/hvac-repair-real.jpg" alt="Jerry Pennington" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">Jerry Pennington</h3>
-                        <p class="team-title">VP of Construction</p>
-                        <p class="team-bio">
-                            Jerry leads our construction and installation projects with extensive experience in HVAC systems. 
-                            His technical expertise ensures all installations meet the highest standards for performance and safety.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-hard-hat text-primary me-2"></i>Construction Leader</div>
-                            <div class="credential-item"><i class="fas fa-tools text-warning me-2"></i>Installation Expert</div>
-                            <div class="credential-item"><i class="fas fa-shield-alt text-success me-2"></i>Safety Standards</div>
-                        </div>
-                    </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-building text-info fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">Commercial HVAC</h5>
+                    <p class="text-muted">Professional solutions for businesses of all sizes</p>
                 </div>
             </div>
-            
-            <!-- David Riley -->
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">Why Choose Indoor Comfort Systems?</h2>
+            <p class="section-subtitle">
+                Experience the difference of working with Alabama's most trusted HVAC professionals
+            </p>
+        </div>
+        
+        <div class="row g-4">
             <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/residential-hvac-real.jpg" alt="David Riley" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">David Riley</h3>
-                        <p class="team-title">Sales Manager</p>
-                        <p class="team-bio">
-                            David helps customers find the perfect HVAC solutions for their homes and businesses. 
-                            His honest approach and technical knowledge ensure customers get the right system for their needs and budget.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-handshake text-primary me-2"></i>Customer Solutions</div>
-                            <div class="credential-item"><i class="fas fa-lightbulb text-warning me-2"></i>Technical Knowledge</div>
-                            <div class="credential-item"><i class="fas fa-dollar-sign text-success me-2"></i>Budget Friendly</div>
-                        </div>
-                    </div>
+                <div class="text-center p-4">
+                    <i class="fas fa-certificate text-success fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">EPA Certified Technicians</h5>
+                    <p class="text-muted">All our technicians are EPA certified and maintain working knowledge of all HVAC equipment types</p>
                 </div>
             </div>
-            
-            <!-- Sean Keohane -->
             <div class="col-lg-4">
-                <div class="team-member-card">
-                    <img src="/static/images/serving-huntsville-areas.jpg" alt="Sean Keohane" class="team-photo">
-                    <div class="team-content">
-                        <h3 class="team-name">Sean Keohane</h3>
-                        <p class="team-title">Service Manager</p>
-                        <p class="team-bio">
-                            Sean coordinates our service operations to ensure prompt, professional response to all customer needs. 
-                            His focus on customer service excellence keeps our 4.9-star rating and satisfied customers.
-                        </p>
-                        <div class="team-credentials">
-                            <div class="credential-item"><i class="fas fa-wrench text-primary me-2"></i>Service Coordination</div>
-                            <div class="credential-item"><i class="fas fa-clock text-warning me-2"></i>Quick Response</div>
-                            <div class="credential-item"><i class="fas fa-star text-success me-2"></i>4.9 Star Service</div>
-                        </div>
-                    </div>
+                <div class="text-center p-4">
+                    <i class="fas fa-clock text-warning fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">24/7 Emergency Service</h5>
+                    <p class="text-muted">Round-the-clock emergency HVAC repair services when you need them most</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="text-center p-4">
+                    <i class="fas fa-handshake text-primary fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-3">Honest, Transparent Pricing</h5>
+                    <p class="text-muted">No hidden fees or surprise charges - just fair, upfront pricing you can trust</p>
                 </div>
             </div>
         </div>
