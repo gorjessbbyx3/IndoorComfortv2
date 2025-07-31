@@ -1,11 +1,10 @@
 import json
 import os
-from openai import OpenAI
+from groq import Groq
 
-# the newest OpenAI model is "gpt-4o" which was released May 13, 2024.
-# do not change this unless explicitly requested by the user
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
-openai_client = OpenAI(api_key=OPENAI_API_KEY)
+# Using Groq for fast AI inference
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+groq_client = Groq(api_key=GROQ_API_KEY)
 
 class AILeadGenerator:
     """AI-powered lead analysis and generation for handyman business"""
@@ -32,16 +31,16 @@ class AILeadGenerator:
             7. follow_up_suggestions: Specific actions to take
             """
             
-            response = openai_client.chat.completions.create(
-                model="gpt-4o",
+            response = groq_client.chat.completions.create(
+                model="llama-3.1-70b-versatile",
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are an expert handyman business analyst. Analyze customer inquiries to help prioritize leads and improve response strategies."
+                        "content": "You are an expert handyman business analyst. Analyze customer inquiries to help prioritize leads and improve response strategies. Always respond with valid JSON."
                     },
                     {"role": "user", "content": prompt}
                 ],
-                response_format={"type": "json_object"}
+                temperature=0.1
             )
             
             content = response.choices[0].message.content
@@ -73,16 +72,16 @@ class AILeadGenerator:
             6. material_considerations: Important materials or permits needed
             """
             
-            response = openai_client.chat.completions.create(
-                model="gpt-4o",
+            response = groq_client.chat.completions.create(
+                model="llama-3.1-70b-versatile",
                 messages=[
                     {
                         "role": "system", 
-                        "content": "You are a handyman business expert who helps identify service opportunities and provide accurate project estimates."
+                        "content": "You are a handyman business expert who helps identify service opportunities and provide accurate project estimates. Always respond with valid JSON."
                     },
                     {"role": "user", "content": prompt}
                 ],
-                response_format={"type": "json_object"}
+                temperature=0.1
             )
             
             content = response.choices[0].message.content
@@ -116,16 +115,16 @@ class AILeadGenerator:
             6. strengths: Positive indicators about this lead
             """
             
-            response = openai_client.chat.completions.create(
-                model="gpt-4o",
+            response = groq_client.chat.completions.create(
+                model="llama-3.1-70b-versatile",
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are a lead qualification expert for service businesses. Help prioritize leads based on conversion potential."
+                        "content": "You are a lead qualification expert for service businesses. Help prioritize leads based on conversion potential. Always respond with valid JSON."
                     },
                     {"role": "user", "content": prompt}
                 ],
-                response_format={"type": "json_object"}
+                temperature=0.1
             )
             
             return json.loads(response.choices[0].message.content)
@@ -156,16 +155,16 @@ class AILeadGenerator:
             Return as JSON.
             """
             
-            response = openai_client.chat.completions.create(
-                model="gpt-4o",
+            response = groq_client.chat.completions.create(
+                model="llama-3.1-70b-versatile",
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are a customer communication expert for service businesses. Create engaging, personalized follow-up content."
+                        "content": "You are a customer communication expert for service businesses. Create engaging, personalized follow-up content. Always respond with valid JSON."
                     },
                     {"role": "user", "content": prompt}
                 ],
-                response_format={"type": "json_object"}
+                temperature=0.3
             )
             
             return json.loads(response.choices[0].message.content)

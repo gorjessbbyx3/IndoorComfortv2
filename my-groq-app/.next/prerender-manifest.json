@@ -1,30 +1,6 @@
 {
   "version": 4,
   "routes": {
-    "/chat": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/chat",
-      "dataRoute": "/chat.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/": {
       "experimentalBypassFor": [
         {
@@ -48,13 +24,37 @@
         "x-next-revalidated-tags",
         "x-next-revalidate-tag-token"
       ]
+    },
+    "/chat": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/chat",
+      "dataRoute": "/chat.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
     }
   },
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "bbe59e2a5cc9c682d97b70c820858e35",
-    "previewModeSigningKey": "08f17476dbc6aba9d88ad75090787266dce95057af4127004f0f622d4d47437c",
-    "previewModeEncryptionKey": "7f3f068e2e6d3ef2c670a26e306c67f24e7babb585af7b7b12f60ee26bcad1a1"
+    "previewModeId": "eb8512ac002e1b4fe3b00b1ee3bf471c",
+    "previewModeSigningKey": "741e9f8ba9c9abf7070abb9b94ee247c7db07acbd999589ab905a4828a024fe8",
+    "previewModeEncryptionKey": "080a9172f64bb68571f1d5e5d8b1add34aa46e5f8761dd2c3c2d4be90d707bb8"
   }
 }

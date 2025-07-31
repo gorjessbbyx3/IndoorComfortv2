@@ -87,6 +87,8 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 - July 31, 2025. **Next.js + Groq AI Integration**: Created complete Next.js application (my-groq-app) with TypeScript and Tailwind CSS featuring Groq AI chat functionality. Implemented dual-architecture setup with Flask backend (port 5000) for business logic and Next.js frontend (port 3000) for modern user experience. Added health check API endpoints, AI chat interface with streaming responses, and API route integration between Flask and Next.js. Configured rewrites for seamless backend communication and created comprehensive AI assistant for business intelligence queries.
 
+- July 31, 2025. **OpenAI to Groq Migration**: Completely replaced all OpenAI references with Groq throughout the entire platform. Updated services/ai_service.py to use Groq client with llama-3.1-70b-versatile model for business intelligence, lead analysis, and customer insights. Removed OpenAI dependencies and installed Groq package. Enhanced AI prompts with JSON formatting requirements for consistent responses. Both Flask backend AI service and Next.js frontend now use Groq for faster AI inference and cost-effective business intelligence.
+
 ## Previous Changelog
 
 - June 18, 2025. Initial setup
