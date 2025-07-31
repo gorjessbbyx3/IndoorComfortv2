@@ -67,17 +67,22 @@ def register_hvac_routes(app):
     @app.route('/about-us')
     def about_us():
         """About us page"""
-        return render_template('about_us.html')
+        return render_template('public/about.html')
     
     @app.route('/financing')
     def financing():
         """Financing options page"""
-        return render_template('financing.html')
+        return render_template('specials.html')
     
     @app.route('/specials')
     def specials():
         """Current specials and deals page"""
         return render_template('specials.html')
+    
+    @app.route('/quote-request')
+    def quote_request():
+        """Quote request page"""
+        return render_template('quote_request.html')
     
     @app.route('/api/service-area-check', methods=['POST'])
     def service_area_check():
