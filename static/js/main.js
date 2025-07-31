@@ -20,8 +20,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function initializeApp() {
-    console.log('Updating table with filters:', currentFilters, 'Sort:', sortConfig, 'Page:', currentPage);
-
     // Initialize mobile navigation
     initializeMobileNavigation();
 

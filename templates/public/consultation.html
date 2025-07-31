@@ -1,0 +1,124 @@
+
+{% extends "public/base.html" %}
+
+{% block title %}Schedule Consultation - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold text-primary mb-4">Schedule Your Consultation</h1>
+                    <p class="lead text-muted">
+                        Ready to improve your home's comfort? Schedule a free consultation with our HVAC experts.
+                        We'll assess your needs and provide personalized recommendations.
+                    </p>
+                </div>
+
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <form id="consultationForm" action="{{ url_for('consultation') }}" method="POST">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="service" class="form-label">Service Type *</label>
+                                    <select class="form-select" id="service" name="service" required>
+                                        <option value="">Select a service...</option>
+                                        <option value="heating">Heating Services</option>
+                                        <option value="cooling">Air Conditioning</option>
+                                        <option value="air_quality">Indoor Air Quality</option>
+                                        <option value="commercial">Commercial HVAC</option>
+                                        <option value="emergency">Emergency Service</option>
+                                        <option value="maintenance">Maintenance</option>
+                                        <option value="consultation">General Consultation</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="address" class="form-label">Service Address</label>
+                                    <input type="text" class="form-control" id="address" name="address" 
+                                           placeholder="Street address, City, State, ZIP">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="preferred_date" class="form-label">Preferred Date</label>
+                                    <input type="date" class="form-control" id="preferred_date" name="preferred_date">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="preferred_time" class="form-label">Preferred Time</label>
+                                    <select class="form-select" id="preferred_time" name="preferred_time">
+                                        <option value="">Select preferred time...</option>
+                                        <option value="morning">Morning (8 AM - 12 PM)</option>
+                                        <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                        <option value="evening">Evening (5 PM - 8 PM)</option>
+                                        <option value="flexible">Flexible</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Additional Details</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4" 
+                                              placeholder="Please describe your HVAC needs, any specific issues, or questions you have..."></textarea>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="emergency" name="emergency" value="1">
+                                        <label class="form-check-label" for="emergency">
+                                            This is an emergency situation requiring immediate attention
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-calendar-check me-2"></i>
+                                        Schedule Consultation
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact Info -->
+                <div class="alert alert-warning mt-4" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle text-warning me-3" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <strong>Emergency Service Available 24/7</strong><br>
+                            For immediate assistance, call us directly at 
+                            <a href="tel:256-885-0430" class="alert-link fw-bold">(256) 885-0430</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Areas -->
+                <div class="mt-5">
+                    <h3 class="text-center mb-4">Service Areas</h3>
+                    <div class="text-center text-muted">
+                        <p>We proudly serve Huntsville, Alabama and surrounding areas including:</p>
+                        <p>Madison • Decatur • Athens • Albertville • Guntersville • Scottsboro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

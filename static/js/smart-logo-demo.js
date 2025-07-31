@@ -271,7 +271,7 @@ class SmartLogoDemo {
     
     simulateHero() {
         this.applyTestBackground('linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.8) 100%)');
-        window.scrollTo(0, 0);
+        window.scrollTo(0, 0); 0);
         console.log('Smart Logo Demo: Simulating hero section');
     }
     
