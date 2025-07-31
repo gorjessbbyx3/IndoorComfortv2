@@ -318,6 +318,7 @@ function addQuoteItem() {
 }
 
 function removeQuoteItem(itemIndex) {
+    if (itemIndex === null || itemIndex === undefined || itemIndex === '') return; // Validate itemIndex
     const item = document.querySelector(`.quote-item[data-item="${itemIndex}"]`);
     if (item) {
         item.remove();
@@ -337,6 +338,7 @@ function updateRemoveButtons() {
 }
 
 function calculateLineTotal(itemIndex) {
+    if (itemIndex === null || itemIndex === undefined || itemIndex === '') return; // Validate itemIndex
     const quantityInput = document.querySelector(`input[name="items[${itemIndex}][quantity]"]`);
     const priceInput = document.querySelector(`input[name="items[${itemIndex}][unit_price]"]`);
     const totalInput = document.querySelector(`input[name="items[${itemIndex}][line_total]"]`);

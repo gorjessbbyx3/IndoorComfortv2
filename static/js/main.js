@@ -97,7 +97,7 @@ function initializeDashboardWidgets() {
 
     // Logo animation - disabled to prevent flashing
     const logo = document.querySelector('.navbar-brand img');
-    if (logo) {
+    if (logo && logo.parentElement) {
         // Ensure logo is always visible and stable
         logo.style.display = 'block';
         logo.style.opacity = '1';

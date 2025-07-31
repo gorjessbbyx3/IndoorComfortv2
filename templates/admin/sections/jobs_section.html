@@ -750,6 +750,7 @@ function loadKanbanBoard() {
     const statuses = ['draft', 'scheduled', 'in_progress', 'on_hold', 'completed'];
     
     statuses.forEach(status => {
+        if (!status) return; // Skip empty/invalid status
         const container = document.querySelector(`[data-status="${status}"]`);
         const statusJobs = jobsData.filter(job => job.status === status);
         
