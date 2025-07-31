@@ -95,6 +95,8 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 - July 31, 2025. **Flask App Structure Simplification**: Consolidated Flask application from complex main.py + config/app.py structure to simplified single app.py file at root level. Eliminated config directory complexity while maintaining all functionality. Updated main.py to simple import wrapper. Fixed route registration issues and confirmed all HVAC routes working correctly (/air-conditioning, /heating, /specials, /financing). Created proper SVG logo placeholder for Annette Hale's Indoor Comfort Systems branding. Flask app now runs cleanly on port 5000 with all 41 routes properly registered.
 
+- July 31, 2025. **Template Structure Simplification**: Cleaned up dual base template structure by removing redundant public layout section from templates/base.html. Now using dedicated templates/public/base.html exclusively for all public pages (customer website), while templates/base.html handles only admin and portal layouts. Removed footer completely from application per user request. All public templates confirmed to use proper base template inheritance.
+
 ## Previous Changelog
 
 - June 18, 2025. Initial setup
