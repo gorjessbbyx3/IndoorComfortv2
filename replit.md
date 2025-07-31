@@ -168,16 +168,17 @@ python app.py
 
 ### Key Application Features
 - **Customer Website**: Professional HVAC services showcase with Indoor Comfort Systems branding
-- **Service Showcase**: Air Conditioning, Heating Systems, and Indoor Air Quality services
-- **Contact System**: Consultation request form with in-memory storage (contacts list)
-- **Admin Dashboard**: Basic dashboard with contact statistics and recent submissions
+- **Service Showcase**: Air Conditioning, Heating Systems, and Indoor Air Quality services dynamically loaded from database
+- **Contact System**: Consultation request form with persistent MotherDuck/DuckDB storage
+- **Admin Dashboard**: Dashboard with real-time contact statistics and recent submissions from database
 - **Template Structure**: Organized public/admin template hierarchy
 - **Responsive Design**: Mobile-first Bootstrap 5 implementation
-- **Simple Data Storage**: In-memory Python lists for demonstration (ready for database integration)
+- **Cloud Database Storage**: MotherDuck cloud database integration with local DuckDB fallback
 
-### Current Data Models (In-Memory)
-- **contacts**: List storing consultation requests with name, email, phone, service, and message
-- **services**: Static list of HVAC services with descriptions and pricing information
+### Current Data Models (MotherDuck/DuckDB Database)
+- **contacts**: Database table storing consultation requests with auto-incrementing ID, name, email, phone, service, message, and timestamps
+- **services**: Database table with HVAC services including ID, name, description, price ranges, category, and active status
+- **Database Storage**: Uses MotherDuck cloud database when MOTHERDUCK_TOKEN is available, falls back to local DuckDB file for development
 
 ## Data Flow
 
