@@ -37,6 +37,16 @@
             color: var(--primary-color) !important;
         }
 
+        .navbar-logo {
+            max-height: 50px;
+            width: auto;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-logo:hover {
+            transform: scale(1.05);
+        }
+
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
@@ -175,8 +185,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
         <div class="container">
             <a class="navbar-brand" href="/">
-                <img src="{{ url_for('static', filename='images/annette-hales-logo-main.png') }}" alt="Annette Hale's Indoor Comfort Systems" height="40" class="me-2">
-                Indoor Comfort HSV
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Annette Hale's Indoor Comfort Systems" height="50" class="navbar-logo">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
