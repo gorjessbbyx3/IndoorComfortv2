@@ -86,8 +86,15 @@
 </head>
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
+    <!-- Promotional Banner -->
+    <div class="promotional-banner bg-primary text-white py-2 text-center fixed-top" style="font-size: 0.9rem; z-index: 1060;">
+        <div class="container">
+            <strong>$500 OFF New Systems | $25 OFF Parts | 4.9★ Google Rating</strong>
+        </div>
+    </div>
+    
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" style="position: fixed; top: 40px; width: 100%; z-index: 1050;">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="/">
                 <img src="{{ url_for('static', filename='images/annette-hales-logo.jpg') }}" 
@@ -165,7 +172,7 @@
         <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                <div class="flash-messages" style="margin-top: 100px;">
+                <div class="flash-messages" style="margin-top: 140px;">
                     <div class="container">
                         {% for category, message in messages %}
                             <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show">

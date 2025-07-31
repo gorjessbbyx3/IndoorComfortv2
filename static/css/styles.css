@@ -178,9 +178,17 @@ h1, h2, h3, h4, h5, h6 {
     padding: 80px 0;
 }
 
-/* Main content spacing to account for fixed navbar */
+/* Main content spacing to account for fixed navbar and promotional banner */
 main {
-    padding-top: 100px; /* Increased height to prevent content overlap */
+    padding-top: 140px; /* Account for both promotional banner (40px) and navbar (100px) */
+}
+
+/* Promotional banner styling */
+.promotional-banner {
+    height: 40px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
 }
 
 /* Ensure promotional header text is visible */
