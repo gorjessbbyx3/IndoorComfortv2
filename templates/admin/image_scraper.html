@@ -1,0 +1,369 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Image Manager - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-navy">
+                        <i class="fas fa-images me-2"></i>Image Manager
+                    </h1>
+                    <p class="text-muted mb-0">Manage website images and scrape from IndoorComfortHSV.com</p>
+                </div>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scraping Controls -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-download me-2"></i>Scrape Images from Original Site
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <button class="btn btn-success w-100" onclick="scrapeImages('all')">
+                                <i class="fas fa-globe me-2"></i>
+                                Scrape All Images
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-warning w-100" onclick="scrapeImages('hero')">
+                                <i class="fas fa-star me-2"></i>
+                                Hero Images Only
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-info w-100" onclick="scrapeImages('service')">
+                                <i class="fas fa-tools me-2"></i>
+                                Service Images Only
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual URL Input -->
+                    <hr class="my-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="mb-3">Add Single Image by URL</h6>
+                            <div class="input-group">
+                                <input type="url" id="imageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                                <input type="text" id="imageAlt" class="form-control" placeholder="Alt text (optional)">
+                                <button class="btn btn-primary" onclick="scrapeSingleImage()">
+                                    <i class="fas fa-plus me-2"></i>Add Image
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Display -->
+    <div id="statusAlert" class="alert alert-info d-none" role="alert">
+        <i class="fas fa-info-circle me-2"></i>
+        <span id="statusMessage">Ready to scrape images...</span>
+    </div>
+
+    <!-- Existing Images Gallery -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-folder-open me-2"></i>
+                            Scraped Images ({{ total_images }})
+                        </h5>
+                        <button class="btn btn-outline-primary btn-sm" onclick="refreshGallery()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if existing_images %}
+                        <div class="row g-3" id="imageGallery">
+                            {% for image in existing_images %}
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="position-relative">
+                                        <img src="{{ image.url_path }}" 
+                                             class="card-img-top" 
+                                             style="height: 200px; object-fit: cover;"
+                                             alt="{{ image.filename }}"
+                                             loading="lazy">
+                                        <div class="position-absolute top-0 end-0 p-2">
+                                            <span class="badge bg-dark">{{ image.size_mb }} MB</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <h6 class="card-title text-truncate" title="{{ image.filename }}">
+                                            {{ image.filename }}
+                                        </h6>
+                                        <p class="card-text small text-muted mb-2">
+                                            <i class="fas fa-clock me-1"></i>{{ image.modified }}
+                                        </p>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                    onclick="copyImagePath('{{ image.url_path }}')">
+                                                <i class="fas fa-copy me-1"></i>Copy Path
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-success"
+                                                    onclick="previewImage('{{ image.url_path }}', '{{ image.filename }}')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No Images Found</h5>
+                            <p class="text-muted">Start by scraping images from the original website or add images manually.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewTitle">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="previewImage" src="" class="img-fluid" alt="Preview">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a id="downloadBtn" href="" download="" class="btn btn-primary">
+                    <i class="fas fa-download me-2"></i>Download
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.text-navy {
+    color: #1a365d !important;
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, #1a365d 0%, #2d5a8a 100%) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1a365d 0%, #2d5a8a 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0f2847 0%, #1e4570 100%);
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
+    border: none;
+    color: white;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border: none;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ccc;
+    border-top-color: #1a365d;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+async function scrapeImages(type) {
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    
+    // Show loading state
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Scraping...';
+    btn.disabled = true;
+    
+    showStatus('info', `Starting ${type} image scraping...`);
+    
+    try {
+        const response = await fetch('/api/scrape-images', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ type: type })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showStatus('success', data.message);
+            setTimeout(() => {
+                refreshGallery();
+            }, 1000);
+        } else {
+            showStatus('error', data.error || 'Failed to scrape images');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showStatus('error', 'Network error occurred while scraping images');
+    } finally {
+        // Restore button
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+}
+
+async function scrapeSingleImage() {
+    const urlInput = document.getElementById('imageUrl');
+    const altInput = document.getElementById('imageAlt');
+    
+    const url = urlInput.value.trim();
+    const altText = altInput.value.trim();
+    
+    if (!url) {
+        showStatus('error', 'Please enter an image URL');
+        return;
+    }
+    
+    showStatus('info', 'Downloading image...');
+    
+    try {
+        const response = await fetch('/api/scrape-single-image', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                url: url,
+                alt_text: altText 
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showStatus('success', data.message);
+            urlInput.value = '';
+            altInput.value = '';
+            setTimeout(() => {
+                refreshGallery();
+            }, 1000);
+        } else {
+            showStatus('error', data.error || 'Failed to download image');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showStatus('error', 'Network error occurred while downloading image');
+    }
+}
+
+async function refreshGallery() {
+    try {
+        location.reload();
+    } catch (error) {
+        console.error('Error refreshing gallery:', error);
+        showStatus('error', 'Failed to refresh gallery');
+    }
+}
+
+function showStatus(type, message) {
+    const alertDiv = document.getElementById('statusAlert');
+    const messageSpan = document.getElementById('statusMessage');
+    
+    // Update classes
+    alertDiv.className = 'alert d-block';
+    if (type === 'success') {
+        alertDiv.classList.add('alert-success');
+    } else if (type === 'error') {
+        alertDiv.classList.add('alert-danger');
+    } else {
+        alertDiv.classList.add('alert-info');
+    }
+    
+    messageSpan.textContent = message;
+    
+    // Auto-hide after 5 seconds for success/error messages
+    if (type !== 'info') {
+        setTimeout(() => {
+            alertDiv.classList.add('d-none');
+        }, 5000);
+    }
+}
+
+function copyImagePath(path) {
+    navigator.clipboard.writeText(path).then(() => {
+        showStatus('success', 'Image path copied to clipboard!');
+    }).catch(() => {
+        showStatus('error', 'Failed to copy to clipboard');
+    });
+}
+
+function previewImage(path, filename) {
+    document.getElementById('previewImage').src = path;
+    document.getElementById('previewTitle').textContent = filename;
+    document.getElementById('downloadBtn').href = path;
+    document.getElementById('downloadBtn').download = filename;
+    
+    new bootstrap.Modal(document.getElementById('imagePreviewModal')).show();
+}
+</script>
+{% endblock %}
