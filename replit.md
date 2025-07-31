@@ -228,6 +228,8 @@ python app.py
 
 ## Recent Changes
 
+- July 31, 2025. **Minimal Navigation Design**: Removed all company branding elements from navigation menu including "Indoor Comfort" text, "HVAC Excellence" tagline, and snowflake icon for clean, minimal navigation design focused purely on menu functionality without visual distractions.
+
 - July 31, 2025. **Clean White Background Design**: Changed all section backgrounds throughout the website to clean white for a minimal, professional appearance. Updated hero section from dark gradient/overlay to pure white background, changed Professional Team section from blue (#4472C4) to white, converted Trust Badges section from light gray (bg-light) to white, updated all text colors from white to dark (#333) for proper contrast, modified hero form cards and trust badges to white backgrounds with subtle dark borders. Website now features consistent white background throughout all sections for clean, modern aesthetic.
 
 - July 31, 2025. **Complete Quote Button Removal**: Removed all "Get Quote", "Get Free Quote", "Get Commercial Quote", and "Schedule Repair" buttons from all service cards throughout the website. Homepage service cards now only display "Learn More" buttons, and individual service pages (air conditioning, heating, indoor air quality, commercial HVAC) now feature only "Call Now" buttons with phone number (256) 885-0430. This streamlines the user experience to direct phone contact rather than online quote requests.
