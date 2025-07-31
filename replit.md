@@ -19,14 +19,18 @@ The application follows a simple Flask MVC pattern with the following structure:
 ### Root Directory
 ```
 /
-├── app.py                    # Main Flask application with routes and configuration
-├── main.py                   # Application entry point - imports from app.py
+├── app.py                    # Main Flask application with ALL routes and configuration
+├── main.py                   # Application entry point - imports from app.py  
+├── gunicorn.conf.py         # Gunicorn WSGI server configuration
 ├── pyproject.toml           # Python project dependencies (Flask, DuckDB, Gunicorn)
 ├── package.json             # Node.js dependencies (Next.js, React, TypeScript)
-├── requirements.txt         # Python requirements backup
+├── package-lock.json        # Node.js dependency lock file
+├── requirements.txt         # Python requirements (comprehensive list)
 ├── replit.md               # Project documentation (this file)
 └── uv.lock                 # UV package manager lock file
 ```
+
+**Note**: All route files have been consolidated into `app.py` for simplified architecture. Previous separate route files (routes.py, routes_admin.py, routes_api.py, routes_hvac.py, etc.) have been merged into the main application file.
 
 ### Services Directory (`/services/`)
 **Comprehensive business services architecture - 26 service modules:**
@@ -109,12 +113,13 @@ utils/
 └── template_helpers.py    # Template helper functions
 ```
 
-### Node.js Integration
-- Complete Next.js application with TypeScript
-- Groq AI chat functionality
-- Tailwind CSS styling
-- React components for modern UI
-- API integration with Flask backend
+### Node.js Integration (Available but not integrated)
+- Next.js framework ready for frontend development
+- TypeScript support configured
+- Groq SDK for AI functionality
+- Tailwind CSS for modern styling
+- React components framework available
+- ESLint for code quality
 
 ## Application Workflow - Starting the Application
 
@@ -147,10 +152,10 @@ python app.py
    - Debug mode enabled for development
    - Host binding to 0.0.0.0 (accessible externally)
    - Port 5000 configuration
-3. **Routes Registration**: All routes automatically loaded
-   - Public routes: /, /about, /services, /air-conditioning, etc.
+3. **Routes Registration**: All routes defined in app.py
+   - Public routes: /, /about, /services, /air-conditioning, /heating, /indoor-air-quality, /consultation
    - Admin routes: /admin, /admin/dashboard
-   - API routes: Various service endpoints
+   - Contact route: /contact (redirects to consultation)
 4. **Services Initialization**: Background services start
 5. **Template Engine**: Jinja2 templates ready for rendering
 6. **Static Assets**: CSS, JS, images served from /static/
@@ -162,13 +167,17 @@ python app.py
 - **Secrets**: Session key from SESSION_SECRET environment variable
 
 ### Key Application Features
-- **Customer Website**: Professional HVAC services showcase
-- **Quote System**: AI-powered quote generation with Groq
-- **Admin Dashboard**: Business management interface
-- **File Management**: Comprehensive file storage and photo management
-- **AI Integration**: Groq AI for business intelligence and customer insights
+- **Customer Website**: Professional HVAC services showcase with Indoor Comfort Systems branding
+- **Service Showcase**: Air Conditioning, Heating Systems, and Indoor Air Quality services
+- **Contact System**: Consultation request form with in-memory storage (contacts list)
+- **Admin Dashboard**: Basic dashboard with contact statistics and recent submissions
+- **Template Structure**: Organized public/admin template hierarchy
 - **Responsive Design**: Mobile-first Bootstrap 5 implementation
-- **Professional Branding**: Annette Hale's Indoor Comfort Systems theme
+- **Simple Data Storage**: In-memory Python lists for demonstration (ready for database integration)
+
+### Current Data Models (In-Memory)
+- **contacts**: List storing consultation requests with name, email, phone, service, and message
+- **services**: Static list of HVAC services with descriptions and pricing information
 
 ## Data Flow
 
