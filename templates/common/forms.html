@@ -1,0 +1,31 @@
+
+<!-- Reusable form components -->
+{% macro form_input(name, label, type="text", required=false, placeholder="") %}
+<div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}{% if required %} <span class="text-danger">*</span>{% endif %}</label>
+    <input type="{{ type }}" class="form-control" id="{{ name }}" name="{{ name }}" 
+           {% if required %}required{% endif %} 
+           {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+</div>
+{% endmacro %}
+
+{% macro form_select(name, label, options, required=false) %}
+<div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}{% if required %} <span class="text-danger">*</span>{% endif %}</label>
+    <select class="form-select" id="{{ name }}" name="{{ name }}" {% if required %}required{% endif %}>
+        <option value="">Select {{ label }}</option>
+        {% for value, text in options %}
+        <option value="{{ value }}">{{ text }}</option>
+        {% endfor %}
+    </select>
+</div>
+{% endmacro %}
+
+{% macro form_textarea(name, label, rows=3, required=false, placeholder="") %}
+<div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}{% if required %} <span class="text-danger">*</span>{% endif %}</label>
+    <textarea class="form-control" id="{{ name }}" name="{{ name }}" rows="{{ rows }}" 
+              {% if required %}required{% endif %}
+              {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}></textarea>
+</div>
+{% endmacro %}
