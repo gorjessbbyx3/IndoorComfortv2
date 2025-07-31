@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server'
 
+interface FlaskHealthData {
+  message: string
+  status: string
+  contacts_count?: number
+}
+
 export async function GET() {
   try {
     // Test connection to Flask backend
@@ -11,7 +17,7 @@ export async function GET() {
     })
 
     if (flaskResponse.ok) {
-      const flaskData = await flaskResponse.json()
+      const flaskData: FlaskHealthData = await flaskResponse.json()
       return NextResponse.json({
         status: 'healthy',
         nextjs: 'running',
@@ -28,13 +34,13 @@ export async function GET() {
         message: 'Flask backend not available'
       })
     }
-  } catch (error) {
+  } catch (error: unknown) {
     return NextResponse.json({
       status: 'partial',
       nextjs: 'running',
       flask: 'error',
       groq: process.env.GROQ_API_KEY ? 'configured' : 'not configured',
-      error: 'Failed to connect to Flask backend'
+      error: error instanceof Error ? error.message : 'Failed to connect to Flask backend'
     })
   }
 }

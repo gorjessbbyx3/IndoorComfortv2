@@ -8,11 +8,15 @@ interface ChatMessage {
   timestamp: Date
 }
 
+interface GroqResponse {
+  response: string
+}
+
 export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: 'Hello! I&apos;m your AI business assistant powered by Groq. I can help you with business analysis, customer insights, and general questions about your business platform. How can I help you today?',
+      content: 'Hello! I\'m your AI business assistant powered by Groq. I can help you with business analysis, customer insights, and general questions about your business platform. How can I help you today?',
       timestamp: new Date()
     }
   ])
@@ -48,7 +52,7 @@ export default function ChatPage() {
         throw new Error('Failed to get AI response')
       }
 
-      const data = await response.json()
+      const data: GroqResponse = await response.json()
       
       const assistantMessage: ChatMessage = {
         role: 'assistant',
@@ -117,8 +121,8 @@ export default function ChatPage() {
               <div className="bg-gray-100 text-gray-900 max-w-[70%] p-3 rounded-lg">
                 <div className="flex items-center space-x-1">
                   <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.2s'}}></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.2s'} as React.CSSProperties}></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.4s'} as React.CSSProperties}></div>
                 </div>
               </div>
             </div>

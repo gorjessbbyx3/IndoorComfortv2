@@ -17,11 +17,11 @@ export default function Home() {
     // Test connection to Flask backend
     fetch('/api/flask/api/health')
       .then(res => res.json())
-      .then(data => {
+      .then((data: FlaskData) => {
         setFlaskData(data)
         setLoading(false)
       })
-      .catch(err => {
+      .catch((err: Error) => {
         console.error('Flask connection failed:', err)
         setFlaskData({
           message: 'Flask backend not available',

@@ -5,9 +5,20 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY || ''
 })
 
+interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+interface RequestBody {
+  message: string
+  history: ChatMessage[]
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const { message, history } = await request.json()
+    const { message, history }: RequestBody = await request.json()
 
     if (!process.env.GROQ_API_KEY) {
       return NextResponse.json(
@@ -31,8 +42,8 @@ export async function POST(request: NextRequest) {
 
         Keep responses professional, helpful, and concise. If asked about technical details, explain them in simple terms.`
       },
-      ...history.map((msg: any) => ({
-        role: msg.role,
+      ...history.map((msg: ChatMessage) => ({
+        role: msg.role as 'user' | 'assistant',
         content: msg.content
       })),
       {
