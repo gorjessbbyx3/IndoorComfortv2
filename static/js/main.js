@@ -20,6 +20,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function initializeApp() {
+    // Initialize professional navigation
+    initializeProfessionalNavigation();
+
     // Initialize mobile navigation
     initializeMobileNavigation();
 
@@ -36,6 +39,70 @@ function initializeApp() {
     initializeResponsiveFeatures();
 
     console.log('✅ App initialized successfully');
+}
+
+// Professional Navigation
+function initializeProfessionalNavigation() {
+    const navbar = document.querySelector('.navbar');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const currentPath = window.location.pathname;
+
+    // Navbar scroll effect
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // Set active navigation state
+    navLinks.forEach(function(link) {
+        const href = link.getAttribute('href');
+        link.classList.remove('active');
+        
+        if (href === currentPath || 
+            (href === '/' && currentPath === '/') ||
+            (href !== '/' && currentPath.startsWith(href))) {
+            link.classList.add('active');
+        }
+    });
+
+    // Smooth dropdown animations
+    const dropdownItems = document.querySelectorAll('.dropdown-item');
+    dropdownItems.forEach(function(item) {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(8px)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    });
+
+    // Mobile navigation improvements
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+    
+    if (navbarToggler && navbarCollapse) {
+        navbarToggler.addEventListener('click', function() {
+            // Add smooth animation class
+            navbarCollapse.style.transition = 'all 0.3s ease';
+        });
+
+        // Close mobile menu when clicking on a link
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            });
+        });
+    }
+
+    console.log('Professional navigation initialized');
 }
 
 // Mobile Navigation

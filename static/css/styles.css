@@ -120,25 +120,94 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
 }
 
-/* Enhanced button spacing in navbar */
-.navbar .d-flex.gap-3 .btn {
+/* Enhanced button spacing and styling in navbar */
+.navbar .d-flex .btn {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
     min-width: 140px;
     text-align: center;
     white-space: nowrap;
 }
 
-/* Mobile responsive adjustments */
+.navbar .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.navbar .btn:hover::before {
+    left: 100%;
+}
+
+.navbar .btn-outline-primary {
+    background: transparent;
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+.navbar .btn-outline-primary:hover {
+    background: #ffc107;
+    color: #1a365d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+}
+
+.navbar .btn-warning {
+    background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
+    border: none;
+    color: white;
+}
+
+.navbar .btn-warning:hover {
+    background: linear-gradient(135deg, #e55a00 0%, #cc4f00 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+}
+
+/* Mobile responsive adjustments for professional navbar */
 @media (max-width: 991px) {
+    .navbar {
+        padding: 0.5rem 0;
+    }
+
+    .navbar-nav {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-top: 1rem;
+        backdrop-filter: blur(10px);
+    }
+
     .navbar-nav .nav-item {
         margin: 0.25rem 0;
     }
 
     .navbar-nav .nav-link {
-        padding: 0.75rem 1.5rem;
-        margin: 0;
+        margin: 0.25rem 0;
+        padding: 1rem 1.5rem !important;
+        text-align: center;
         border-radius: 8px;
     }
 
+    .navbar-contact {
+        margin: 1rem 0;
+        text-align: center;
+    }
+
+    .navbar .d-flex.gap-2,
     .navbar .d-flex.gap-3 {
         flex-direction: column;
         width: 100%;
@@ -146,15 +215,37 @@ h1, h2, h3, h4, h5, h6 {
         gap: 0.75rem !important;
     }
 
-    .navbar .d-flex.gap-3 .btn {
+    .navbar .btn {
         width: 100%;
         min-width: auto;
+        margin: 0.5rem 0;
     }
 
-    .navbar .me-5 {
-        margin-bottom: 1rem !important;
-        text-align: center !important;
-        display: block !important;
+    .dropdown-menu {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+    }
+
+    .brand-text {
+        font-size: 1.1rem;
+    }
+
+    .brand-tagline {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img {
+        height: 40px;
+    }
+
+    .brand-text {
+        font-size: 1rem;
+    }
+
+    .brand-tagline {
+        font-size: 0.65rem;
     }
 }
 

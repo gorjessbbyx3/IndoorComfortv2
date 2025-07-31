@@ -76,113 +76,369 @@
         }
     }
 
-    /* Enhanced navbar styling to match hero section */
+    /* Professional navbar styling */
     .navbar {
-        background: linear-gradient(135deg, #1a5f3f 0%, #007bff 100%) !important;
+        background: linear-gradient(135deg, #1a365d 0%, #2d5a8a 50%, #007bff 100%) !important;
         backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        padding-top: 0.25rem;
-        padding-bottom: 0.25rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        padding: 0.5rem 0;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
     }
 
-    /* Update navbar text colors for better contrast on dark background */
-    .navbar-nav .nav-link {
-        color: rgba(255, 255, 255, 0.9) !important;
+    .navbar.scrolled {
+        padding: 0.25rem 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Enhanced navbar brand */
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 0;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+        transform: scale(1.02);
+    }
+
+    .navbar-brand img {
+        height: 50px;
+        width: auto;
+        margin-right: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .brand-text {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: white !important;
+        line-height: 1.2;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .brand-tagline {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8) !important;
         font-weight: 500;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* Professional navigation links */
+    .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.95) !important;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 0.75rem 1.25rem !important;
+        margin: 0 0.25rem;
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .navbar-nav .nav-link::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #ffc107, #ff6600);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
     }
 
     .navbar-nav .nav-link:hover {
+        color: #ffffff !important;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar-nav .nav-link:hover::before {
+        width: 80%;
+    }
+
+    .navbar-nav .nav-link.active {
         color: #ffc107 !important;
-        background-color: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 193, 7, 0.1);
     }
 
-    .navbar-brand .brand-text {
-        color: white !important;
+    .navbar-nav .nav-link.active::before {
+        width: 80%;
     }
 
-    .navbar-brand .brand-tagline {
+    /* Enhanced dropdown styling */
+    .dropdown-menu {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: none;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        border-radius: 12px;
+        padding: 1rem 0;
+        margin-top: 0.75rem;
+        min-width: 320px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .dropdown-item {
+        padding: 1rem 2rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        color: #2d3748;
+        text-decoration: none;
+    }
+
+    .dropdown-item:hover {
+        background: linear-gradient(135deg, #1a365d, #2d5a8a);
+        color: white;
+        transform: translateX(8px);
+        padding-left: 2.5rem;
+    }
+
+    .dropdown-item i {
+        width: 24px;
+        text-align: center;
+        margin-right: 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    /* Contact info styling */
+    .navbar-contact {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-right: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .navbar-contact:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .contact-label {
+        font-size: 0.7rem;
         color: rgba(255, 255, 255, 0.7) !important;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
     }
 
-    /* Phone number styling for dark navbar */
-    .navbar .text-primary {
+    .contact-number {
         color: #ffc107 !important;
+        font-weight: 700;
+        font-size: 1rem;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
     }
 
-    .navbar .text-muted {
-        color: rgba(255, 255, 255, 0.7) !important;
+    /* Professional button styling */
+    .navbar .btn {
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .navbar .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .navbar .btn:hover::before {
+        left: 100%;
+    }
+
+    .navbar .btn-outline-primary {
+        background: transparent;
+        border-color: #ffc107;
+        color: #ffc107;
+    }
+
+    .navbar .btn-outline-primary:hover {
+        background: #ffc107;
+        color: #1a365d;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    .navbar .btn-warning {
+        background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
+        border: none;
+        color: white;
+    }
+
+    .navbar .btn-warning:hover {
+        background: linear-gradient(135deg, #e55a00 0%, #cc4f00 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+    }
+
+    /* Mobile hamburger menu */
+    .navbar-toggler {
+        border: none;
+        padding: 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-toggler:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 991px) {
+        .navbar {
+            padding: 0.5rem 0;
+        }
+
+        .navbar-nav {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-nav .nav-link {
+            margin: 0.25rem 0;
+            padding: 1rem 1.5rem !important;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .navbar-contact {
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .navbar .btn {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .navbar-brand img {
+            height: 40px;
+        }
+
+        .brand-text {
+            font-size: 1.1rem;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+        }
     }
     </style>
 </head>
 <body>
     {% if template_type != 'admin' and template_type != 'portal' %}
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
+    <!-- Professional Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                            
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='images/annette-hales-new-logo.png') }}" 
+                     alt="Indoor Comfort Systems Logo" 
+                     onerror="this.style.display='none'">
+                <div>
+                    <div class="brand-text">Indoor Comfort Systems</div>
+                    <div class="brand-tagline">Professional HVAC Services</div>
+                </div>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item mx-2">
-                        <a class="nav-link fw-semibold px-3" href="/">Home</a>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
                     </li>
-                    <li class="nav-item mx-2">
-                        <a class="nav-link fw-semibold px-3" href="/about">About</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
                     </li>
-                    <li class="nav-item dropdown mx-2">
-                        <a class="nav-link dropdown-toggle fw-semibold px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Services
                         </a>
-                        <ul class="dropdown-menu shadow-lg border-0">
-                            <li><a class="dropdown-item py-3 px-4" href="/services/air-conditioning">
-                                <i class="fas fa-snowflake text-primary me-3"></i>Air Conditioning
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/services/air-conditioning">
+                                <i class="fas fa-snowflake text-info"></i>Air Conditioning
                             </a></li>
-                            <li><a class="dropdown-item py-3 px-4" href="/services/heating">
-                                <i class="fas fa-fire text-danger me-3"></i>Heating Services
+                            <li><a class="dropdown-item" href="/services/heating">
+                                <i class="fas fa-fire text-danger"></i>Heating Services
                             </a></li>
-                            <li><a class="dropdown-item py-3 px-4" href="/services/air-quality">
-                                <i class="fas fa-leaf text-success me-3"></i>Indoor Air Quality
+                            <li><a class="dropdown-item" href="/services/air-quality">
+                                <i class="fas fa-leaf text-success"></i>Indoor Air Quality
                             </a></li>
-                            <li><a class="dropdown-item py-3 px-4" href="/services/commercial">
-                                <i class="fas fa-building text-info me-3"></i>Commercial HVAC
+                            <li><a class="dropdown-item" href="/services/commercial">
+                                <i class="fas fa-building text-primary"></i>Commercial HVAC
                             </a></li>
-                            <li><hr class="dropdown-divider my-2"></li>
-                            <li><a class="dropdown-item py-3 px-4 text-warning" href="/services/emergency">
-                                <i class="fas fa-exclamation-triangle me-3"></i>24/7 Emergency Service
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/services/emergency">
+                                <i class="fas fa-exclamation-triangle text-warning"></i>24/7 Emergency Service
                             </a></li>
                         </ul>
                     </li>
-                    <li class="nav-item mx-2">
-                        <a class="nav-link fw-semibold px-3" href="/reviews">Reviews</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reviews">Reviews</a>
                     </li>
-                    <li class="nav-item mx-2">
-                        <a class="nav-link fw-semibold px-3" href="/financing">Financing & Specials</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/financing">Financing</a>
                     </li>
-                    <li class="nav-item mx-2">
-                        <a class="nav-link fw-semibold px-3" href="/contact">Contact</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact</a>
                     </li>
                 </ul>
 
-                <div class="d-flex align-items-center ms-4">
-                    <div class="me-5 text-end d-none d-lg-block">
-                        <div class="small text-muted mb-1">Call Now</div>
-                        <strong class="text-primary fs-6">(256) 885-0430</strong>
+                <div class="d-flex align-items-center">
+                    <div class="navbar-contact d-none d-lg-block">
+                        <div class="contact-label">Call Now</div>
+                        <div class="contact-number">(256) 885-0430</div>
                     </div>
-                    <div class="d-flex gap-3">
-                        <a href="/quote" class="btn btn-outline-primary px-4 py-2 fw-bold">
-                            <i class="fas fa-calculator me-2"></i>Get Instant Quote
+                    <div class="d-flex gap-2">
+                        <a href="/quote" class="btn btn-outline-primary">
+                            <i class="fas fa-calculator me-1"></i>Get Quote
                         </a>
-                        <a href="/portal" class="btn btn-warning px-4 py-2 fw-bold">
-                            <i class="fas fa-user me-2"></i>Client Portal
+                        <a href="/portal" class="btn btn-warning">
+                            <i class="fas fa-user me-1"></i>Portal
                         </a>
-                        <a href="/admin/" class="btn btn-warning px-4 py-2 fw-bold">
-                            <i class="fas fa-shield-alt me-2"></i>Admin Portal
+                        <a href="/admin/" class="btn btn-warning d-none d-lg-inline-block">
+                            <i class="fas fa-shield-alt me-1"></i>Admin
                         </a>
                     </div>
                 </div>
