@@ -14,10 +14,16 @@ logging.basicConfig(
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
 
+# Global variables for services
+db_service = None
+portal_service = None
+
 # Initialize services data in database if not exists
 def init_services_data():
     """Initialize services in database if not already present"""
     try:
+        if db_service is None:
+            return
         with db_service.get_connection() as conn:
             # Check if services exist
             result = conn.execute("SELECT COUNT(*) FROM services").fetchone()
@@ -73,6 +79,7 @@ def init_services():
     try:
         # Initialize PostgreSQL service
         from services.postgresql_service import init_postgresql_service
+        global db_service, portal_service
         db_service = init_postgresql_service()
         logging.info("✓ PostgreSQL service initialized")
 
@@ -81,7 +88,6 @@ def init_services():
         logging.info("✓ Upstash Vector service initialized")
 
         # Initialize Enhanced Client Portal Service
-        global portal_service
         portal_service = EnhancedClientPortalService()
         logging.info("✓ Enhanced Client Portal service initialized")
 

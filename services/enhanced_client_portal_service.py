@@ -221,67 +221,68 @@ class EnhancedClientPortalService:
         except (FileNotFoundError, json.JSONDecodeError):
             approvals = {}
 
-        # Get quote details
-        from models import HandymanStorage
-        storage = HandymanStorage()
-        quotes = storage.get_all_quotes() or []
+        try:
+            # Get quote details
+            from models import HandymanStorage
+            storage = HandymanStorage()
+            quotes = storage.get_all_quotes() or []
 
-        quote = next((q for q in quotes if q.get('id') == quote_id), None)
-        if not quote:
-            return {'success': False, 'error': 'Quote not found'}
+            quote = next((q for q in quotes if q.get('id') == quote_id), None)
+            if not quote:
+                return {'success': False, 'error': 'Quote not found'}
 
-        # Create approval record
-        approval_id = f"APP{len(approvals) + 1:04d}"
-        hawaii_now = datetime.now(self.hawaii_tz)
+            # Create approval record
+            approval_id = f"APP{len(approvals) + 1:04d}"
+            hawaii_now = datetime.now(self.hawaii_tz)
 
-        approval_record = {
-            'approval_id': approval_id,
-            'quote_id': quote_id,
-            'client_id': client_id,
-            'job_id': job_id,
-            'approval_method': approval_method,
-            'approved_at': hawaii_now.isoformat(),
-            'approved_by': quote.get('customer_name', 'Client'),
-            'quote_amount': quote.get('total_amount', 0),
-            'terms_accepted': True,
-            'ip_address': self._get_client_ip(),
-            'user_agent': 'Portal Client',
-            'status': 'approved'
-        }
+            approval_record = {
+                'approval_id': approval_id,
+                'quote_id': quote_id,
+                'client_id': client_id,
+                'job_id': job_id,
+                'approval_method': approval_method,
+                'approved_at': hawaii_now.isoformat(),
+                'approved_by': quote.get('customer_name', 'Client'),
+                'quote_amount': quote.get('total_amount', 0),
+                'terms_accepted': True,
+                'ip_address': self._get_client_ip(),
+                'user_agent': 'Portal Client',
+                'status': 'approved'
+            }
 
-        approvals[approval_id] = approval_record
+            approvals[approval_id] = approval_record
 
-        with open(self.quote_approvals_file, 'w') as f:
-            json.dump(approvals, f, indent=2)
+            with open(self.quote_approvals_file, 'w') as f:
+                json.dump(approvals, f, indent=2)
 
-        # Update quote status
-        quote['status'] = 'approved'
-        quote['approved_at'] = hawaii_now.isoformat()
-        quote['approval_id'] = approval_id
+            # Update quote status
+            quote['status'] = 'approved'
+            quote['approved_at'] = hawaii_now.isoformat()
+            quote['approval_id'] = approval_id
 
-        # Save updated quotes
-        for i, q in enumerate(quotes):
-            if q.get('id') == quote_id:
-                quotes[i] = quote
-                break
+            # Save updated quotes
+            for i, q in enumerate(quotes):
+                if q.get('id') == quote_id:
+                    quotes[i] = quote
+                    break
 
-        storage._save_quotes_to_file(quotes)
+            storage._save_quotes_to_file(quotes)
 
-        # Trigger workflow automation
-        self._trigger_quote_approval_workflow(quote, approval_record)
+            # Trigger workflow automation
+            self._trigger_quote_approval_workflow(quote, approval_record)
 
-        logging.info(f"Quote {quote_id} approved by client {client_id}")
+            logging.info(f"Quote {quote_id} approved by client {client_id}")
 
-        return {
-            'success': True,
-            'approval_id': approval_id,
-            'message': 'Quote approved successfully!',
-            'next_steps': [
-                'Your quote has been approved and SPANKKS Construction has been notified.',
-                'We will contact you within 24 hours to schedule the work.',
-                'An invoice will be generated and sent to you shortly.'
-            ]
-        }
+            return {
+                'success': True,
+                'approval_id': approval_id,
+                'message': 'Quote approved successfully!',
+                'next_steps': [
+                    'Your quote has been approved and SPANKKS Construction has been notified.',
+                    'We will contact you within 24 hours to schedule the work.',
+                    'An invoice will be generated and sent to you shortly.'
+                ]
+            }
 
         except Exception as e:
             logging.error(f"Error approving quote: {e}")
