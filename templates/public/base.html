@@ -140,8 +140,8 @@
                         <a href="/quote" class="btn btn-outline-primary px-3 py-2 fw-bold">
                             <i class="fas fa-calculator me-1"></i>Get Instant Quote
                         </a>
-                        <a href="/admin" class="btn btn-warning px-3 py-2 fw-bold">
-                            <i class="fas fa-cog me-1"></i>Admin Portal
+                        <a href="/portal" class="btn btn-warning px-3 py-2 fw-bold">
+                            <i class="fas fa-user me-1"></i>Client Portal
                         </a>
                     </div>
                 </div>
@@ -264,11 +264,11 @@
     // Enhanced button functionality for navigation
     document.addEventListener('DOMContentLoaded', function() {
         // Add click tracking and animations for CTA buttons
-        const adminButtons = document.querySelectorAll('a[href="/admin"]');
         const callButtons = document.querySelectorAll('a[href^="tel:"]');
         
-        // Admin portal button interactions
-        adminButtons.forEach(button => {
+        // Client portal button interactions
+        const clientButtons = document.querySelectorAll('a[href="/portal"]');
+        clientButtons.forEach(button => {
             button.addEventListener('click', function(e) {
                 // Add subtle animation feedback
                 this.style.transform = 'scale(0.95)';
@@ -276,8 +276,8 @@
                     this.style.transform = '';
                 }, 150);
                 
-                // Log admin portal access (can be extended for analytics)
-                console.log('Admin portal access initiated from navigation');
+                // Log client portal access (can be extended for analytics)
+                console.log('Client portal access initiated from navigation');
             });
         });
         
