@@ -20,7 +20,7 @@ def public_home():
     db_service = get_duckdb_service()
     featured_services = db_service.get_services()[:6] if db_service else []
 
-    return render_template('public/home.html', 
+    return render_template('home.html', 
                          featured_services=featured_services)
 
 @app.route('/about')
