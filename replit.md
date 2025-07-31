@@ -228,6 +228,8 @@ python app.py
 
 ## Recent Changes
 
+- July 31, 2025. **Clean White Background Design**: Changed all section backgrounds throughout the website to clean white for a minimal, professional appearance. Updated hero section from dark gradient/overlay to pure white background, changed Professional Team section from blue (#4472C4) to white, converted Trust Badges section from light gray (bg-light) to white, updated all text colors from white to dark (#333) for proper contrast, modified hero form cards and trust badges to white backgrounds with subtle dark borders. Website now features consistent white background throughout all sections for clean, modern aesthetic.
+
 - July 31, 2025. **Complete Quote Button Removal**: Removed all "Get Quote", "Get Free Quote", "Get Commercial Quote", and "Schedule Repair" buttons from all service cards throughout the website. Homepage service cards now only display "Learn More" buttons, and individual service pages (air conditioning, heating, indoor air quality, commercial HVAC) now feature only "Call Now" buttons with phone number (256) 885-0430. This streamlines the user experience to direct phone contact rather than online quote requests.
 
 - July 31, 2025. **Enhanced Card Text Visibility and Button Simplification**: Improved text visibility on service cards by making text white with bold font weights (fw-bold for headers, fw-semibold for lists) and enhanced text shadows (2px 2px 6px for headers, 2px 2px 4px for lists). Simplified card actions by removing "Get Quote" buttons from homepage cards, keeping only "Learn More" buttons that are now full-width (w-100) and larger (btn-lg). Quote functionality moved to individual service pages where comprehensive "Get Quote" and "Get Free Quote" buttons are already available.
