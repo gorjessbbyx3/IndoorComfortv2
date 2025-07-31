@@ -9,12 +9,9 @@ import uuid
 import pytz
 from utils import phone_formatter
 
-# Import fallback services and models
-# Import models
+# Import models directly
 try:
-    from models.models import HandymanStorage as ModelsHandymanStorage, Contact as ModelsContact, Job, Quote, Invoice
-    HandymanStorage = ModelsHandymanStorage
-    Contact = ModelsContact
+    from models.models import HandymanStorage, Contact, Job, Quote, Invoice
 except ImportError:
     # Create fallback classes if models not available
     class HandymanStorage:

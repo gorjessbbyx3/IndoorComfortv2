@@ -57,5 +57,24 @@ except ImportError as e:
 # DuckDB tables are created automatically by the service
 # No seeding or sample data - clean database ready for real business data
 
-# Routes will be imported in main.py to avoid circular imports
+# Import and register all routes
+try:
+    import routes
+    import routes_public
+    from routes_admin import register_admin_routes
+    register_admin_routes(app)
+
+    from routes_api import register_api_routes
+    register_api_routes(app)
+
+    from routes_hvac import register_hvac_routes
+    register_hvac_routes(app)
+
+    from routes_file_storage import register_file_storage_routes
+    register_file_storage_routes(app)
+
+    logging.info("All routes registered successfully")
+except ImportError as e:
+    logging.error(f"Route import error: {e}")
+
 logging.info("App initialization complete")

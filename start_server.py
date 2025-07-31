@@ -4,7 +4,7 @@ Simple server startup script for HVAC website
 """
 import os
 import sys
-from app import app
+from config.app import app
 
 if __name__ == '__main__':
     # Set environment variables

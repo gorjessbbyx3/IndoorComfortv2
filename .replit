@@ -13,7 +13,7 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
-runButton = "Start HVAC App (Alt Port)"
+runButton = "Start HVAC App"
 
 [[workflows.workflow]]
 name = "Run Flask App"

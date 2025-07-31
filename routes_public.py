@@ -8,7 +8,7 @@ import json
 import logging
 from datetime import datetime
 from flask import render_template, request, redirect, jsonify, url_for, flash
-from app import app
+from config.app import app
 from services.duckdb_service import get_duckdb_service
 
 logger = logging.getLogger(__name__)
