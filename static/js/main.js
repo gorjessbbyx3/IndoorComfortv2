@@ -1,5 +1,5 @@
-// Simple Template - Main JavaScript
-console.log('Simple Template Application Loaded');
+// Indoor Comfort Systems - Main JavaScript
+console.log('Indoor Comfort Systems Application Loaded');
 
 // Global variables
 let currentPage = 1;
@@ -634,8 +634,8 @@ window.spankksApp = {
     performHealthCheck: performHealthCheck
 };
 
-// Main JavaScript functionality for Simple Template
-console.log('Simple Template loaded');
+// Main JavaScript functionality for Indoor Comfort Systems
+console.log('Indoor Comfort Systems loaded');
 
 // Quick Actions functionality
 function createQuote() {

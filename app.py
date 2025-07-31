@@ -16,19 +16,19 @@ app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
 contacts = []
 services = [
     {
-        'name': 'Business Consulting',
-        'description': 'Strategic business consulting services',
-        'price': 'Starting at $200/hour'
+        'name': 'Air Conditioning',
+        'description': 'Complete AC installation, repair and maintenance',
+        'price': 'Starting at $89/service'
     },
     {
-        'name': 'Process Automation',
-        'description': 'Streamline your business processes',
+        'name': 'Heating Systems',
+        'description': 'Heating installation and repair services',
         'price': 'Custom pricing'
     },
     {
-        'name': 'Team Management',
-        'description': 'Efficient team management solutions',
-        'price': 'Starting at $150/hour'
+        'name': 'Indoor Air Quality',
+        'description': 'Improve your home air quality systems',
+        'price': 'Starting at $150/service'
     }
 ]
 
@@ -36,7 +36,7 @@ services = [
 @app.route('/')
 def home():
     """Home page"""
-    return render_template('public/home_simple.html', services=services[:3])
+    return render_template('public/air_conditioning.html', services=services[:3])
 
 @app.route('/about')
 def about():
@@ -47,6 +47,21 @@ def about():
 def services_page():
     """Services page"""
     return render_template('public/services.html', services=services)
+
+@app.route('/air-conditioning')
+def air_conditioning():
+    """Air conditioning services page"""
+    return render_template('public/air_conditioning.html', services=services)
+
+@app.route('/heating')
+def heating():
+    """Heating services page"""
+    return render_template('public/heating_services.html', services=services)
+
+@app.route('/indoor-air-quality')
+def indoor_air_quality():
+    """Indoor air quality page"""
+    return render_template('public/indoor_air_quality.html', services=services)
 
 @app.route('/consultation', methods=['GET', 'POST'])
 def consultation():
