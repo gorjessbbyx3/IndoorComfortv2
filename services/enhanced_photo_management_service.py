@@ -92,14 +92,18 @@ class EnhancedPhotoManagementService:
                     SELECT id FROM file_storage WHERE file_id = ?
                 """, (storage_result['file_id'],)).fetchone()[0]
                 
+                # Get next ID for photo documentation
+                max_photo_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM photo_documentation").fetchone()
+                next_photo_id = max_photo_id_result[0] if max_photo_id_result else 1
+                
                 # Insert photo documentation
                 conn.execute("""
                     INSERT INTO photo_documentation (
-                        photo_id, job_id, file_storage_id, photo_type, sequence_order,
+                        id, photo_id, job_id, file_storage_id, photo_type, sequence_order,
                         tags, gps_latitude, gps_longitude, device_info, uploaded_by
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
-                    photo_id, job_id, file_storage_id, photo_type, sequence_order,
+                    next_photo_id, photo_id, job_id, file_storage_id, photo_type, sequence_order,
                     json.dumps([]), photo_metadata.get('gps_latitude'), 
                     photo_metadata.get('gps_longitude'), json.dumps(photo_metadata.get('device_info', {})),
                     staff_id

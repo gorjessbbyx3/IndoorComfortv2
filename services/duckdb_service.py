@@ -66,7 +66,7 @@ class DuckDBService:
                 # File storage tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS file_storage (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id INTEGER PRIMARY KEY,
                         file_id VARCHAR(50) UNIQUE,
                         original_name VARCHAR(255),
                         stored_name VARCHAR(255),
@@ -86,7 +86,7 @@ class DuckDBService:
                 # Photo management tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS photo_documentation (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id INTEGER PRIMARY KEY,
                         photo_id VARCHAR(50) UNIQUE,
                         job_id VARCHAR(50),
                         file_storage_id INTEGER,
@@ -109,7 +109,7 @@ class DuckDBService:
                 # Document storage tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS document_storage (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id INTEGER PRIMARY KEY,
                         document_id VARCHAR(50) UNIQUE,
                         file_storage_id INTEGER,
                         document_type VARCHAR(50), -- 'invoice', 'quote', 'contract', 'permit', 'receipt'
@@ -132,7 +132,7 @@ class DuckDBService:
                 # Backup management table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS backup_history (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id INTEGER PRIMARY KEY,
                         backup_id VARCHAR(50) UNIQUE,
                         backup_type VARCHAR(20), -- 'daily', 'weekly', 'monthly', 'manual'
                         backup_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -148,7 +148,7 @@ class DuckDBService:
                 # File access log for security tracking
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS file_access_log (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id INTEGER PRIMARY KEY,
                         file_id VARCHAR(50),
                         action VARCHAR(20), -- 'upload', 'download', 'view', 'delete', 'modify'
                         user_id VARCHAR(50),

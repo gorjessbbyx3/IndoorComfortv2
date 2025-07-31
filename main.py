@@ -8,7 +8,13 @@ try:
     from routes_admin import register_admin_routes
     register_admin_routes(app)
     import routes_api  # Add API routes
+    
+    # Register enhanced file storage routes
+    from routes_file_storage import register_file_storage_routes
+    register_file_storage_routes(app)
+    
     print("All routes imported successfully")
+    print("Enhanced file storage routes registered")
 except ImportError as e:
     print(f"Route import error: {e}")
 

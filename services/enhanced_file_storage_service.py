@@ -106,13 +106,17 @@ class EnhancedFileStorageService:
             
             # Store in database
             with self.db_service.get_connection() as conn:
+                # Get next ID value
+                max_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM file_storage").fetchone()
+                next_id = max_id_result[0] if max_id_result else 1
+                
                 conn.execute("""
                     INSERT INTO file_storage (
-                        file_id, original_name, stored_name, storage_path, category,
+                        id, file_id, original_name, stored_name, storage_path, category,
                         file_hash, file_size, mime_type, job_id, uploaded_by, metadata
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
-                    file_id, file_path.name, stored_name, str(storage_location),
+                    next_id, file_id, file_path.name, stored_name, str(storage_location),
                     category, file_hash, file_size, mime_type, job_id, 
                     uploaded_by, json.dumps(metadata)
                 ))
@@ -284,13 +288,17 @@ class EnhancedFileStorageService:
             
             # Record backup in database
             with self.db_service.get_connection() as conn:
+                # Get next ID for backup history
+                max_backup_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM backup_history").fetchone()
+                next_backup_db_id = max_backup_id_result[0] if max_backup_id_result else 1
+                
                 conn.execute("""
                     INSERT INTO backup_history (
-                        backup_id, backup_type, backup_path, file_count, 
+                        id, backup_id, backup_type, backup_path, file_count, 
                         backup_size, created_by, notes
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
-                    backup_id, backup_type, str(backup_path), file_count,
+                    next_backup_db_id, backup_id, backup_type, str(backup_path), file_count,
                     backup_size, created_by, f"Automatic {backup_type} backup"
                 ))
             
@@ -460,10 +468,14 @@ class EnhancedFileStorageService:
         """Log file access for security audit"""
         try:
             with self.db_service.get_connection() as conn:
+                # Get next ID for access log
+                max_log_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM file_access_log").fetchone()
+                next_log_id = max_log_id_result[0] if max_log_id_result else 1
+                
                 conn.execute("""
-                    INSERT INTO file_access_log (file_id, action, user_id, success, notes)
-                    VALUES (?, ?, ?, ?, ?)
-                """, (file_id, action, user_id, success, notes))
+                    INSERT INTO file_access_log (id, file_id, action, user_id, success, notes)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                """, (next_log_id, file_id, action, user_id, success, notes))
                 
         except Exception as e:
             logger.error(f"Error logging file access: {e}")
