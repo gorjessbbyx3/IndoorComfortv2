@@ -17,6 +17,11 @@
 
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --heading-font: 'Inter', sans-serif;
+
+    --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%);
+    --gradient-accent: linear-gradient(45deg, #ff9933, #FF5E62);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.1);
+    --shadow-2xl: 0 25px 70px rgba(0,0,0,0.15);
 }
 
 * {
@@ -120,94 +125,25 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
 }
 
-/* Enhanced button spacing and styling in navbar */
-.navbar .d-flex .btn {
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 25px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 2px solid transparent;
-    position: relative;
-    overflow: hidden;
+/* Enhanced button spacing in navbar */
+.navbar .d-flex.gap-3 .btn {
     min-width: 140px;
     text-align: center;
     white-space: nowrap;
 }
 
-.navbar .btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.5s;
-}
-
-.navbar .btn:hover::before {
-    left: 100%;
-}
-
-.navbar .btn-outline-primary {
-    background: transparent;
-    border-color: #ffc107;
-    color: #ffc107;
-}
-
-.navbar .btn-outline-primary:hover {
-    background: #ffc107;
-    color: #1a365d;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
-}
-
-.navbar .btn-warning {
-    background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
-    border: none;
-    color: white;
-}
-
-.navbar .btn-warning:hover {
-    background: linear-gradient(135deg, #e55a00 0%, #cc4f00 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
-}
-
-/* Mobile responsive adjustments for professional navbar */
+/* Mobile responsive adjustments */
 @media (max-width: 991px) {
-    .navbar {
-        padding: 0.5rem 0;
-    }
-
-    .navbar-nav {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 12px;
-        padding: 1rem;
-        margin-top: 1rem;
-        backdrop-filter: blur(10px);
-    }
-
     .navbar-nav .nav-item {
         margin: 0.25rem 0;
     }
 
     .navbar-nav .nav-link {
-        margin: 0.25rem 0;
-        padding: 1rem 1.5rem !important;
-        text-align: center;
+        padding: 0.75rem 1.5rem;
+        margin: 0;
         border-radius: 8px;
     }
 
-    .navbar-contact {
-        margin: 1rem 0;
-        text-align: center;
-    }
-
-    .navbar .d-flex.gap-2,
     .navbar .d-flex.gap-3 {
         flex-direction: column;
         width: 100%;
@@ -215,37 +151,15 @@ h1, h2, h3, h4, h5, h6 {
         gap: 0.75rem !important;
     }
 
-    .navbar .btn {
+    .navbar .d-flex.gap-3 .btn {
         width: 100%;
         min-width: auto;
-        margin: 0.5rem 0;
     }
 
-    .dropdown-menu {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(15px);
-    }
-
-    .brand-text {
-        font-size: 1.1rem;
-    }
-
-    .brand-tagline {
-        font-size: 0.7rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .navbar-brand img {
-        height: 40px;
-    }
-
-    .brand-text {
-        font-size: 1rem;
-    }
-
-    .brand-tagline {
-        font-size: 0.65rem;
+    .navbar .me-5 {
+        margin-bottom: 1rem !important;
+        text-align: center !important;
+        display: block !important;
     }
 }
 
@@ -797,4 +711,75 @@ img {
 .progress-steps .step.active {
     color: var(--primary-color);
     font-weight: 600;
+}
+
+.deal-card {
+    background: var(--gradient-card);
+    padding: 3rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.deal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.deal-card:hover::before {
+    opacity: 1;
+}
+
+.deal-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-2xl);
+}
+
+.service-category-card {
+    background: var(--gradient-card);
+    padding: 3rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-xl);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.service-category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-category-card:hover::before {
+    opacity: 1;
+}
+
+.service-category-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-2xl);
 }
