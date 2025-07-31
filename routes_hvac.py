@@ -71,8 +71,8 @@ def register_hvac_routes(app):
 
     @app.route('/financing')
     def financing():
-        """Redirect old financing route"""
-        return render_template('financing.html')
+        """Financing and specials page"""
+        return render_template('public/financing.html')
 
     @app.route('/quote-request')
     def quote_request():
