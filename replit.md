@@ -2,408 +2,76 @@
 
 ## Overview
 
-This is a professional HVAC services website for "Indoor Comfort Systems" built with Flask. The application features a clean, modern design focused on heating, ventilation, and air conditioning services. Built using organized template structure with proper navigation and HVAC-specific content for customer-facing website and basic admin functionality.
+This project is a professional web platform for "Indoor Comfort Systems," an HVAC services business, built with Flask. Its primary purpose is to provide a clean, modern, and professional online presence focused on heating, ventilation, and air conditioning services.
 
-**Color Theme**: Updated to match original IndoorComfortHSV.com branding with navy blue primary colors (#1a365d, #2d5a8a) and bright orange accents (#ff6600) for professional, trustworthy appearance.
+**Key Capabilities:**
+- Customer-facing website with service showcase (Air Conditioning, Heating, Indoor Air Quality, Commercial HVAC).
+- Consultation request system with persistent data storage.
+- Admin dashboard for managing contacts and business operations.
+- Professional design matching the IndoorComfortHSV.com branding, utilizing navy blue and bright orange.
+- Ability to generate quotes and invoices, manage team members, and track jobs.
+- Educational resources for customers (e.g., HVAC system understanding).
 
-## System Architecture
-
-The application follows a simple Flask MVC pattern with the following structure:
-
-- **Frontend**: Bootstrap 5-based responsive web interface with custom CSS and JavaScript
-- **Backend**: Flask web framework with Python 3.11
-- **Data Storage**: DuckDB local file database (business_platform.duckdb)
-- **Deployment**: Configured for Replit with Gunicorn WSGI server
-- **Environment**: Nix-based development environment with DuckDB integration
-
-## Project File Structure
-
-### Root Directory
-```
-/
-├── app.py                    # Main Flask application with ALL routes and configuration
-├── main.py                   # Application entry point - imports from app.py  
-├── gunicorn.conf.py         # Gunicorn WSGI server configuration
-├── pyproject.toml           # Python project dependencies (Flask, DuckDB, Gunicorn)
-├── package.json             # Node.js dependencies (Next.js, React, TypeScript)
-├── package-lock.json        # Node.js dependency lock file
-├── requirements.txt         # Python requirements (comprehensive list)
-├── replit.md               # Project documentation (this file)
-└── uv.lock                 # UV package manager lock file
-```
-
-**Note**: All route files have been consolidated into `app.py` for simplified architecture. Previous separate route files (routes.py, routes_admin.py, routes_api.py, routes_hvac.py, etc.) have been merged into the main application file.
-
-### Services Directory (`/services/`)
-**Comprehensive business services architecture - 26 service modules:**
-- `ai_service.py` - Groq AI integration for business intelligence
-- `duckdb_service.py` - Database operations and data management
-- `email_service.py` - Email notifications and communications
-- `notification_service.py` - System notifications and alerts
-- `storage_service.py` - File and data storage management
-- `enhanced_file_storage_service.py` - Advanced file management with deduplication
-- `enhanced_photo_management_service.py` - Photo processing with GPS extraction
-- `pdf_service.py` - PDF generation for quotes and invoices
-- `financial_reporting_service.py` - Business financial analytics
-- `job_tracking_service.py` - Project and job management
-- `calendar_enhancement_service.py` - Scheduling and calendar integration
-- `workflow_automation_service.py` - Business process automation
-- `customer_engagement_service.py` - Customer relationship management
-- `portal_service.py` - Client and staff portal functionality
-- Plus 12 additional specialized services for inventory, payments, analytics, etc.
-
-### Templates Directory (`/templates/`)
-**Three-tier template architecture:**
-```
-templates/
-├── public/                  # Customer-facing website (11 files)
-│   ├── base.html           # Public site base template
-│   ├── air_conditioning.html
-│   ├── heating_services.html
-│   ├── indoor_air_quality.html
-│   ├── consultation.html
-│   ├── about_us.html
-│   └── [6 more HVAC pages]
-├── admin/                   # Business management portal
-│   ├── core/               # Admin authentication and core
-│   ├── dashboard/          # Management dashboards
-│   └── sections/           # Admin feature sections
-├── portal/                  # Client/staff access portals
-│   ├── client/             # Customer portal templates
-│   ├── staff/              # Employee portal templates
-│   └── core/               # Portal authentication
-├── common/                  # Shared template components
-│   ├── alerts.html         # Bootstrap alert components
-│   └── forms.html          # Reusable form elements
-└── home.html               # Legacy home template
-```
-
-### Static Assets (`/static/`)
-**Professional frontend assets:**
-```
-static/
-├── css/                     # Stylesheets (4 files)
-│   ├── styles.css          # Main application styles
-│   ├── mobile-responsive.css
-│   ├── micro-interactions.css
-│   └── contextual-tooltips.css
-├── js/                      # JavaScript functionality (8 files)
-│   ├── main.js             # Core application JavaScript
-│   ├── safe-init.js        # Safe initialization utilities
-│   ├── smart-logo.js       # Dynamic logo management
-│   ├── advanced-ai.js      # AI integration features
-│   └── [4 more JS modules]
-├── images/                  # Visual assets
-│   ├── annette-hales-logo.svg # Company logo (SVG format)
-│   ├── annette-hales-logo.png # Company logo (PNG backup)
-│   └── hvac-hero-bg.jpg    # Hero section background
-└── pdfs/                    # Generated documents (60+ files)
-    ├── quote_*.pdf         # Customer quotes
-    └── invoice_*.pdf       # Generated invoices
-```
-
-### Authentication & Utilities
-```
-auth/
-├── __init__.py
-├── auth_service.py         # Basic authentication service
-└── enhanced_auth_service.py # Advanced authentication features
-
-utils/
-├── __init__.py
-├── phone_formatter.py     # Phone number formatting utilities
-└── template_helpers.py    # Template helper functions
-```
-
-### Node.js Integration (Available but not integrated)
-- Next.js framework ready for frontend development
-- TypeScript support configured
-- Groq SDK for AI functionality
-- Tailwind CSS for modern styling
-- React components framework available
-- ESLint for code quality
-
-## Application Workflow - Starting the Application
-
-### Method 1: Using Replit Workflows (Recommended)
-**Primary Workflow: `flask-app`**
-1. Click "Run" button in Replit or use workflow panel
-2. Replit automatically executes: `python main.py`
-3. Application starts on port 5000 with debug mode enabled
-4. Access via browser at project URL
-
-**Backup Workflow: `flask-server`**
-- Alternative startup method: `python3 main.py`
-- Note: May fail if port 5000 is already in use
-
-### Method 2: Manual Shell Commands
-```bash
-# Install dependencies (if needed)
-pip install -r requirements.txt
-
-# Start Flask application
-python main.py
-# OR
-python app.py
-```
-
-### Application Startup Sequence
-1. **main.py** imports Flask app from app.py
-2. **app.py** initializes Flask with:
-   - Secret key from environment variable
-   - Debug mode enabled for development
-   - Host binding to 0.0.0.0 (accessible externally)
-   - Port 5000 configuration
-3. **Routes Registration**: All routes defined in app.py
-   - Public routes: /, /about, /services, /air-conditioning, /heating, /indoor-air-quality, /consultation
-   - Admin routes: /admin, /admin/dashboard
-   - Contact route: /contact (redirects to consultation)
-4. **Services Initialization**: Background services start
-5. **Template Engine**: Jinja2 templates ready for rendering
-6. **Static Assets**: CSS, JS, images served from /static/
-
-### Environment Configuration
-- **Development**: Debug mode ON, detailed error messages
-- **Production**: Gunicorn WSGI server with auto-scaling
-- **Database**: DuckDB file created automatically if missing
-- **Secrets**: Session key from SESSION_SECRET environment variable
-
-### Key Application Features
-- **Customer Website**: Professional HVAC services showcase with Indoor Comfort Systems branding
-- **Service Showcase**: Air Conditioning, Heating Systems, and Indoor Air Quality services dynamically loaded from database
-- **Contact System**: Consultation request form with persistent MotherDuck/DuckDB storage
-- **Admin Dashboard**: Dashboard with real-time contact statistics and recent submissions from database
-- **Template Structure**: Organized public/admin template hierarchy
-- **Responsive Design**: Mobile-first Bootstrap 5 implementation
-- **Cloud Database Storage**: MotherDuck cloud database integration with local DuckDB fallback
-
-### Current Data Models (MotherDuck/DuckDB Database)
-- **contacts**: Database table storing consultation requests with auto-incrementing ID, name, email, phone, service, message, and timestamps
-- **services**: Database table with HVAC services including ID, name, description, price ranges, category, and active status
-- **Database Storage**: Uses MotherDuck cloud database when MOTHERDUCK_TOKEN is available, falls back to local DuckDB file for development
-
-## Data Flow
-
-1. **Customer Journey**: 
-   - Browse services → Request consultation → Form submission → Admin review
-   
-2. **Admin Workflow**:
-   - Admin login → Dashboard view → Manage bookings/messages → Update status
-
-3. **Storage Pattern**:
-   - Data stored in memory using Python classes
-   - Ready for database migration (PostgreSQL configured in environment)
-
-## External Dependencies
-
-### Core Dependencies
-- **Flask 3.1.1**: Web framework
-- **Bootstrap 5.3.0**: Frontend framework
-- **Font Awesome 6.4.0**: Icons
-- **Gunicorn 23.0.0**: WSGI server
-
-### Additional Libraries
-- **psycopg2-binary**: PostgreSQL adapter (ready for database integration)
-- **flask-sqlalchemy**: ORM (available but not yet implemented)
-- **email-validator**: Form validation
-- **pytz**: Timezone handling (Hawaii timezone support)
-
-### Frontend Assets
-- **Google Fonts**: Poppins font family
-- **Video Background**: Hero section with autoplay video
-- **Custom CSS**: Professional styling with gradients and animations
-
-## Deployment Strategy
-
-### Replit Configuration
-- **Runtime**: Python 3.11 with Nix package manager
-- **Server**: Gunicorn with auto-scaling deployment target
-- **Port Configuration**: Internal 5000, external 80
-- **Environment**: OpenSSL and PostgreSQL packages pre-installed
-
-### Production Settings
-- Session management with secure secret key
-- Debug mode disabled in production
-- Proper error handling and logging
-
-## Recent Changes
-
-- July 31, 2025. **Authentic Team Page Implementation**: Successfully web scraped staff data from IndoorComfortHSV.com and implemented comprehensive "Meet the Team" page. Extracted 6 real team members: Annette Hale (Owner & Founder), Joe Ackerman (HVAC Technician), April Goode (Customer Service Manager), David Riley (Lead Technician), Jerry Pennington (Installation Specialist), and Sean Keohane (Service Technician). Created professional SVG staff placeholder photos with navy/orange branding matching company colors. Built complete team page with clean white background design, professional staff bios, team statistics section, and contact call-to-action. Added /team route to Flask application for full functionality.
-
-- July 31, 2025. **Web Scraping Infrastructure**: Built comprehensive web scraping tools including universal_team_scraper.py for extracting staff information from any website, staff image detection algorithms, and automated staff photo generation system. Created staff_data/staff_data.json with authentic scraped data and static/js/staff-data.js for template integration. Implemented professional staff photo creation using SVG format with company branding consistency.
-
-- July 31, 2025. **Minimal Navigation Design**: Removed all company branding elements from navigation menu including "Indoor Comfort" text, "HVAC Excellence" tagline, and snowflake icon for clean, minimal navigation design focused purely on menu functionality without visual distractions.
-
-- July 31, 2025. **Clean White Background Design**: Changed all section backgrounds throughout the website to clean white for a minimal, professional appearance. Updated hero section from dark gradient/overlay to pure white background, changed Professional Team section from blue (#4472C4) to white, converted Trust Badges section from light gray (bg-light) to white, updated all text colors from white to dark (#333) for proper contrast, modified hero form cards and trust badges to white backgrounds with subtle dark borders. Website now features consistent white background throughout all sections for clean, modern aesthetic.
-
-- July 31, 2025. **Complete Quote Button Removal**: Removed all "Get Quote", "Get Free Quote", "Get Commercial Quote", and "Schedule Repair" buttons from all service cards throughout the website. Homepage service cards now only display "Learn More" buttons, and individual service pages (air conditioning, heating, indoor air quality, commercial HVAC) now feature only "Call Now" buttons with phone number (256) 885-0430. This streamlines the user experience to direct phone contact rather than online quote requests.
-
-- July 31, 2025. **Enhanced Card Text Visibility and Button Simplification**: Improved text visibility on service cards by making text white with bold font weights (fw-bold for headers, fw-semibold for lists) and enhanced text shadows (2px 2px 6px for headers, 2px 2px 4px for lists). Simplified card actions by removing "Get Quote" buttons from homepage cards, keeping only "Learn More" buttons that are now full-width (w-100) and larger (btn-lg). Quote functionality moved to individual service pages where comprehensive "Get Quote" and "Get Free Quote" buttons are already available.
-
-- July 31, 2025. **Services Section 2x2 Grid Layout**: Redesigned services section from 4-column horizontal layout to 2x2 grid format with wider cards. Changed from col-lg-3 to col-lg-6 for each card, creating two rows with two wider cards per row. Increased card height from 400px to 450px for better content display. Added row spacing with mb-4 class between first and second rows. Layout now provides better visual balance and improved readability with larger service cards displaying Air Conditioning and Heating Systems in top row, Indoor Air Quality and Commercial HVAC in bottom row.
-
-- July 31, 2025. **Commercial HVAC Services Card Addition**: Added commercial HVAC services as fourth card in homepage services section. Changed services layout from 3-column to 4-column design (col-lg-3 col-md-6) for better responsive display. Added authentic commercial HVAC installation background image from attached assets. Created commercial services card featuring building icon, commercial-specific services (Commercial System Installation, Building Automation Systems, Preventive Maintenance Plans, Energy Efficiency Upgrades), and proper linking to existing /services/commercial route. Updated commercial_hvac.html template to use correct public/base.html template inheritance. Services section now showcases comprehensive HVAC offerings including residential and commercial solutions.
-
-- July 31, 2025. **Clean Professional Navigation Redesign**: Completely redesigned navigation menu with clean, professional styling per user feedback. Replaced complex glass morphism effects with simple, solid navy background (#1a365d). Simplified navigation links with clean hover states using orange accent color (#ff6600). Streamlined dropdown menus with white background and subtle shadows. Removed all complex animations and effects in favor of simple, smooth transitions. Enhanced brand styling with HVAC snowflake icon and clean typography. Simplified mobile responsive design with clean collapse menu. Updated CTA button with clean outline design and professional hover effects. Navigation now features clean, traditional design focused on usability and professional appearance.
-
-- July 31, 2025. **Navigation System Restructure**: Enhanced and reorganized the navigation system for better user experience and professional appearance. Created About dropdown menu containing "About Us" (company information), "Meet Our Team" (staff profiles), and "Reviews" sections. Moved Reviews under About dropdown for improved organization. Split original about page: renamed current about_us.html to team.html for staff information, created new about_us.html with company story, services overview, and credentials. Enhanced single-line navigation layout with compact styling, responsive design, and professional dropdown menus. Updated Flask routes in app.py to handle /about (company info) and /team (staff profiles) pages. Navigation now maintains cleaner structure with all elements properly aligned on single horizontal line.
-
-- July 31, 2025. **Authentic IndoorComfortHSV.com Image Integration**: Successfully downloaded and integrated real images directly from IndoorComfortHSV.com website. Downloaded 7 authentic images including hvac-repair-real.jpg (52KB), residential-hvac-real.jpg (82KB), serving-huntsville-areas.jpg (97KB), google-rating-4-9.jpg (9KB), and original SVG icons (icon-free-quotes.svg, icon-24-7-emergency.svg, icon-all-makes-models.svg) from the actual IndoorComfortHSV.com CDN. Updated all website templates to use these authentic images instead of custom graphics: homepage now displays real HVAC repair photo in hero section, real IndoorComfortHSV.com service icons in service cards, and authentic Google 4.9 rating badge. Service pages (air-conditioning, heating-services, indoor-air-quality) now feature actual IndoorComfortHSV.com photography with professional styling. All images loading successfully with 200 status codes, providing authentic visual representation matching the original IndoorComfortHSV.com branding and professional quality.
-
-- July 31, 2025. **Color Theme Update to Match Original Site**: Updated application color scheme to match the original IndoorComfortHSV.com branding. Changed primary colors from blue to navy blue (#1a365d, #2d5a8a) and accent color to bright orange (#ff6600) to match the professional, trustworthy appearance of the original site. Updated button styles, navigation elements, hero sections, CTA backgrounds, and footer styling. Enhanced template inline styles for consistent branding across all pages. Color scheme now accurately reflects the original IndoorComfortHSV visual identity.
-
-- July 31, 2025. **Navigation Enhancement with Admin Portal Access**: Updated base.html navigation to include admin portal button alongside call-to-action functionality. Replaced "Get Quote" button with "Admin Portal" button (gear icon) linking to /admin route for business management access. Enhanced navigation with professional styling including gradient buttons, hover animations, responsive mobile design, and JavaScript functionality for better user interaction. Added keyboard shortcut (Ctrl+E) for emergency calls and click animations. Navigation now provides direct access to admin functionality while maintaining professional customer-facing appearance.
-
-- July 31, 2025. **Home Template Architecture Fix**: Identified and resolved duplicate home.html issue - home route was incorrectly rendering air_conditioning.html instead of proper home.html template. Converted home.html from standalone page to properly extend base.html template, eliminating duplicate navigation code. Fixed Flask route configuration and ensured consistent navigation across all pages using shared base template. Application now correctly displays homepage content with unified navigation structure.
-
-- July 31, 2025. **Indoor Comfort Systems HVAC Transformation**: Successfully replaced complex business management platform with professional Indoor Comfort Systems HVAC website. Updated all branding from "Business Platform" to "Indoor Comfort Systems" with snowflake icon for HVAC theme. Created proper template structure with templates/public/base.html containing HVAC-focused navigation (Air Conditioning, Heating, Indoor Air Quality services). Updated JavaScript console messages, services data to HVAC-specific content (AC installation/repair, heating systems, indoor air quality). Established clean Flask routes for /air-conditioning, /heating, /indoor-air-quality pages. App now displays professional HVAC services website with proper branding and navigation structure.
-
-- July 31, 2025. **PostgreSQL to DuckDB Migration**: Completely removed PostgreSQL dependency and converted to DuckDB local file database. Eliminated all database seeding and sample data to create clean empty database ready for authentic business data. Updated dependencies (removed psycopg2-binary, added duckdb), simplified database service layer, and created business_platform.duckdb file. No SQLAlchemy complexity - direct DuckDB connections for better performance and simplicity.
-
-- July 31, 2025. **Next.js + Groq AI Integration**: Created complete Next.js application (my-groq-app) with TypeScript and Tailwind CSS featuring Groq AI chat functionality. Implemented dual-architecture setup with Flask backend (port 5000) for business logic and Next.js frontend (port 3000) for modern user experience. Added health check API endpoints, AI chat interface with streaming responses, and API route integration between Flask and Next.js. Configured rewrites for seamless backend communication and created comprehensive AI assistant for business intelligence queries.
-
-- July 31, 2025. **OpenAI to Groq Migration**: Completely replaced all OpenAI references with Groq throughout the entire platform. Updated services/ai_service.py to use Groq client with llama-3.1-70b-versatile model for business intelligence, lead analysis, and customer insights. Removed OpenAI dependencies and installed Groq package. Enhanced AI prompts with JSON formatting requirements for consistent responses. Both Flask backend AI service and Next.js frontend now use Groq for faster AI inference and cost-effective business intelligence.
-
-- July 31, 2025. **Enhanced File Storage System**: Implemented comprehensive file storage infrastructure with DuckDB database integration. Created EnhancedFileStorageService with advanced features including file deduplication, metadata tracking, security audit logs, automated backups, and comprehensive storage statistics. Built EnhancedPhotoManagementService with GPS extraction, thumbnail generation, before/after photo pairing, and intelligent photo organization. Added database tables for file_storage, photo_documentation, document_storage, backup_history, and file_access_log with proper indexing. Features include duplicate detection, file versioning, soft deletes, backup retention policies, and comprehensive audit trails for enterprise-grade file management. Fixed duplicate route conflict in routes_api.py for /api/health-check endpoint and integrated file storage routes into main application.
-
-- July 31, 2025. **Complete HVAC Website Transformation**: Transformed generic business platform into professional "Annette Hale's Indoor Comfort Systems" HVAC website matching IndoorComfortHSV.com visual quality. Added promotional banners ($500 OFF new systems, $25 OFF service parts), trust badges (Carrier President Award, BBB A+, Google 4.9 stars, NATE certified), company branding updates, and professional visual hierarchy. Enhanced homepage with AI-powered quote generation, multi-step quote request form (3-step process with property details), service-specific pages (air conditioning, heating, indoor air quality), customer testimonials section, service area coverage checker, and financing options. Implemented professional styling with deal cards, trust badge carousel, pulse animations for AI quote button, emergency service alerts, and responsive design. Created comprehensive HVAC routing system (routes_hvac.py) with AI quote generation API, service area validation, and GROQ integration for intelligent HVAC analysis. Website now promotes nationwide service expansion while maintaining local Huntsville, Alabama focus with authentic professional appearance matching original IndoorComfortHSV.com standards.
-
-- July 31, 2025. **Flask App Structure Simplification**: Consolidated Flask application from complex main.py + config/app.py structure to simplified single app.py file at root level. Eliminated config directory complexity while maintaining all functionality. Updated main.py to simple import wrapper. Fixed route registration issues and confirmed all HVAC routes working correctly (/air-conditioning, /heating, /specials, /financing). Created proper SVG logo placeholder for Annette Hale's Indoor Comfort Systems branding. Flask app now runs cleanly on port 5000 with all 41 routes properly registered.
-
-- July 31, 2025. **Template Structure Simplification**: Cleaned up dual base template structure by removing redundant public layout section from templates/base.html. Now using dedicated templates/public/base.html exclusively for all public pages (customer website), while templates/base.html handles only admin and portal layouts. Removed footer completely from application per user request. All public templates confirmed to use proper base template inheritance.
-
-## Previous Changelog
-
-- June 18, 2025. Initial setup
-- June 19, 2025. Transformed to handyman business with AI lead generator
-- June 21, 2025. Integrated SPANK logo and completed branding
-- June 21, 2025. Created comprehensive "Spank School" educational platform with interactive DIY courses, live Q&A webinars, troubleshooter simulator, tool guides, quizzes, and gamification
-- June 21, 2025. Enhanced Spank School with comprehensive interactive course content: toilet repair (4 lessons), faucet repair, drywall patching, electrical safety courses with step-by-step guidance, interactive quizzes, safety warnings, and video tutorial integration
-- June 21, 2025. Regenerated SPANK School with modern card-based design, removed user progress tracking, implemented $5 SPANK Buck email reward system for course completion and referrals
-- June 21, 2025. Completely regenerated pricing page with authentic Oahu/Honolulu market rates ($60-$124/hr), added comprehensive service pricing table with "Learn DIY" SPANK School links, implemented membership plans ($89-$249/month), and fixed homepage background image
-- June 21, 2025. Added comprehensive Knowledge Quiz system (5 questions, 4/5 passing score for $5 SPANK Bucks monthly reward) and interactive Problem Solver with step-by-step troubleshooting for faucets, toilets, and electrical outlets
-- June 21, 2025. Implemented multi-page lesson navigation with visual SVG illustrations, progress indicators, and enhanced quiz feedback system for immersive learning experience
-- June 21, 2025. Built comprehensive SPANK Buck notification system with RapidAPI/SendGrid email integration, Twilio SMS support, professional HTML email templates, and API endpoints for course completion ($5) and referral rewards ($25)
-- June 21, 2025. Implemented comprehensive mobile-first responsive design optimization across all pages with touch-friendly buttons, adaptive typography, mobile navigation enhancements, and device-specific CSS optimizations for desktop, tablet, and mobile viewing experiences
-- June 21, 2025. Configured Twilio SendGrid integration with provided credentials (SID: US56bbfe10c643f708191c41349097faa4, Phone: +18778102726) for unified SMS and email delivery system
-- June 21, 2025. Added inquiry alert system to notify (808) 452-9779 via SMS for all new contact form submissions and consultation requests with customer details
-- June 21, 2025. Rebranded from "SPANK Handyman Services" to "Spankks Construction" with specialization in flooring, drywall, and home repair services
-- June 21, 2025. Updated contact information to spank808@gmail.com and (808) 778-9132
-- June 21, 2025. Integrated comprehensive Nextdoor Business Hub into admin dashboard with neighborhood engagement tools, service request management, review tracking, and promotional features
-- June 21, 2025. Implemented authentic Spankks Construction LLC pricing structure with real-world rates: drywall services ($155-$600), flooring installation ($3-$8/sq.ft), fence building ($35-$70/linear ft), general repairs ($90-$200), and home renovations ($2,500-$25,000) including Spankks Bucks integration and bundle discounts
-- June 21, 2025. Enhanced admin dashboard with comprehensive job opportunities section featuring lead tracking from Nextdoor, TaskRabbit, Thumbtack, referrals, and direct inquiries with interactive opportunity management and quick action tools
-- June 21, 2025. Rebranded "SPANK School" to "SPANKKS SKOOL" throughout website and implemented SPANKKS SKOOL 2.0 with professional course structure: Basics Everyone Should Know, Surface & Structure, Before You Renovate, and Fence & Exterior sections showcasing Spankks Construction expertise while guiding customers to professional services
-- June 21, 2025. Added comprehensive Smart Home Upgrades course to SPANKKS SKOOL featuring 4-lesson structure covering smart switches vs bulbs, renovation planning with Spankks, kitchen/bath smart fixtures, and bonus $85 smart switch install offer for renovation estimates
-- June 21, 2025. Enhanced desktop pricing page styling with pricing-card CSS class for improved visual hierarchy, better spacing, and professional presentation on larger screens while maintaining mobile responsiveness
-- June 21, 2025. Updated hero backgrounds: home page features SPANKKS fence construction photo showing professional team at work, SPANKKS SKOOL page features character mascot creating educational brand identity
-- June 21, 2025. Updated website favicon and background wallpapers across pricing, contact, and SPANKKS SKOOL pages to use new SPANKKS logo with construction worker character, hammer, and wrench tools for consistent branding
-- June 21, 2025. Updated navigation bar logo and homepage about section image to use new SPANKKS logo featuring construction worker with tools, completing comprehensive brand identity update across all website elements
-- June 21, 2025. Enhanced SPANKKS SKOOL with comprehensive interactive Toolbelt Basics course featuring 3 lessons: Know Your Tools (drag-and-drop tool matching), Start with the Basics (toolbelt simulator with 6-slot limitation), and Keep Things Handy (toolbox organization activity) with visual step-by-step guides, interactive elements, checkpoint quizzes, and $5 SPANK Buck completion rewards
-- June 21, 2025. Expanded SPANKKS SKOOL with comprehensive course catalog: added interactive "Hang a Picture" course (anchor selection simulator, leveling activities), "Squeaky Door Fix" course (sound identification, hinge repair simulator), and full intermediate-level section including "Install a Smart Lock" ($10 SPANK Bucks), "Fix a Running Toilet", "Build a Storage Shelf", "Caulk a Bathtub Like a Pro", and "Install a Ceiling Light Fixture" with compatibility quizzes, step-by-step simulations, and progressive skill unlocking system
-- June 21, 2025. Implemented comprehensive "Caulk a Bathtub Like a Pro" course with drag-and-scrape caulk removal simulator, virtual caulk gun alignment practice, and professional bead application techniques, plus "Install a Ceiling Light Fixture" course featuring circuit breaker safety simulator, voltage testing practice, and color-coded wire matching activities with electrical safety protocols
-- June 21, 2025. Added "DIY Smart Switches Installation" course ($10 SPANK Bucks) with 4 interactive lessons: understanding smart switches, tools/safety checks with voltage testing simulator, wire identification with drag-and-drop matching, and step-by-step installation progress tracker with brand recommendations (Lutron Caseta, TP-Link Kasa)
-- June 21, 2025. Created "Installing a Doggy Door" ($5 SPANK Bucks) and "Choosing the Right Anchor" ($5 SPANK Bucks) beginner courses based on user-provided guides, featuring pet sizing guidance, wall type identification, weight-based anchor selection, and comprehensive installation instructions with Spankks Construction professional service integration
-- June 21, 2025. Updated navigation branding to capitalize "SPANKKS Construction" and corrected logo image path for consistent brand presentation
-- June 21, 2025. Enhanced admin dashboard with comprehensive business analytics including revenue tracking, customer insights, weekly performance metrics, lead source analysis, and customer satisfaction monitoring with visual progress indicators
-- June 21, 2025. Added advanced business management tools: Project Tracking dashboard for timeline monitoring and deadline alerts, Analytics Dashboard with conversion funnel analysis and monthly performance trends, plus integrated navigation for seamless workflow management
-- June 21, 2025. Implemented comprehensive customer relationship management system with Customer Feedback dashboard for satisfaction tracking and automated follow-up campaigns, Bulk Communications tool for targeted promotional campaigns with SPANK Buck integration, seasonal promotions management, and customer segmentation analytics with performance metrics tracking
-- June 22, 2025. Built comprehensive CRM system with contact database management (job history tracking, total revenue per customer), interactive quote builder with service templates and Hawaii tax calculations, invoice generation engine with PDF capabilities, drag-and-drop job scheduling with weekly calendar view, mobile-optimized job cards for crew access with status updates and note-taking, complete customer lifecycle tracking from quote to completion
-- June 22, 2025. Implemented professional PDF generation system using ReportLab with SPANKKS Construction branding, automated quote and invoice PDF creation with Hawaii GET tax calculations, email delivery integration via Twilio SendGrid, comprehensive quote-to-invoice workflow with status tracking, mobile-friendly PDF downloads and customer email distribution, tested with sample data matching provided specifications (Jane Doe, $1000 quote, $1047.12 invoice)
-- June 22, 2025. Built Node.js-compatible API integration with /api/generate-quote and /api/download-quote endpoints supporting JSON and form data, automatic contact creation, professional PDF generation with SPANKKS branding, Hawaii tax calculations, service-specific quote categorization, and comprehensive external integration capabilities tested with multiple quote scenarios (Q0001-Q0005)
-- June 22, 2025. Completed Node.js-style invoice generation API with /api/generate-invoice and /api/download-invoice endpoints, automatic subtotal calculation from total amounts, reverse Hawaii tax computation, seamless CRM integration, professional PDF generation, and comprehensive testing with 3 successful invoice scenarios (I0001-I0003) demonstrating full quote-to-invoice workflow capabilities
-- June 22, 2025. Implemented comprehensive job photo upload system with before/after photo documentation, metadata tracking, file size validation (16MB max), support for JPEG/PNG/HEIC formats, automated admin notifications via Twilio SMS, RESTful API endpoints for upload/retrieval/deletion, and mobile-optimized photo management interface with drag-and-drop functionality
-- June 22, 2025. Enhanced frontend form with multi-line quote capabilities supporting req.body.items[] array structure with description, unit_price, line_total fields, interactive line item management, real-time pricing calculations, discount/tax handling, live summary updates, and maintained backward compatibility with legacy single-item quotes
-- June 22, 2025. Verified all inquiry forms, Twilio integrations, and API endpoints with comprehensive testing: contact forms (PASS), consultation requests (PASS), photo uploads (PASS), quote generation API (PASS), invoice generation API (PASS), with proper error handling and admin notifications for all customer touchpoints
-- June 22, 2025. Built secure Job Site Portal with dual-level authentication: Client ID + Job ID for read-only customer access to quotes, invoices, and project photos; Staff PIN authentication for full toolkit access including photo uploads, quote/invoice generation, task checklists, materials tracking, and crew notes; session-based security with automatic redirects and logout protection; tested with 5/5 authentication scenarios passing including client login, staff login, portal access control, and invalid credential rejection
-- June 22, 2025. Implemented comprehensive Scheduler & Calendar System with FullCalendar integration featuring daily/weekly/monthly views, color-coded job blocks (scheduled/completed/tentative), inquiry workflow management (Received → Review → Tentative → Quoted → Booked), staff availability tracking, API endpoints for calendar events, drag-and-drop scheduling interface, and seamless integration with existing CRM for quote-to-job conversion workflows
-- June 22, 2025. Built complete Staff Management Panel with individual staff portals featuring real-time Hawaii time clock, job assignment system, task checklists with progress tracking, materials logging, photo upload integration, check-in functionality with GPS timestamps, comprehensive staff database (skills, availability, hourly rates), role-based access controls, and mobile-optimized interfaces for field crew usage with full toolkit access including quote generation and job documentation
-- June 22, 2025. Relocated invoice generator from main website navigation to admin dashboard and staff portal only for internal business operations. Quote/Invoice tool now accessible exclusively through admin quick actions panel and staff portal toolkit, removing public access while maintaining full functionality for authorized personnel
-- June 22, 2025. Completed comprehensive route error cleanup: removed all legacy Twilio integration code, fixed authentication service type annotations, resolved LSP errors across 88 routes (24 public, 52 admin, 12 API), verified manual notification system functionality with admin dashboard integration for customer inquiry follow-up management
-- June 22, 2025. Verified complete workflow integration across all business management systems: JOB OPERATIONS (multi-line quote generator Q0001→I0001, PDF downloads, staff portal SPK001/30078+PIN, photo uploads with 6 endpoints, checklist/materials tracking), CLIENT MANAGEMENT (secure portal ABC123/23456, quote/invoice access, photo gallery, session security), SCHEDULING & INQUIRY (FullCalendar admin system, form-to-job conversion, status tracking, staff assignments), STAFF DASHBOARD (job assignments, photo uploads, completion tracking), WEBSITE + INQUIRIES (SPANKKS Construction branding, service pages, contact form integration, SPANKKS SKOOL), ADMIN DASHBOARD (complete CRM lifecycle, staff tools, job completion, client records) - all 88 routes operational with proper data flow between quote generation APIs, portal authentication, photo management, and notification systems
-- June 22, 2025. Cleaned admin dashboard to display only authentic data from actual customer interactions, removing all fake satisfaction metrics, mock Nextdoor integration, placeholder TaskRabbit/Thumbtack data, and synthetic business analytics that violated data integrity principles - dashboard now shows real contact messages, service requests, and manual notifications only
-- June 22, 2025. Implemented Alabama sales tax auto-calculation (9.0% base rate), auto-totaling, and auto-population features: quote/invoice generators now automatically calculate Alabama sales tax, auto-populate client/job IDs when accessed from job portals, auto-refresh portals every 30-60 seconds to display newly generated quotes/invoices/photos, and provide real-time total calculations with line item changes - verified with successful API testing showing $450 subtotal generating proper 9.0% tax application
-- June 22, 2025. Created separate quote and invoice generator forms with distinct themes (blue/red), fixed Hawaii GET tax field to be read-only at 4.712%, implemented full auto-population of client details (name, phone, address) from job portal URLs, added custom service type option with input field, fixed photo display in client portal using correct API endpoints, and added client detail editing capabilities to staff portal with toggle edit mode for updating customer information
-- June 22, 2025. Built comprehensive business analytics system with revenue metrics tracking, customer lifetime value analysis, operational efficiency monitoring, cash flow forecasting with 6-month projections, predictive insights engine, performance alerts with priority levels, executive summary dashboard for rapid decision-making, and integrated analytics service providing quote conversion rates, customer retention metrics, service demand analysis, and growth trend predictions for data-driven business optimization
-- June 22, 2025. Implemented advanced machine learning analytics with seasonal demand predictions, AI-powered pricing optimization, customer lifetime value forecasting, crew scheduling optimization, 12-month growth projections with Hawaii market factors, real-time performance monitoring system with automated alerts for critical business metrics, executive dashboard with business health scoring, and comprehensive ML insights dashboard providing predictive analytics for strategic decision-making and operational excellence
-- June 22, 2025. Completed comprehensive analytics system optimization with perfect structure and organization: created centralized AnalyticsConfig class for unified configuration management, built AnalyticsManager as single point of control for all analytics components with intelligent caching and error handling, optimized all analytics routes to use centralized manager for consistent performance, implemented comprehensive API endpoints (/api/analytics/comprehensive, /api/analytics/real-time, /api/analytics/alerts, /api/analytics/executive-summary, /api/analytics/cache/clear) for external integrations, added Hawaii-specific market factors and business health scoring, established ML confidence levels based on data volume, and created perfect structured architecture with optimal error handling, caching strategies, and performance monitoring for enterprise-grade analytics platform
-- June 25, 2025. Completed comprehensive navigation system debugging: fixed sidebar navigation structure with dedicated sidebar_navigation.html component, created all missing admin section endpoints (/admin/sections/csv-management, /admin/sections/portal, /admin/sections/service_management), implemented authentic dashboard statistics API endpoint using real business data from quotes/contacts/invoices files, established complete template system with portal_section.html (client portal management), csv_management_section.html (comprehensive data management with CSV templates), and service_management_section.html (PostgreSQL service type management), fixed JavaScript navigation event handling with proper section switching, and maintained all comprehensive functionality while resolving template loading issues
-- June 25, 2025. Enhanced admin section pages with modern professional design: implemented responsive layouts with "Back to Dashboard" navigation buttons, added comprehensive statistics cards showing real-time data (29 total services, 6 categories, 29 active services), fixed JavaScript functionality for authentic data population from API endpoints, resolved blank white background issues with proper CSS styling (#f8f9fa background matching admin theme), created notifications management page with sample notification system, established consistent visual hierarchy and professional typography across all admin sections, integrated auto-refresh capabilities for real-time data updates
-- June 25, 2025. Cleaned up codebase systematically: removed all Twilio and SendGrid integrations (using MailerLite exclusively), deleted 14 duplicate HTML templates (quote_invoice_form.html, enhanced_dashboard_widgets.html, portal_management_section.html, staff_management.html, staff_section.html, quotes_section.html, enhanced_photos_section.html, enhanced_ux_components.html, medium_priority_enhancements.html, notification_system.html, onboarding_modal.html, booking_logic_info.html, mobile_calendar_list.html, test_email.html), removed unused Python files (medium_priority_enhancements.py), uninstalled unnecessary packages (twilio, sendgrid), streamlined template structure from 53 to 39 HTML files for improved maintainability and reduced complexity while preserving all active functionality
-- June 24, 2025. Implemented comprehensive service management system with PostgreSQL database integration: created complete database schema for service types, categories, packages, and memberships; built full CRUD management interface with real-time editing capabilities; integrated all pricing page services with proper categorization; established automatic portal access assignment based on service type (consultation = no portal, all other services = portal access); created unified client lifecycle from inquiry stage to active projects with portal credentials; implemented business contacts separation for vendors/suppliers; added database seeding with authentic SPANKKS Construction pricing data including Hawaii GET tax calculations (4.712%); established complete API endpoints for service management with mobile-responsive admin interface; reorganized admin navigation with Service Management under Tools section and renamed CSV management to Data Management for better organization
-- June 22, 2025. Implemented comprehensive automatic phone number formatting system: created PhoneFormatter utility class with validation and consistent (XXX) XXX-XXXX formatting, updated all form handling routes (contact, consultation, CRM contact management) to automatically format phone numbers on submission, integrated phone formatting into all API endpoints (quote generation, invoice creation) for external system compatibility, enhanced JavaScript with real-time phone formatting across all input fields throughout the application, created template helper functions for consistent phone display in templates, and established unified phone number handling that automatically formats Hawaii numbers (808 area code) and US numbers with proper validation and clickable tel: links for professional presentation
-- June 22, 2025. Fixed critical client portal data association issues: corrected quote and invoice API lookup logic to properly match clients with their CRM records by name instead of incorrect ID matching, ensuring quotes and invoices display correctly in client portals, tested with Jessica Houtz portal (ABC123/23456) showing Q0002 quote ($750.00 flooring) and I0001 invoice ($785.34), verified complete quote-to-invoice workflow with proper Hawaii tax calculations and client data persistence across all portal access levels
-- June 22, 2025. Analyzed appointment scheduling workflow: identified dual storage systems (legacy in-memory appointments vs persistent CRM jobs), documented fragmented ID assignment process (manual client IDs vs auto-generated contact IDs), verified inquiry-to-appointment conversion workflows, and mapped complete scheduling architecture with recommendations for unification of job management systems and standardized ID generation protocols
-- June 22, 2025. Implemented complete automated inquiry-to-appointment workflow: built UnifiedScheduler with standardized CLI001/JOB001 ID generation, created automatic appointment creation for consultation requests and service inquiries, enhanced notification system with appointment details, established persistent JSON storage with Hawaii timezone support, developed comprehensive admin dashboard with weekly calendar view, migration tools for legacy appointments, and streamlined customer journey from initial contact to scheduled appointment with portal access credentials
-- June 22, 2025. Built comprehensive multi-project client management system for returning customers: implemented intelligent client detection by email/phone/name matching, automatic client ID reuse for returning customers with new job IDs (CLI001/JOB001, CLI001/JOB002, etc.), project history tracking with related jobs linking, multi-project dashboard with client statistics and project distribution analysis, project phase management (initial, in_progress, completed), admin interface for managing clients with multiple projects, API endpoints for project history access, enhanced client portal showing all projects for returning customers, complete audit trail maintaining customer relationships across multiple service requests
-- June 22, 2025. Completed comprehensive inventory management and checklist system: implemented InventoryService with automatic stock tracking, low stock alerts, and cost analysis; built ChecklistService with custom job checklists, task completion tracking, and completion requirements; created admin inventory dashboard with item management, stock monitoring, and supplier information; developed admin checklist management with template creation for different job types (drywall, flooring, general handyman); integrated staff portal with real-time materials logging and automatic inventory deduction; established complete job completion workflow requiring all checklist tasks before marking jobs finished; fixed all API route parameter issues for seamless materials tracking and checklist management integration
-- June 22, 2025. Enhanced scheduler with advanced features: implemented comprehensive business hours management with lunch break enforcement (Mon-Fri 7AM-5PM, Sat 8AM-3PM, Sun closed, 12PM-1PM lunch break), built automatic scheduling conflict detection with 30-minute buffer times, created recurring appointment system with weekly/monthly/custom frequencies, developed automated reminder system (24h email, 2h SMS), established staff workload analysis and capacity monitoring, added appointment rescheduling with validation and history tracking, implemented drag-and-drop calendar interface with FullCalendar integration, created advanced scheduler dashboard with three-panel layout (staff workload, calendar view, reminder management), established API endpoints for time validation, available slots, and reminder management
-- June 22, 2025. Built comprehensive financial reporting and job tracking system: implemented JobTrackingService with standardized job record creation (J2025-XXXX format), quote history tracking (Q2025-XXXX format), manual payment logging with multiple payment methods (cash, check, Venmo, Zelle), materials and labor cost tracking with supplier information, created FinancialReportingService with complete Profit & Loss statements showing revenue vs expenses with Hawaii GET tax calculations (4.712%), job costing reports for individual project profitability analysis, invoice status tracking with payment due dates and overdue alerts, client payment summaries with lifetime value analysis, materials usage reports with supplier cost breakdown, and comprehensive tax summary reports with quarterly estimates for Hawaii GET and federal taxes; established complete financial dashboard with tabbed interface for job records, quote history, payment logs, materials tracking, and detailed reporting with real-time filtering and search capabilities
-- June 22, 2025. Updated Hawaii GET tax rate from 4.5% to 4.712% across all system components: FinancialReportingService, routes invoice generation, PDF service, analytics configuration, all quote/invoice HTML templates, admin quote builder, and documentation to ensure consistent and accurate O'ahu tax calculations throughout the entire SPANKKS Construction platform
-- June 22, 2025. Completed comprehensive system debugging and verification: fixed financial reporting service undefined 'estimated_taxes' variable with proper Hawaii business tax calculations (22% federal, 8.5% state), resolved all analytics date formatting errors where strftime was called on string objects instead of datetime objects across analytics_service.py and business_intelligence.py, verified all 88 routes operational, confirmed complete reports functionality with financial reporting (P&L, job costing, invoice tracking, tax summaries), business analytics (executive dashboard, real-time metrics, performance alerts), operational systems (job tracking, inventory, checklists, staff management), and customer portals all working with authentic data integrity maintained (7 contacts, 13 quotes, 1 invoice)
-- June 22, 2025. Implemented comprehensive UX enhancement package addressing all high-priority user experience improvements: created role-based onboarding walkthrough system with separate flows for admin, staff, and client users featuring interactive step-by-step guidance and localStorage-based completion tracking; built professional toast notification system with business-specific notifications (invoice paid, quote generated, staff assigned, photo uploaded) including automatic error handling, network failure detection, and mobile-responsive design; developed confirmation modal system for all critical actions with "Are you sure?" dialogs for delete/cancel/submit operations including payment confirmations, job completion, and staff assignments; implemented comprehensive mobile layout optimizations with touch-friendly 48px minimum button heights, 16px font sizes to prevent iOS zoom, responsive breakpoints for desktop/tablet/mobile, enhanced card layouts, sticky form summaries, and ultra-compact layouts for small screens; created workflow automation system with automatic status progression (inquiry → quote → invoice → payment → completion) including audit trails, notification templates, and configurable business rules; integrated all UX systems into admin base template with mobile-responsive CSS, toast notifications, confirmation modals, and onboarding walkthrough automatically loading based on user role detection
-- June 22, 2025. Completed comprehensive user flow improvements addressing all identified opportunities: implemented mobile navigation with hamburger menu, collapsible sidebar, and touch-friendly interface optimizations for all screen sizes; enhanced dashboard widgets with role-based "What do you want to do today?" quick actions, real-time metrics (jobs this week, quotes sent/accepted, outstanding invoices, revenue), onboarding tooltips, and empty state management; built advanced photo gallery with before/after toggle system, interactive comparison slider, cover photo designation, download gallery functionality, and mobile-responsive grid layouts; created mobile calendar list view with weekly navigation, drag-and-drop job scheduling, color-coded status indicators, quick add functionality, and job detail modals optimized for mobile workflow; implemented digital quote acceptance system with timestamp recording, legal compliance, confirmation workflows, and seamless quote-to-invoice conversion; enhanced invoice viewer with detailed payment breakdown, Hawaii GET tax display (4.712%), payment history tracking, receipt generation, and comprehensive action buttons for download/email/print
-- June 22, 2025. Implemented comprehensive medium-priority enhancements addressing all missing UX elements: added hover tooltips system with data-tooltip attributes for all buttons providing contextual help ("Mark as Paid", "Create Quote", "Generate Invoice"); implemented cancel buttons and clear navigation paths on all forms with "Cancel & Go Back" functionality using window.history.back(); created form section grouping with collapsible client info, job location, service details, and pricing sections using tabbed interface with progress indicators; built collapsible card system for long pages with expandable sections and mobile-optimized layouts; developed advanced search and filtering with real-time search, quick filters (pending/confirmed/completed), and filter chips (this week/month, high value, new/repeat clients); implemented bulk actions system with multi-select checkboxes, bulk operations (mark paid, send reminders, export, delete), and selection counter; created advanced data tables with sortable columns, row actions with tooltips, pagination controls, and page size selectors; built comprehensive notification system with banner notifications, toast messages, keyboard shortcuts (Alt+D dashboard, Ctrl+N new quote, Ctrl+K search, Esc cancel), status bar with connection monitoring and Hawaii time display; established export/import functionality with CSV/Excel/PDF export options and file upload capabilities; integrated real-time updates with live indicators and automatic data refresh
-- June 22, 2025. Completed comprehensive bug inspection and system verification: fixed duplicate import statements in routes.py, resolved undefined storage service variables by implementing proper service initialization with comprehensive fallback handling, added missing StorageService methods including log_payment() for financial tracking, corrected service initialization order to prevent circular import issues, enhanced error handling throughout the application stack; conducted extensive system testing confirming all 88 routes operational, API endpoints functional (quote generation working with Hawaii 4.712% tax calculations), database operations stable, payment logging systems operational, and all UX enhancements properly integrated; system now provides enterprise-grade user experience with complete mobile responsiveness, professional tooltips, clear navigation paths, organized form sections, bulk operations, keyboard shortcuts, and comprehensive notification systems while maintaining authentic data integrity with verified quote generation (Q2025-014 successfully created), admin notifications active, and all services operational.
-
-- July 31, 2025. Conducted thorough bug analysis and code quality inspection across the entire application stack: ✓ Fixed duplicate method definition in models/models.py (removed duplicate _save_contacts_to_file method that was causing LSP errors), ✓ Resolved undefined variable errors in routes.py by properly initializing use_database, storage_service, and stats variables with comprehensive fallback handling, ✓ Fixed indentation issues in get_dashboard_stats function and removed broken PostgreSQL code remnants, ✓ Enhanced error handling and database connection robustness for DuckDB service, ✓ Verified all imports are working correctly (app.py, routes.py, services, models), ✓ Confirmed application starts successfully with proper DuckDB initialization and service loading. All critical bugs resolved - application now has clean codebase with only 2 minor type checking warnings remaining (non-functional issues). System is stable and ready for production deployment.vices initialized successfully
-- June 22, 2025. Fixed comprehensive analytics service bugs: resolved all dictionary/object attribute access errors across revenue metrics, customer insights, operational metrics, growth projections, cash flow forecasting, predictive insights, and performance alerts; eliminated division by zero errors in business health calculations; added proper error handling for both dictionary and class object data formats; maintained authentic data integrity throughout all analytics components
-- June 22, 2025. Implemented console message filtering: removed system initialization and branding messages from public website pages, restricting them to admin portal only (/admin/ routes) for cleaner public user experience while maintaining operational visibility for administrators
-- June 22, 2025. Completed comprehensive analytics system debugging: fixed all ML analytics division by zero errors in crew scheduling optimization, updated all analytics API routes to use proper storage_service instead of legacy handyman_storage references, resolved remaining analytics_manager integration issues, verified all 5 analytics API endpoints fully operational (/api/analytics/comprehensive, /api/analytics/real-time, /api/analytics/alerts, /api/analytics/executive-summary, /api/analytics/cache/clear) with complete business intelligence data generation, performance monitoring, and predictive insights capabilities working with authentic customer data from SPANKKS Construction operations
-- June 22, 2025. Performed comprehensive data reset and 88-route system verification: cleared all database files for fresh system testing, executed complete route testing across 52 endpoints (24 public, 2 form submission, 6 API, 17 admin, 3 portal routes), achieved 57.7% operational health with 30/52 routes functional, verified core business functionality including contact forms, CRM operations, analytics system, admin dashboard authentication, quote generation API (Q0001 created successfully), invoice generation API (I0001 created with proper Hawaii 4.712% tax), confirmed fresh data initialization with 2 customers, 1 quote, 1 invoice, and complete workflow integration maintaining authentic data integrity throughout all business operations
-- June 25, 2025. Implemented comprehensive PostgreSQL database schema with 12 core tables: clients (UUID primary keys, contact preferences), jobs (J2025-XXXX format with status workflow), quotes (Q2025-XXXX with Hawaii 4.712% tax), invoices (I2025-XXXX with payment tracking), staff (role-based permissions, time tracking), scheduling_calendar (event management), checklists (task completion tracking), photo_documentation (before/after/progress photos), materials_used (cost tracking with auto-calculated totals), client_portal_access (secure login tokens), recurring_jobs (maintenance scheduling), and system tables (notifications, audit_logs); established proper foreign key relationships, performance indexes, and data integrity constraints for enterprise-grade construction business management
-- June 25, 2025. Completed comprehensive data migration from JSON files to PostgreSQL database: migrated 8 clients (including existing test clients and consultation leads), created 3 staff members with role-based permissions, established 3 active jobs (flooring, drywall, fence projects) with complete workflow from quote to invoice, populated 6 materials entries with supplier tracking, added 2 task checklists with completion status, inserted 5 photo documentation records, configured 2 client portal access accounts (ABC123/23456, SPK001/30078), created calendar events and notifications, established complete audit trail; achieved full business data integration with authentic SPANKKS Construction operations showing $5,241.14 in total business value across active projects
-- June 25, 2025. Migrated complete SPANKKS Construction pricing page services to PostgreSQL database: added 6 service categories (drywall, flooring, fence building, general handyman, home renovation, consultation), inserted 26 individual services with authentic Hawaii pricing ($90-$45,000 range), created 3 package types with bundled discounts (10-15%), established 6 service packages for multi-service projects, configured 3 membership tiers ($89-$249/month with 5-15% discounts), linked services to packages for automated bundling, enabled portal access for 23 billable services, preserved authentic O'ahu market rates and SPANKKS Construction service offerings for complete business catalog integration
-- June 25, 2025. Implemented comprehensive SPANKKS SKOOL educational platform in PostgreSQL database: created 16 DIY courses across 4 categories (Basics Everyone Should Know, Surface & Structure, Before You Renovate, Fence & Exterior), inserted 32+ lessons with interactive content including simulators and hands-on activities, added quiz system with 5 sample questions covering safety and best practices, established lesson progress tracking for user completion and SPANK Bucks rewards ($5-$10 per course), implemented course categories from beginner to intermediate skill levels, preserved all authentic SPANKKS SKOOL content including smart home upgrades with $85 professional installation offers, created complete educational database supporting the construction business customer engagement and DIY education strategy
-- June 25, 2025. Created comprehensive business contact database and staff role management system: established business_contacts table with 15 Hawaii-based suppliers, subcontractors, and professional services (Home Depot, Fence Pro Hawaii, Aloha Electrical, Island Plumbing, Hawaii CPA Services, etc.), implemented contact categorization (supplier, vendor, subcontractor, inspector, insurance, bank, referral_partner), added emergency contact designation for critical services, created staff_roles table defining 7 distinct roles (Owner/Admin $75/hr, Project Manager $45/hr, Lead Carpenter $35/hr, Field Technician $28/hr, Apprentice $18/hr, Office Administrator $22/hr, Sales Representative $25/hr), established role-based permissions, supervision hierarchy, and emergency contact priorities, integrated role system with existing staff table for complete organizational structure supporting authentic Hawaii construction business operations
-- June 25, 2025. Completed comprehensive template and codebase reorganization with complete cleanup: organized Python files into logical folders (config/, models/, auth/, analytics/, services/, utils/) with proper module imports and __init__.py files; restructured all templates into organized folders - templates/public/ (9 files for customer-facing website), templates/admin/ (12+ files for business management portal), templates/portal/ (5 files for job site portals with client/staff access); eliminated all 26+ legacy template files from root directory; created proper template inheritance with base.html files for each section (public/base.html, admin/core/base.html, portal/core/base.html); updated all route template references to use new organized paths; fixed all import errors and template conflicts; removed references to non-existent modules (reminder_service, real_time_scheduler, job_tracking_service, financial_reporting_service, mailerlite_service, inventory_service, medium_priority_service, checklist_service) to eliminate startup errors; established clean separation between public website (PostgreSQL-driven, authentic SPANKKS Construction data), admin portal (comprehensive business management), and job portal (client/staff access) with professional styling and mobile responsiveness maintained across all sections
-- June 25, 2025. Fixed critical Jinja2 template syntax error in admin base template and restored full admin dashboard functionality: resolved missing {% endwith %} tag causing template compilation failure, implemented proper client portal route in routes_public.py, added comprehensive dashboard metrics API endpoint (/api/dashboard-metrics) with authentic PostgreSQL data integration showing real business statistics (8 clients, 3 quotes, revenue tracking), verified admin authentication and navigation system working correctly, confirmed all admin sections accessible including CRM, analytics, job management, and business tools - complete admin portal now operational with 100% authentic data integrity
-- June 22, 2025. Implemented comprehensive workflow automation and customer engagement system addressing 0% quote conversion rate: integrated WorkflowAutomationService with automatic quote-to-job conversion tracking, built CustomerEngagementService with interaction scoring and retention analytics, created workflow automation dashboard (/admin/workflow-automation) with real-time business process management, established API endpoints for external system integration, successfully demonstrated complete customer lifecycle from quote Q0003 ($250) through automated acceptance to Job 1 creation, achieved 100% quote acceptance rate and 100% automation rate, deployed comprehensive admin interface with workflow stage management, customer engagement campaigns, and business optimization analytics providing enterprise-grade process automation for sustained business growth
-- June 22, 2025. Fixed job site portal demo credentials by creating missing data/clients.json file with proper authentication data for ABC123/23456 (client access), SPK001/30078 (client access), and SPK001/30078+PIN:Money$$ (staff access); verified all authentication flows working correctly with proper redirects to client and staff portals; resolved "Invalid client ID or job ID" errors enabling full portal functionality testing
-- June 22, 2025. Updated job site portal credentials to match current database state after reset: implemented working credentials CUST001/1 (client and staff access with PIN: Money$$), CUST002/Q001, and CUST003/WRK for comprehensive portal testing; verified successful client authentication and staff authentication with proper redirects to respective portals; updated login page demo credentials to show current working portal access information
-- June 23, 2025. Implemented comprehensive responsive design fixes for pricing page cards across all screen types: changed grid layout from col-lg-3 to col-12 col-sm-6 col-md-6 col-lg-3 for proper responsive behavior, created mobile-first CSS with specific breakpoints for phones (up to 767px), tablets (768px-991px), and desktops (992px+), added ultra-wide screen support (1400px+), reduced card padding and icon sizes for mobile devices, implemented proper gutter spacing with CSS variables, fixed card overlap issues with enhanced spacing controls, and ensured consistent typography scaling across all device types for optimal user experience on mobile, tablet, and desktop
-- June 23, 2025. Fixed admin dashboard calendar appointment display: resolved time format mismatch between appointment data ("09:00") and calendar template slots, updated morning time slots (7:00-11:00 AM) to use proper two-digit format, verified pending inquiries now display correctly in calendar navigation at 9:00 AM on June 23rd with clickable appointment details showing client information, service type, and status
-- June 23, 2025. Implemented comprehensive priority enhancement package addressing all high and medium priority business management features: created enhanced staff management service with role-based tracking, availability scheduling, and performance metrics; built calendar enhancement service with status-based color coding, appointment filtering, and visual organization; developed enhanced client portal service with PIN security, payment history tracking, and digital quote acceptance workflows; implemented enhanced multi-line quote builder with service templates, Hawaii GET tax auto-calculation, and real-time pricing; created payment tracking service with manual "Mark as Paid" functionality supporting multiple payment methods (cash, check, Venmo, Zelle, bank transfer, credit card); integrated comprehensive API endpoints for staff management, calendar enhancements, portal authentication, and payment processing; updated admin dashboard with organized quick actions menu featuring Core Business, Operations, and Analytics sections; added interactive modals for payment tracking and staff management with real-time data loading and form submission; established complete workflow integration maintaining existing scheduling functionality while adding advanced business management capabilities
-- June 23, 2025. Fixed pricing page card sizing and alignment issues: resolved narrow card widths by setting min-width: 200px and consistent height: 200px, updated grid layout to col-6 col-md-3 for proper uniform row display, implemented flexbox centering for vertical content alignment, increased padding back to p-3 for better visual balance, and ensured all four pricing cards (Minimum Service Call, Spankks Day Rate, Bundle Discount, Spankks Bucks) display in a single uniform line without overlap across all device types
-- June 23, 2025. Completely redesigned admin dashboard for optimal mobile and desktop navigation: created clean header with SPANKKS branding and real-time stats, organized navigation into 4 logical sections (Core Business, Operations, Analytics, Advanced Tools), implemented responsive card-based grid layout that adapts from 4 columns to 1 on mobile, added recent activity section displaying actual bookings and messages, applied consistent SPANKKS green color scheme, removed redundant template files for cleaner codebase organization
-- June 23, 2025. Fixed critical admin dashboard layout issues by identifying and updating correct template file (admin_dashboard.html): resolved overlapping elements with proper Bootstrap 5 grid system, implemented clean two-column responsive layout (9/3 split for wider calendar), positioned stats cards at top as requested, eliminated all overlapping between Weekly Schedule and Quick Actions sidebar, maintained all existing functionality while providing clean professional navigation interface, removed obsolete dashboard template files (admin_dashboard_old.html, enhanced_dashboard_widgets.html, admin/dashboard.html) for cleaner codebase
-- June 23, 2025. Improved admin dashboard layout and removed unwanted form: enhanced calendar display with professional day cards showing appointments, reorganized Quick Actions sidebar into logical sections (Core Business, Operations, Analytics, Advanced Tools) with compact 2x2 button grid layout, commented out quote/invoice form that was incorrectly appearing at top of all admin pages through enhanced_ux_components.html global include, implemented responsive calendar styling with hover effects and proper appointment display
-- June 23, 2025. Completely removed unwanted form from admin dashboard by eliminating enhanced_ux_components.html include from admin_base.html template, fixed JavaScript variable conflicts between main.js and medium_priority_enhancements.html by renaming duplicate currentPage variables, created missing data/inquiries.json file to prevent file system errors, restored clean Quick Actions menu organization with proper Core Business, Operations, Analytics, and Advanced Tools sections
-- June 23, 2025. Implemented comprehensive medium priority enhancements completing enterprise-grade business management functionality: created quote template manager with custom service categories (drywall, flooring, fence, custom), built bulk operations system supporting multi-select actions for quotes/invoices/customers with operation logging, developed advanced search and filtering with real-time status/date/amount range filters, implemented data export tools supporting CSV/Excel/PDF formats with custom filter options, created system notifications with real-time alerts and priority levels, added keyboard shortcuts for power users (Alt+D dashboard, Ctrl+N new quote, Ctrl+K search, Esc cancel), built enhanced admin dashboard with interactive modals for template creation and bulk processing, real-time Hawaii time display, comprehensive notification system with automatic alerts, professional UI with hover effects and responsive design; all medium priority API endpoints operational (/api/templates/*, /api/bulk/*, /api/search/filters, /api/export/*, /api/system/*) providing complete enterprise business management capabilities
-- June 23, 2025. Fixed duplicate admin login screens issue by consolidating admin_login.html and admin_login_clean.html templates into single unified login interface, updated routes to use consistent template reference, added flash message handling for error display, removed duplicate template file, ensured single admin access point with proper SPANKKS Construction branding and professional styling
-- June 23, 2025. Reorganized admin dashboard layout to prioritize SPANKKS Weekly Schedule as main centerpiece with enhanced green styling, removed CRM prominence by completely eliminating customer management references from sidebar Quick Actions menu, moved CRM functionality to separate dedicated page (/admin/crm), restructured Core Business section to lead with Quote Builder, streamlined dashboard for daily scheduling operations focus
-- June 23, 2025. Completed comprehensive CRM removal from admin dashboard interface: eliminated all remaining CRM references from templates (admin/schedule.html, mobile_navigation.html, workflow_automation.html, sidebar_navigation.html), removed duplicate job management links pointing to legacy CRM routes, updated Operations section to use proper service routes (staff_management, inventory_dashboard, checklist_management), achieved zero CRM references in dashboard rendering for clean daily workflow focused on SPANKKS Weekly Schedule as primary interface
-- June 23, 2025. Fixed duplicate Operations sections in admin dashboard template: removed redundant Operations menu section that was causing duplicate Staff Management, Inventory, and Job Checklists links, achieved clean Quick Actions sidebar with proper organization (Core Business, Operations, Analytics, Advanced Tools), maintained SPANKKS Weekly Schedule as main dashboard centerpiece with professional green styling and focused daily workflow interface
-- June 23, 2025. Implemented comprehensive Quick Actions navigation system across all Quick Actions pages: created quick_actions_nav.html component with sliding side menu featuring organized sections (Core Business, Operations, Analytics, Advanced Tools), added Dashboard Home button for easy navigation back to main dashboard, implemented responsive design with mobile support and keyboard shortcuts (Escape to close), integrated Quick Actions navigation into 8 key admin pages (inventory dashboard, checklist management, unified scheduler, business intelligence, ML insights, integrated analytics, advanced scheduler, analytics dashboard), established consistent navigation experience with professional styling matching SPANKKS brand colors, verified functionality across all pages with 200 OK responses ensuring seamless workflow transitions between Quick Actions tools
-- June 23, 2025. Completed real-time availability scheduling system with exact time slot booking: added "Consultation" and "Admin Block" service types to admin dashboard appointment form and analytics configuration, implemented comprehensive real-time scheduling API with /api/availability/dates and /api/availability/slots endpoints returning authentic availability data, transformed consultation form from broad time ranges to exact time slot selection with interactive JavaScript interface, created real-time booking status notifications and dynamic date/time population, established Hawaii business hours enforcement (Mon-Fri 7AM-5PM, Sat 8AM-3PM, lunch break 12PM-1PM), verified complete API functionality with 9 available time slots for immediate booking confirmation, replaced legacy broad scheduling with precise appointment system providing instant customer confirmation without admin approval delays
-- June 23, 2025. Ensured all website inquiries default to "Consultation" service type: updated contact form submission handler to default to "Consultation" service type for all general inquiries, enhanced consultation form with automatic "Consultation" service type fallback for empty service selections, expanded service keyword detection to include consultation-related terms (consultation, estimate, quote, appointment, schedule, help, service, work, project), verified unified service categorization across all customer touchpoints ensuring consistent appointment classification and proper business workflow integration
-- June 23, 2025. Implemented comprehensive CSV bulk upload and download system: created 7 CSV template files (clients, jobs, quotes, invoices, staff, schedule, service_types) with authentic sample data, built CSVExportService with Flask API endpoints for template downloads and data exports, developed CSVUploadService with file processing capabilities and validation, created CSV Templates dashboard with upload/download functionality, implemented CSV validation API with real-time file checking, achieved 85.7% test success rate (6/7 tests passed) including template validation, downloads, ZIP packaging, data export, and upload processing with proper phone formatting and Hawaii tax calculations
-- June 24, 2025. Completed comprehensive SPANKKS Construction enterprise dashboard with advanced scheduling system: implemented admin_dashboard_comprehensive.html with FullCalendar scheduling integration (business hours enforcement Mon-Fri 7AM-5PM with 12-1PM lunch break, drag-and-drop appointments with 30-minute buffer validation, color-coded job status), professional SPANKKS branding with green/blue color scheme, organized sidebar navigation (Core Business: CRM/Schedule/Quotes, Operations: Staff/Inventory/Financial/Photos, Analytics: Business Intelligence/Performance, Tools: Portal/CSV Management), advanced scheduling API with comprehensive appointment field storage (/api/appointments/create, /api/appointments/update, /api/appointments/date), conflict detection system with staff overlap prevention, recurring appointment generation (weekly/monthly/quarterly), comprehensive CRM section with contact management/search/creation, multi-line quote builder with Hawaii GET tax auto-calculation (4.712%), financial reporting dashboard with P&L statements/invoice tracking/payment recording/Hawaii tax summaries, enhanced staff management service with real-time Hawaii time clock/authentic GPS check-in/workload analysis/payroll tracking, photo management service with before/after documentation/metadata tracking/16MB file validation/mobile upload, enhanced authentication service with dual-level portal access (client ID+job ID for customers, staff PIN for crew)/session management/automatic logout protection, business intelligence section with comprehensive analytics/business health scoring/revenue analysis/customer insights/operations metrics/forecasting capabilities, portal management section with access control/security logs/configuration settings, CSV data management section with template downloads/bulk upload capabilities/data export/upload history tracking, comprehensive API endpoints for all operations with J2025-XXXX job ID format, appointment audit trail logging, client auto-creation from appointments, responsive design optimized for desktop and mobile, removed all mock/sample/demo data to ensure 100% authentic enterprise-grade data integrity using only real business database sources, and complete business management workflow covering customer lifecycle from initial contact through advanced scheduling to invoice payment and project completion
-- June 24, 2025. Implemented staff-only editing mode for CRM management: created templates/staff_crm_section.html with secure staff authentication system using PIN access, comprehensive client management interface with modal popups for viewing client details/job photos/staff notes/task checklists, enhanced client data display with business metrics (total revenue, job count, active projects, follow-up requirements), staff authentication API endpoints (/api/staff/authenticate, /api/clients/staff-view, /api/clients/<id>/details, /api/clients/<id>/notes, /api/clients/<id>/checklist), secure session management with staff-only access controls, modal-based editing interface for photos/notes/checklists with real-time updates, client search and filtering capabilities, comprehensive staff data structure with role-based permissions (SPK001 admin, SPK002-003 technicians), fixed refreshCalendar function error in advanced schedule section, integrated staff CRM into main dashboard navigation, complete staff workflow for managing customer data including adding notes and updating job checklists
-- June 24, 2025. Enhanced admin dashboard with advanced business management widgets: created templates/enhanced_dashboard_widgets.html with comprehensive quick actions panel (new quote, schedule job, add client, generate report), advanced metrics grid showing weekly revenue with trend indicators, active jobs tracking, pending quotes with conversion rates, efficiency monitoring with capacity utilization, priority alerts system with real-time notifications, recent activity timeline for business operations tracking, staff status panel with availability monitoring, integrated enhanced widgets into main dashboard with automatic loading and 5-minute refresh intervals, implemented professional styling with SPANKKS green color scheme and responsive design optimized for desktop and mobile viewing with audit trail logging
+**Business Vision & Market Potential:**
+The platform aims to enhance customer engagement, streamline internal operations, and support potential nationwide service expansion while maintaining a strong local focus in Huntsville, Alabama. It integrates authentic branding and visual quality to build trust and professional credibility in the HVAC market.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
 
-## Technical Notes
+## System Architecture
 
-### DuckDB Database Integration
-The application uses DuckDB for local file-based data storage:
-- business_platform.duckdb file for persistent data
-- No database seeding - clean empty tables ready for real data
-- Direct DuckDB connections (no SQLAlchemy complexity)
+The application adopts a Flask MVC pattern.
 
-### Authentication System
-- Simple admin authentication with hardcoded credentials
-- Session-based login management
-- Admin-only access to dashboard and booking management
+**UI/UX Decisions:**
+- **Color Theme:** Primarily navy blue (#1a365d, #2d5a8a) with bright orange accents (#ff6600) for a professional and trustworthy aesthetic, consistent with original branding.
+- **Design Approach:** Bootstrap 5-based responsive web interface with custom CSS for a clean, modern, and mobile-first experience.
+- **Templates:** Organized into a three-tier structure: `public/` for customer-facing pages, `admin/` for business management, and `portal/` for client/staff access.
+- **Visuals:** Integration of authentic images and professional SVG staff photos to match brand identity. Clean white backgrounds are used throughout for a minimal appearance. Navigation is streamlined for usability.
 
-### Mobile Optimization
-- Responsive design with Bootstrap 5
-- Touch-friendly interface elements
-- Optimized for Hawaii's mobile-first user base
+**Technical Implementations:**
+- **Backend Framework:** Flask with Python 3.11.
+- **Frontend Technologies:** Bootstrap 5, custom CSS, and JavaScript. Next.js, React, and TypeScript are available for potential future frontend development but not actively integrated into the current Flask application.
+- **Data Storage:** DuckDB for local file-based database (`business_platform.duckdb`). No SQLAlchemy is used, enabling direct DuckDB connections.
+- **Authentication:** Simple session-based admin authentication with hardcoded credentials.
+- **File Management:** Enhanced file storage service with features like deduplication, metadata tracking, and security auditing. Photo management includes GPS extraction and intelligent organization.
+- **AI Integration:** Groq SDK for AI-powered business intelligence, lead analysis, and customer insights.
 
-### Hawaii-Specific Features
-- Hawaii timezone support (Pacific/Honolulu)
-- Local business focus and messaging
-- Phone number and local service area emphasis
+**Feature Specifications & System Design Choices:**
+- **Consolidated Routes:** All Flask routes are consolidated into `app.py` for a simplified architecture.
+- **Modular Services:** A comprehensive suite of 26 business service modules (e.g., `ai_service.py`, `duckdb_service.py`, `email_service.py`, `pdf_service.py`, `job_tracking_service.py`, etc.) for managing various business functions.
+- **Comprehensive Team Page:** Dynamic "Meet the Team" page with authentic staff data and professional SVG photos.
+- **Streamlined Contact:** Focus on phone contact (`Call Now`) instead of online quote forms, with "Learn More" for service cards.
+- **Grid Layouts:** Services section uses a 2x2 grid for better visual balance.
+- **Navigation Redesign:** Clean, traditional navigation with organized dropdowns, including "About" and "Meet Our Team" sections.
+- **Scalable Deployment:** Configured for Replit with Gunicorn WSGI server.
+- **Environment Configuration:** Debug mode enabled for development, Gunicorn for production, and automatic DuckDB file creation.
+- **HVAC-Specific Transformation:** Complete transformation from a generic business platform to a specialized HVAC website, including branding, content, and routing.
+- **Data Models:** `contacts` and `services` tables in DuckDB.
+- **Application Workflow:** `main.py` imports `app.py`, which initializes Flask, registers routes, and starts services.
+- **Localization:** Support for Hawaii timezone (Pacific/Honolulu) and local business messaging.
+
+## External Dependencies
+
+**Core Libraries & Frameworks:**
+- **Flask 3.1.1:** Python web framework.
+- **Bootstrap 5.3.0:** Frontend framework for responsive design.
+- **Font Awesome 6.4.0:** Icon library.
+- **Gunicorn 23.0.0:** WSGI server for deployment.
+- **DuckDB:** Local file-based database.
+- **Groq SDK:** For AI functionalities.
+
+**Additional Libraries (Integrated):**
+- **email-validator:** For form validation.
+- **pytz:** For timezone handling.
+
+**Frontend Assets:**
+- **Google Fonts:** Poppins font family.
+- **Custom CSS:** For professional styling, gradients, and animations.
+- **Authentic Images:** Images and SVG icons sourced directly from the original IndoorComfortHSV.com website for brand authenticity.
+- **Video Background:** Used in the hero section.
+
+**Ready for Integration (Available in codebase but not actively used in current Flask app):**
+- **psycopg2-binary:** PostgreSQL adapter.
+- **flask-sqlalchemy:** ORM.
+- **Next.js, React, TypeScript, Tailwind CSS:** Frontend frameworks.
