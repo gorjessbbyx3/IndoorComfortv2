@@ -283,9 +283,9 @@ class EnhancedClientPortalService:
             ]
         }
 
-    except Exception as e:
-        logging.error(f"Error approving quote: {e}")
-        return {'success': False, 'error': 'Failed to process approval'}
+        except Exception as e:
+            logging.error(f"Error approving quote: {e}")
+            return {'success': False, 'error': 'Failed to process approval'}
 
     def _get_client_ip(self) -> str:
         """Get client IP address (simplified for demo)"""

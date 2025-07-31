@@ -14,7 +14,7 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
-runButton = "Project"
+runButton = "Start Flask App"
 
 [[workflows.workflow]]
 name = "Run Flask App"
@@ -71,6 +71,15 @@ mode = "sequential"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "python -c \"import os; os.environ['PORT']='5001'; exec(open('main.py').read())\""
+
+[[workflows.workflow]]
+name = "Start Flask App"
+author = 45713853
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python app.py"
 
 [agent]
 integrations = ["python_openai==1.0.0", "web_scraper==1.0.0", "flask_authentication==1.0.0"]
