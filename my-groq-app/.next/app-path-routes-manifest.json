@@ -1,7 +1,0 @@
-{
-  "/_not-found/page": "/_not-found",
-  "/api/health/route": "/api/health",
-  "/api/groq/route": "/api/groq",
-  "/chat/page": "/chat",
-  "/page": "/"
-}

@@ -1,8 +1,8 @@
-# Business Management Platform Template
+# Clean Business Platform Template
 
 ## Overview
 
-This is a comprehensive Flask-based web application template for service-based businesses. The application features a complete business website with customer-facing services, comprehensive management portal, and business intelligence tools. All business-specific content has been removed to serve as a template for new businesses.
+This is a simplified, clean Flask-based web application template for service-based businesses. The complex business platform has been removed and replaced with a minimal, focused template that uses the proper template structure. Features a clean customer-facing website and basic admin functionality using the organized template system.
 
 ## System Architecture
 
@@ -81,7 +81,7 @@ The application follows a simple Flask MVC pattern with the following structure:
 
 ## Recent Changes
 
-- July 31, 2025. **Template Conversion Complete**: Removed all SPANKKS Construction branding and business-specific content to create a clean business platform template. Updated navigation (Learning Center), contact placeholders (123-456-7890, contact@business.com), generic service categories (General Services, Consultation, Implementation), and footer content. Maintained all backend dashboard functionality, database models, CRM systems, scheduling, analytics, staff management, and customer portal components.
+- July 31, 2025. **Complete Platform Cleanup**: Removed the complex business management platform and replaced it with a clean, simple Flask template. Deleted all unnecessary services, models, analytics, auth systems, file storage, and database components. Created minimal app.py with basic routes, cleaned up template structure to use proper organized templates from templates/ folder, and simplified to essential functionality only. App now runs cleanly with public website templates and basic admin dashboard.
 
 - July 31, 2025. **PostgreSQL to DuckDB Migration**: Completely removed PostgreSQL dependency and converted to DuckDB local file database. Eliminated all database seeding and sample data to create clean empty database ready for authentic business data. Updated dependencies (removed psycopg2-binary, added duckdb), simplified database service layer, and created business_platform.duckdb file. No SQLAlchemy complexity - direct DuckDB connections for better performance and simplicity.
 
