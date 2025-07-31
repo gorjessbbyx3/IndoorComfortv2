@@ -1,4 +1,3 @@
-
 from config.app import app
 
 # Import all routes after app initialization
@@ -7,12 +6,15 @@ try:
     import routes_public
     from routes_admin import register_admin_routes
     register_admin_routes(app)
-    import routes_api  # Add API routes
-    
+
+    # Import and register API routes
+    from routes_api import register_api_routes
+    register_api_routes(app)
+
     # Register enhanced file storage routes
     from routes_file_storage import register_file_storage_routes
     register_file_storage_routes(app)
-    
+
     print("All routes imported successfully")
     print("Enhanced file storage routes registered")
 except ImportError as e:

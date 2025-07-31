@@ -90,35 +90,55 @@ def admin_home_redirect():
         return render_template('admin/dashboard/main.html', stats={})
 
 def get_dashboard_stats():
-    """Get comprehensive dashboard statistics from PostgreSQL only"""
+    """Get comprehensive dashboard statistics from DuckDB"""
     try:
-        import psycopg2
-        import psycopg2.extras
+        from services.duckdb_service import get_duckdb_service
+        db_service = get_duckdb_service()
         
-        with psycopg2.connect(os.environ.get('DATABASE_URL')) as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                # Get authentic data from database
-                cur.execute("SELECT COUNT(*) as count FROM clients")
-                total_clients = cur.fetchone()['count']
+        with db_service.get_connection() as conn:
+            # Get authentic data from DuckDB database
+            try:
+                result = conn.execute("SELECT COUNT(*) as count FROM contacts").fetchone()
+                total_clients = result[0] if result else 0
+            except:
+                total_clients = 0
                 
-                cur.execute("SELECT COUNT(*) as count FROM quotes")
-                total_quotes = cur.fetchone()['count']
+            try:
+                result = conn.execute("SELECT COUNT(*) as count FROM quotes").fetchone()
+                total_quotes = result[0] if result else 0
+            except:
+                total_quotes = 0
                 
-                cur.execute("SELECT COALESCE(SUM(amount_due), 0) as revenue FROM invoices WHERE status = 'paid'")
-                total_revenue = float(cur.fetchone()['revenue'])
+            try:
+                result = conn.execute("SELECT COALESCE(SUM(total_amount), 0) as revenue FROM invoices WHERE status = 'paid'").fetchone()
+                total_revenue = float(result[0]) if result and result[0] else 0.0
+            except:
+                total_revenue = 0.0
                 
-                cur.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')")
-                active_jobs = cur.fetchone()['count']
+            try:
+                result = conn.execute("SELECT COUNT(*) as count FROM jobs WHERE status IN ('scheduled', 'in_progress')").fetchone()
+                active_jobs = result[0] if result else 0
+            except:
+                active_jobs = 0
                 
-                cur.execute("SELECT COUNT(*) as count FROM quotes WHERE status = 'pending'")
-                pending_quotes = cur.fetchone()['count']
+            try:
+                result = conn.execute("SELECT COUNT(*) as count FROM quotes WHERE status = 'pending'").fetchone()
+                pending_quotes = result[0] if result else 0
+            except:
+                pending_quotes = 0
                 
-                cur.execute("SELECT COUNT(*) as count FROM invoices WHERE status = 'overdue'")
-                overdue_invoices = cur.fetchone()['count']
+            try:
+                result = conn.execute("SELECT COUNT(*) as count FROM invoices WHERE status = 'overdue'").fetchone()
+                overdue_invoices = result[0] if result else 0
+            except:
+                overdue_invoices = 0
                 
-                # Get upcoming jobs
-                cur.execute("SELECT * FROM jobs WHERE status = 'scheduled' ORDER BY created_at DESC LIMIT 5")
-                upcoming_jobs = [dict(row) for row in cur.fetchall()]
+            # Get upcoming jobs
+            try:
+                upcoming_jobs_result = conn.execute("SELECT * FROM jobs WHERE status = 'scheduled' ORDER BY created_at DESC LIMIT 5").fetchall()
+                upcoming_jobs = [dict(zip([desc[0] for desc in conn.description], row)) for row in upcoming_jobs_result]
+            except:
+                upcoming_jobs = []
                 
                 stats = {
                     'overview': {

@@ -1,3 +1,80 @@
+
+from flask import Blueprint, jsonify, request
+from services.duckdb_service import get_duckdb_service
+import logging
+
+api_bp = Blueprint('api', __name__, url_prefix='/api')
+
+@api_bp.route('/dashboard-metrics')
+def dashboard_metrics():
+    """Get dashboard metrics from DuckDB"""
+    try:
+        db_service = get_duckdb_service()
+        
+        with db_service.get_connection() as conn:
+            # Get counts from each table
+            stats = {
+                'total_quotes': 0,
+                'pending_quotes': 0,
+                'accepted_quotes': 0,
+                'total_contacts': 0,
+                'total_invoices': 0,
+                'total_revenue': 0.0
+            }
+            
+            try:
+                result = conn.execute("SELECT COUNT(*) FROM quotes").fetchone()
+                stats['total_quotes'] = result[0] if result else 0
+            except:
+                pass
+                
+            try:
+                result = conn.execute("SELECT COUNT(*) FROM quotes WHERE status = 'pending'").fetchone()
+                stats['pending_quotes'] = result[0] if result else 0
+            except:
+                pass
+                
+            try:
+                result = conn.execute("SELECT COUNT(*) FROM quotes WHERE status = 'accepted'").fetchone()
+                stats['accepted_quotes'] = result[0] if result else 0
+            except:
+                pass
+                
+            try:
+                result = conn.execute("SELECT COUNT(*) FROM contacts").fetchone()
+                stats['total_contacts'] = result[0] if result else 0
+            except:
+                pass
+                
+            try:
+                result = conn.execute("SELECT COALESCE(SUM(total_amount), 0) FROM invoices WHERE status = 'paid'").fetchone()
+                stats['total_revenue'] = float(result[0]) if result and result[0] else 0.0
+            except:
+                pass
+            
+            return jsonify({
+                'success': True,
+                'stats': stats
+            })
+            
+    except Exception as e:
+        logging.error(f"Dashboard metrics error: {e}")
+        return jsonify({
+            'success': False,
+            'error': str(e),
+            'stats': {
+                'total_quotes': 0,
+                'pending_quotes': 0,
+                'accepted_quotes': 0,
+                'total_contacts': 0,
+                'total_invoices': 0,
+                'total_revenue': 0.0
+            }
+        }), 500
+
+def register_api_routes(app):
+    app.register_blueprint(api_bp)
+
 from flask import request, jsonify
 from datetime import datetime
 import logging

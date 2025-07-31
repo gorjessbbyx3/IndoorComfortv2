@@ -11,17 +11,30 @@ logger = logging.getLogger(__name__)
 
 class DuckDBService:
     def __init__(self, db_path=None):
-        # Use MotherDuck cloud database instead of local file
+        # Try MotherDuck first, but fallback to local on any error
         self.motherduck_token = os.environ.get('MOTHERDUCK_TOKEN')
-        if self.motherduck_token:
-            # Connect to MotherDuck cloud database
-            self.connection_string = f"md:?motherduck_token={self.motherduck_token}"
-            logger.info("Using MotherDuck cloud database")
-        else:
-            # Fallback to local DuckDB if no MotherDuck token
+        self.use_motherduck = False
+        
+        if self.motherduck_token and len(self.motherduck_token.split('.')) == 3:
+            try:
+                # Test MotherDuck connection
+                test_conn = duckdb.connect(f"md:?motherduck_token={self.motherduck_token}")
+                test_conn.execute("SELECT 1")
+                test_conn.close()
+                
+                self.connection_string = f"md:?motherduck_token={self.motherduck_token}"
+                self.use_motherduck = True
+                logger.info("✓ Using MotherDuck cloud database")
+            except Exception as e:
+                logger.warning(f"MotherDuck connection failed: {e}")
+                self.use_motherduck = False
+        
+        if not self.use_motherduck:
+            # Fallback to local DuckDB
             self.db_path = db_path or 'business_platform.duckdb'
             self.connection_string = self.db_path
-            logger.warning("No MOTHERDUCK_TOKEN found, using local DuckDB")
+            logger.info("📁 Using local DuckDB database")
+            
         self.init_database()
     
     def get_connection(self):
@@ -181,8 +194,79 @@ class DuckDBService:
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_file_id ON file_access_log(file_id)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_date ON file_access_log(access_date)")
                 
+                # Create consultations table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS consultations (
+                        id INTEGER PRIMARY KEY,
+                        name VARCHAR(255) NOT NULL,
+                        email VARCHAR(255) NOT NULL,
+                        phone VARCHAR(20),
+                        service VARCHAR(100),
+                        preferred_date DATE,
+                        description TEXT,
+                        budget_range VARCHAR(50),
+                        status VARCHAR(20) DEFAULT 'pending',
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    )
+                """)
+                
+                # Create quotes table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS quotes (
+                        id INTEGER PRIMARY KEY,
+                        contact_id INTEGER,
+                        service_type VARCHAR(100),
+                        total_amount DECIMAL(10,2),
+                        valid_until DATE,
+                        status VARCHAR(20) DEFAULT 'pending',
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        items_json TEXT,
+                        notes TEXT
+                    )
+                """)
+                
+                # Create contacts table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS contacts (
+                        id INTEGER PRIMARY KEY,
+                        name VARCHAR(255) NOT NULL,
+                        email VARCHAR(255),
+                        phone VARCHAR(20),
+                        address TEXT,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        status VARCHAR(20) DEFAULT 'active'
+                    )
+                """)
+                
+                # Create invoices table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS invoices (
+                        id INTEGER PRIMARY KEY,
+                        contact_id INTEGER,
+                        quote_id INTEGER,
+                        total_amount DECIMAL(10,2),
+                        status VARCHAR(20) DEFAULT 'pending',
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        due_date DATE
+                    )
+                """)
+                
+                # Create jobs table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS jobs (
+                        id INTEGER PRIMARY KEY,
+                        contact_id INTEGER,
+                        quote_id INTEGER,
+                        status VARCHAR(20) DEFAULT 'scheduled',
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        scheduled_date DATE,
+                        service_type VARCHAR(100)
+                    )
+                """)
+                
                 # Create or use database in MotherDuck
-                if self.motherduck_token:
+                if self.use_motherduck:
                     db_name = os.environ.get('MOTHERDUCK_DATABASE', 'business_platform')
                     conn.execute(f"CREATE DATABASE IF NOT EXISTS {db_name}")
                     conn.execute(f"USE {db_name}")
