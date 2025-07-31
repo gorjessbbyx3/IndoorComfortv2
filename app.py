@@ -2,6 +2,7 @@ import os
 import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
 from services.duckdb_service import DuckDBService
+from utils.template_helpers import register_template_helpers
 
 # Configure logging
 logging.basicConfig(
@@ -12,6 +13,9 @@ logging.basicConfig(
 # Initialize Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "template-secret-key-2025")
+
+# Register template helpers
+register_template_helpers(app)
 
 # Initialize DuckDB service (MotherDuck cloud storage)
 db_service = DuckDBService()

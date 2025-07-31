@@ -11,14 +11,65 @@ import string
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 import pytz
+from flask import request
 
 class EnhancedClientPortalService:
     def __init__(self):
-        self.hawaii_tz = pytz.timezone('Pacific/Honolulu')
         self.portal_auth_file = 'data/portal_auth.json'
         self.quote_approvals_file = 'data/quote_approvals.json'
         self.portal_sessions_file = 'data/portal_sessions.json'
         self._ensure_data_files()
+    
+    def get_user_timezone(self):
+        """Get user timezone, defaulting to Hawaii if not detected"""
+        try:
+            # Try to get timezone from browser or session
+            user_tz = None
+            
+            # Check for timezone in request headers (would be set by frontend JS)
+            if request and hasattr(request, 'headers'):
+                tz_header = request.headers.get('X-User-Timezone')
+                if tz_header:
+                    try:
+                        return pytz.timezone(tz_header)
+                    except:
+                        pass
+                
+                # Basic detection from Accept-Language
+                accept_lang = request.headers.get('Accept-Language', '')
+                timezone_map = {
+                    'en-US': 'America/New_York',
+                    'en-GB': 'Europe/London', 
+                    'de': 'Europe/Berlin',
+                    'fr': 'Europe/Paris',
+                    'ja': 'Asia/Tokyo',
+                    'zh': 'Asia/Shanghai',
+                    'es': 'Europe/Madrid',
+                    'pt': 'America/Sao_Paulo',
+                    'ru': 'Europe/Moscow',
+                    'it': 'Europe/Rome'
+                }
+                
+                for lang, tz in timezone_map.items():
+                    if lang in accept_lang.lower():
+                        user_tz = tz
+                        break
+            
+            # Default to Hawaii if no detection
+            if not user_tz:
+                user_tz = 'Pacific/Honolulu'
+                
+            return pytz.timezone(user_tz)
+            
+        except Exception:
+            # Fallback to Hawaii timezone
+            return pytz.timezone('Pacific/Honolulu')
+    
+    def get_current_time(self):
+        """Get current time in user's timezone"""
+        user_tz = self.get_user_timezone()
+        utc_now = datetime.utcnow().replace(tzinfo=pytz.UTC)
+        return utc_now.astimezone(user_tz)
     
     def _ensure_data_files(self):
         """Ensure portal data files exist"""
@@ -38,12 +89,13 @@ class EnhancedClientPortalService:
         auth_data = self._load_portal_auth()
         
         portal_key = f"{client_id}/{job_id}"
+        current_time = self.get_current_time()
         auth_data[portal_key] = {
             'pin': pin,
             'client_id': client_id,
             'job_id': job_id,
-            'created_at': datetime.now(self.hawaii_tz).isoformat(),
-            'expires_at': (datetime.now(self.hawaii_tz) + timedelta(days=90)).isoformat(),
+            'created_at': current_time.isoformat(),
+            'expires_at': (current_time + timedelta(days=90)).isoformat(),
             'access_count': 0,
             'last_access': None,
             'status': 'active'
@@ -83,16 +135,17 @@ class EnhancedClientPortalService:
         
         # Check expiration
         expires_at = datetime.fromisoformat(auth_record['expires_at'])
-        if datetime.now(self.hawaii_tz) > expires_at:
-            return {'success': False, 'error': 'Access expired. Please contact SPANKKS Construction.'}
+        current_time = self.get_current_time()
+        if current_time > expires_at:
+            return {'success': False, 'error': 'Access expired. Please contact Indoor Comfort Systems.'}
         
         # Check status
         if auth_record['status'] != 'active':
-            return {'success': False, 'error': 'Access deactivated. Please contact SPANKKS Construction.'}
+            return {'success': False, 'error': 'Access deactivated. Please contact Indoor Comfort Systems.'}
         
         # Update access tracking
         auth_record['access_count'] += 1
-        auth_record['last_access'] = datetime.now(self.hawaii_tz).isoformat()
+        auth_record['last_access'] = current_time.isoformat()
         auth_data[portal_key] = auth_record
         self._save_portal_auth(auth_data)
         
@@ -119,12 +172,13 @@ class EnhancedClientPortalService:
             sessions = {}
         
         # Store session
+        current_time = self.get_current_time()
         sessions[session_token] = {
             'client_id': client_id,
             'job_id': job_id,
             'access_level': 'client',
-            'created_at': datetime.now(self.hawaii_tz).isoformat(),
-            'expires_at': (datetime.now(self.hawaii_tz) + timedelta(hours=8)).isoformat(),
+            'created_at': current_time.isoformat(),
+            'expires_at': (current_time + timedelta(hours=8)).isoformat(),
             'active': True
         }
         
@@ -148,7 +202,7 @@ class EnhancedClientPortalService:
         
         # Check expiration
         expires_at = datetime.fromisoformat(session['expires_at'])
-        if datetime.now(self.hawaii_tz) > expires_at:
+        if self.get_current_time() > expires_at:
             # Mark session as expired
             session['active'] = False
             with open(self.portal_sessions_file, 'w') as f:

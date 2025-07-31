@@ -282,6 +282,43 @@
     <script>
     // Enhanced button functionality for navigation
     document.addEventListener('DOMContentLoaded', function() {
+        // Detect and send user timezone
+        try {
+            const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            
+            // Set timezone in session storage for future requests
+            sessionStorage.setItem('userTimezone', userTimezone);
+            
+            // Send timezone header with future AJAX requests
+            const originalFetch = window.fetch;
+            window.fetch = function(...args) {
+                if (args[1]) {
+                    args[1].headers = args[1].headers || {};
+                    args[1].headers['X-User-Timezone'] = userTimezone;
+                } else {
+                    args[1] = {
+                        headers: {
+                            'X-User-Timezone': userTimezone
+                        }
+                    };
+                }
+                return originalFetch.apply(this, args);
+            };
+            
+            // Also set for XMLHttpRequest
+            const originalOpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function(...args) {
+                const result = originalOpen.apply(this, args);
+                this.setRequestHeader('X-User-Timezone', userTimezone);
+                return result;
+            };
+            
+            console.log('User timezone detected:', userTimezone);
+            
+        } catch (e) {
+            console.warn('Could not detect user timezone:', e);
+        }
+        
         // Add click tracking and animations for CTA buttons
         const callButtons = document.querySelectorAll('a[href^="tel:"]');
         
