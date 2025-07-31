@@ -35,3 +35,8 @@ pillow
 requests
 trafilatura
 urllib3
+trafilatura
+beautifulsoup4
+pillow
+requests
+trafilatura
