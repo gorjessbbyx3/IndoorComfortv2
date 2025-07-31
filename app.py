@@ -74,7 +74,7 @@ def get_services():
 def home():
     """Home page"""
     services = get_services()
-    return render_template('public/air_conditioning.html', services=services[:3])
+    return render_template('public/home.html', services=services[:3])
 
 @app.route('/about')
 def about():
