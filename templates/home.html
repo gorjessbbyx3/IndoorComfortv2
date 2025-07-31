@@ -1,12 +1,741 @@
 
 {% extends "public/base.html" %}
 
-{% block title %}Business Platform - Professional Services{% endblock %}
+{% block title %}Indoor Comfort HSV - Premier HVAC Services in Huntsville, Alabama{% endblock %}
 
 {% block content %}
-<div class="container" style="margin-top: 120px;">
-    <h1>Welcome to Business Platform</h1>
-    <p>Professional service management platform for your business needs.</p>
-    <a href="{{ url_for('public_consultation') }}" class="btn btn-primary btn-lg me-3">Get Started</a>
+<!-- Emergency Alert Bar -->
+<div class="emergency-alert bg-danger text-white py-2">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>24/7 Emergency HVAC Service Available</strong> - System failure? Call now!
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="tel:256-885-0430" class="btn btn-light btn-sm">
+                    <i class="fas fa-phone me-1"></i>(256) 885-0430
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div class="hero-background">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold text-white mb-4">
+                    Huntsville's #1 HVAC Experts
+                </h1>
+                <p class="lead text-white mb-4">
+                    Reliable heating, cooling, and indoor air quality solutions for North Alabama homes and businesses. 25+ years of trusted service.
+                </p>
+                <div class="hero-features mb-4">
+                    <div class="feature-item">
+                        <i class="fas fa-clock text-warning"></i>
+                        <span>24/7 Emergency Service</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-certificate text-warning"></i>
+                        <span>Licensed & Insured</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star text-warning"></i>
+                        <span>5-Star Customer Rating</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="/quote-request" class="btn btn-warning btn-lg me-3">
+                        <i class="fas fa-calculator me-2"></i>Get Free Quote
+                    </a>
+                    <a href="tel:256-885-0430" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                </div>
+                <div class="trust-indicators mt-4">
+                    <div class="trust-badge">BBB A+ Rated</div>
+                    <div class="trust-badge">Licensed & Insured</div>
+                    <div class="trust-badge">NATE Certified</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-form-card">
+                    <h3 class="text-center mb-4">Get Your Free Estimate</h3>
+                    <form id="heroQuoteForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="tel" class="form-control" name="phone" placeholder="Phone Number" required>
+                            </div>
+                            <div class="col-12">
+                                <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+                            </div>
+                            <div class="col-12">
+                                <select class="form-select" name="service_type" required>
+                                    <option value="">Select Service Needed</option>
+                                    <option value="ac_repair">AC Repair</option>
+                                    <option value="ac_installation">AC Installation</option>
+                                    <option value="heating_repair">Heating Repair</option>
+                                    <option value="heating_installation">Heating Installation</option>
+                                    <option value="maintenance">Maintenance Service</option>
+                                    <option value="emergency">Emergency Service</option>
+                                    <option value="consultation">Free Consultation</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control" name="description" rows="2" 
+                                         placeholder="Brief description of your needs (optional)"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-paper-plane me-2"></i>Get Free Quote
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-muted text-center mt-2 small">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            No obligation • Free estimates • Same-day response
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Categories -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Complete HVAC Solutions</h2>
+            <p class="lead text-muted">From emergency repairs to new installations, we've got you covered</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="service-category-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h4>Air Conditioning</h4>
+                    <p>Professional AC installation, repair, and maintenance services for optimal cooling comfort.</p>
+                    <ul class="service-list">
+                        <li>AC Installation & Replacement</li>
+                        <li>Emergency AC Repair</li>
+                        <li>Preventive Maintenance</li>
+                        <li>Energy Efficiency Upgrades</li>
+                    </ul>
+                    <div class="service-actions mt-auto">
+                        <a href="/air-conditioning" class="btn btn-outline-primary">Learn More</a>
+                        <a href="/quote-request" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="service-category-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h4>Heating Services</h4>
+                    <p>Reliable heating solutions including furnaces, heat pumps, and emergency heating repairs.</p>
+                    <ul class="service-list">
+                        <li>Furnace Installation & Repair</li>
+                        <li>Heat Pump Services</li>
+                        <li>Emergency Heating Repair</li>
+                        <li>System Diagnostics</li>
+                    </ul>
+                    <div class="service-actions mt-auto">
+                        <a href="/heating" class="btn btn-outline-primary">Learn More</a>
+                        <a href="/quote-request" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="service-category-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Indoor Air Quality</h4>
+                    <p>Improve your home's air quality with professional purification and ventilation solutions.</p>
+                    <ul class="service-list">
+                        <li>Air Purification Systems</li>
+                        <li>Ductwork Services</li>
+                        <li>Ventilation Solutions</li>
+                        <li>Humidity Control</li>
+                    </ul>
+                    <div class="service-actions mt-auto">
+                        <a href="/indoor-air-quality" class="btn btn-outline-primary">Learn More</a>
+                        <a href="/quote-request" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Why Huntsville Trusts Us</h2>
+            <p class="lead text-muted">25+ years of excellence in HVAC services</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="why-choose-item text-center">
+                    <div class="why-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5>24/7 Emergency Service</h5>
+                    <p>Round-the-clock emergency repairs when you need us most.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="why-choose-item text-center">
+                    <div class="why-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h5>Licensed & Insured</h5>
+                    <p>Fully licensed, bonded, and insured for your peace of mind.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="why-choose-item text-center">
+                    <div class="why-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h5>Expert Technicians</h5>
+                    <p>NATE-certified technicians with extensive training and experience.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="why-choose-item text-center">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Satisfaction Guarantee</h5>
+                    <p>100% satisfaction guarantee on all our work and services.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Areas Map -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold mb-4">Serving North Alabama</h2>
+                <p class="lead mb-4">
+                    We proudly serve Huntsville and surrounding communities with professional HVAC services.
+                </p>
+                <div class="service-areas-list">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Huntsville</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Madison</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Decatur</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Athens</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Owens Cross Roads</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="area-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>& 30-mile radius</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="/service-areas" class="btn btn-primary">View Full Service Area</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-area-map">
+                    <div id="serviceAreaMap" class="map-container">
+                        <div class="text-center p-4">
+                            <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                            <h5>Service Area Coverage</h5>
+                            <p class="text-muted">Huntsville, Madison, Decatur, Athens & surrounding areas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Testimonials -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">What Our Customers Say</h2>
+            <p class="lead">Don't just take our word for it - hear from satisfied customers</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Outstanding service! They replaced our entire HVAC system quickly and professionally. The team was courteous and cleaned up perfectly."
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Sarah Johnson</strong>
+                        <span>Madison, AL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Emergency AC repair on a Sunday! They came out within 2 hours and had us cool again. Highly recommend their emergency service."
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Mike Davis</strong>
+                        <span>Huntsville, AL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Professional, honest, and fair pricing. They explained everything clearly and didn't try to oversell. Great experience!"
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Lisa Chen</strong>
+                        <span>Decatur, AL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="/testimonials" class="btn btn-light btn-lg">
+                Read More Reviews <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Financing Options -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold mb-4">Flexible Financing Available</h2>
+                <p class="lead mb-4">
+                    Don't let budget concerns keep you from comfort. We offer flexible financing options to fit your needs.
+                </p>
+                <div class="financing-features">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>0% Interest Options Available</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Quick Online Application</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Same-Day Approval</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Flexible Payment Terms</span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="/financing" class="btn btn-primary btn-lg">
+                        Learn About Financing <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="financing-visual text-center">
+                    <i class="fas fa-credit-card fa-5x text-primary mb-4"></i>
+                    <h4>Financing Options Available</h4>
+                    <p class="text-muted">Flexible payment plans to fit your budget</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-secondary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 fw-bold mb-3">Ready to Get Started?</h2>
+                <p class="lead mb-0">
+                    Contact us today for a free estimate on your HVAC needs. We're here to help!
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="tel:256-885-0430" class="btn btn-warning btn-lg me-3">
+                    <i class="fas fa-phone me-2"></i>Call Now
+                </a>
+                <a href="/quote-request" class="btn btn-outline-light btn-lg">
+                    Get Quote
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* HVAC-Specific Styles */
+:root {
+    --hvac-primary: #1a5f3f;
+    --hvac-secondary: #007bff;
+    --hvac-accent: #ffc107;
+    --hvac-success: #28a745;
+    --hvac-danger: #dc3545;
+}
+
+/* Emergency Alert */
+.emergency-alert {
+    position: relative;
+    z-index: 1030;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--hvac-primary) 0%, var(--hvac-secondary) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 500;
+}
+
+.feature-item i {
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.hero-form-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.trust-indicators {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.trust-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+}
+
+/* Service Category Cards */
+.service-category-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--hvac-primary), var(--hvac-secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.service-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.service-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.service-list li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--hvac-success);
+    font-weight: bold;
+}
+
+.service-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 1rem;
+}
+
+/* Why Choose Us */
+.why-choose-item {
+    padding: 2rem 1rem;
+}
+
+.why-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--hvac-primary), var(--hvac-secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.why-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+/* Service Areas */
+.area-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.map-container {
+    height: 300px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #dee2e6;
+}
+
+/* Testimonials */
+.testimonial-card {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.stars {
+    color: #ffc107;
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.testimonial-author {
+    text-align: center;
+}
+
+.testimonial-author strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.testimonial-author span {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-features {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-form-card {
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .service-actions {
+        flex-direction: column;
+    }
+    
+    .trust-indicators {
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    
+    .emergency-alert .col-md-4 {
+        text-align: center !important;
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-actions .btn {
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Hero form submission
+document.getElementById('heroQuoteForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    try {
+        // Show loading state
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+        submitBtn.disabled = true;
+        
+        // For now, redirect to full quote form with pre-filled data
+        const params = new URLSearchParams(data);
+        window.location.href = '/quote-request?' + params.toString();
+        
+    } catch (error) {
+        console.error('Form submission error:', error);
+        alert('There was an error submitting your request. Please try again or call us directly.');
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth scrolling to anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
 {% endblock %}

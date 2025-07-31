@@ -1,0 +1,450 @@
+{% extends "public/base.html" %}
+{% block title %}Customer Reviews & Testimonials - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">What Our Customers Say</h1>
+        <p class="lead">Real reviews from satisfied customers across North Alabama</p>
+        <div class="rating-summary">
+            <div class="stars mb-2">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="text-muted">4.9/5 stars based on 150+ reviews</p>
+        </div>
+    </div>
+
+    <!-- Featured Testimonials -->
+    <section class="mb-5">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="customer-photo">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <div class="customer-info">
+                            <h5>Sarah Johnson</h5>
+                            <p class="text-muted mb-1">Madison, AL</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Outstanding service from start to finish! They replaced our entire HVAC system in one day. The technicians were professional, clean, and explained everything clearly. Our energy bill has already dropped by 30%!"</p>
+                    </div>
+                    <div class="service-details">
+                        <small class="text-muted">Service: Complete HVAC System Replacement</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="customer-photo">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <div class="customer-info">
+                            <h5>Mike Davis</h5>
+                            <p class="text-muted mb-1">Huntsville, AL</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Emergency AC repair on a Sunday afternoon in July! They came out within 2 hours and had us cool again before dinner. Fair pricing and honest service. Highly recommend for emergency repairs."</p>
+                    </div>
+                    <div class="service-details">
+                        <small class="text-muted">Service: Emergency AC Repair</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="customer-photo">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <div class="customer-info">
+                            <h5>Lisa Chen</h5>
+                            <p class="text-muted mb-1">Decatur, AL</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Professional, honest, and fair pricing. They didn't try to oversell us and provided multiple options. The installation was perfect and they cleaned up everything. Great experience!"</p>
+                    </div>
+                    <div class="service-details">
+                        <small class="text-muted">Service: Heat Pump Installation</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Reviews -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4">More Customer Reviews</h2>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="customer-info">
+                            <h6>Robert Thompson</h6>
+                            <p class="text-muted mb-1">Athens, AL</p>
+                            <div class="stars small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Annual maintenance service was thorough and professional. They caught a small issue before it became expensive. Definitely scheduling again next year."</p>
+                        <small class="text-muted">Maintenance Service</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="customer-info">
+                            <h6>Jennifer Martinez</h6>
+                            <p class="text-muted mb-1">Madison, AL</p>
+                            <div class="stars small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Fast response for ductwork cleaning. They showed me before and after photos - amazing difference! House feels fresher and AC works better."</p>
+                        <small class="text-muted">Ductwork Cleaning</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="customer-info">
+                            <h6>David Wilson</h6>
+                            <p class="text-muted mb-1">Huntsville, AL</p>
+                            <div class="stars small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Excellent furnace repair service. Arrived on time, diagnosed quickly, and fixed the problem for a fair price. Very knowledgeable technician."</p>
+                        <small class="text-muted">Furnace Repair</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="customer-info">
+                            <h6>Amanda Foster</h6>
+                            <p class="text-muted mb-1">Owens Cross Roads, AL</p>
+                            <div class="stars small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Indoor air quality system installation was perfect. My allergies have improved significantly. Professional installation and great follow-up service."</p>
+                        <small class="text-muted">Air Purification System</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="py-5 bg-light rounded mb-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Customers Trust Us</h2>
+            <div class="row g-4 text-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="trust-metric">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h4>500+</h4>
+                        <p>Satisfied Customers</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="trust-metric">
+                        <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                        <h4>4.9/5</h4>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="trust-metric">
+                        <i class="fas fa-calendar fa-3x text-success mb-3"></i>
+                        <h4>25+</h4>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="trust-metric">
+                        <i class="fas fa-certificate fa-3x text-info mb-3"></i>
+                        <h4>100%</h4>
+                        <p>Licensed & Insured</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leave a Review -->
+    <section class="text-center py-5 bg-primary text-white rounded">
+        <h2>Had a Great Experience?</h2>
+        <p class="lead mb-4">We'd love to hear about your experience with Indoor Comfort HSV</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form id="reviewForm" class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" name="customer_name" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="col-12">
+                            <div class="star-rating mb-3">
+                                <span class="text-white me-2">Your Rating:</span>
+                                <div class="rating-input">
+                                    <i class="fas fa-star" data-rating="1"></i>
+                                    <i class="fas fa-star" data-rating="2"></i>
+                                    <i class="fas fa-star" data-rating="3"></i>
+                                    <i class="fas fa-star" data-rating="4"></i>
+                                    <i class="fas fa-star" data-rating="5"></i>
+                                </div>
+                                <input type="hidden" name="rating" id="ratingValue" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control" name="review_text" rows="3" 
+                                     placeholder="Tell us about your experience..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-light btn-lg">
+                                <i class="fas fa-star me-2"></i>Submit Review
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+.rating-summary .stars {
+    color: #ffc107;
+    font-size: 1.5rem;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.testimonial-card.featured {
+    border-top: 4px solid var(--primary-color);
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.customer-photo {
+    margin-right: 1rem;
+}
+
+.customer-info h5, .customer-info h6 {
+    margin-bottom: 0.25rem;
+}
+
+.stars {
+    color: #ffc107;
+}
+
+.stars.small {
+    font-size: 0.9rem;
+}
+
+.testimonial-content {
+    margin-bottom: 1rem;
+}
+
+.testimonial-content p {
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.service-details {
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
+}
+
+.trust-metric {
+    padding: 1rem;
+}
+
+.trust-metric h4 {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.star-rating {
+    text-align: center;
+}
+
+.rating-input {
+    display: inline-block;
+    margin: 0 1rem;
+}
+
+.rating-input i {
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    margin: 0 0.25rem;
+}
+
+.rating-input i:hover,
+.rating-input i.active {
+    color: #ffc107;
+}
+
+@media (max-width: 768px) {
+    .testimonial-header {
+        text-align: center;
+        flex-direction: column;
+    }
+    
+    .customer-photo {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+</style>
+
+<script>
+// Star rating functionality
+document.querySelectorAll('.rating-input i').forEach(star => {
+    star.addEventListener('click', function() {
+        const rating = parseInt(this.dataset.rating);
+        document.getElementById('ratingValue').value = rating;
+        
+        // Update star display
+        document.querySelectorAll('.rating-input i').forEach((s, index) => {
+            if (index < rating) {
+                s.classList.add('active');
+            } else {
+                s.classList.remove('active');
+            }
+        });
+    });
+    
+    star.addEventListener('mouseover', function() {
+        const rating = parseInt(this.dataset.rating);
+        
+        document.querySelectorAll('.rating-input i').forEach((s, index) => {
+            if (index < rating) {
+                s.style.color = '#ffc107';
+            } else {
+                s.style.color = 'rgba(255,255,255,0.3)';
+            }
+        });
+    });
+});
+
+document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+    const currentRating = parseInt(document.getElementById('ratingValue').value) || 0;
+    
+    document.querySelectorAll('.rating-input i').forEach((s, index) => {
+        if (index < currentRating) {
+            s.style.color = '#ffc107';
+        } else {
+            s.style.color = 'rgba(255,255,255,0.3)';
+        }
+    });
+});
+
+// Review form submission
+document.getElementById('reviewForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    if (!data.rating) {
+        alert('Please select a star rating');
+        return;
+    }
+    
+    // Show success message
+    alert('Thank you for your review! We appreciate your feedback.');
+    this.reset();
+    document.getElementById('ratingValue').value = '';
+    document.querySelectorAll('.rating-input i').forEach(s => {
+        s.classList.remove('active');
+        s.style.color = 'rgba(255,255,255,0.3)';
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,438 @@
+{% extends "public/base.html" %}
+{% block title %}Get Your Free HVAC Quote - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="quote-form-container">
+                <div class="text-center mb-4">
+                    <h1 class="display-5 fw-bold">Get Your Free HVAC Quote</h1>
+                    <p class="lead">Tell us about your project and we'll provide a detailed estimate</p>
+                </div>
+
+                <form id="quoteRequestForm" class="needs-validation" novalidate>
+                    <!-- Step 1: Contact Information -->
+                    <div class="form-step" id="step1">
+                        <h3 class="step-title">
+                            <span class="step-number">1</span>
+                            Contact Information
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" name="customer_name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" name="phone" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Street Address *</label>
+                                <input type="text" class="form-control" name="address" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">City *</label>
+                                <input type="text" class="form-control" name="city" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">State</label>
+                                <select class="form-select" name="state">
+                                    <option value="AL" selected>Alabama</option>
+                                    <option value="TN">Tennessee</option>
+                                    <option value="GA">Georgia</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">ZIP Code</label>
+                                <input type="text" class="form-control" name="zip_code">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Best Time to Contact</label>
+                                <select class="form-select" name="best_time">
+                                    <option value="">Any time</option>
+                                    <option value="morning">Morning (8AM-12PM)</option>
+                                    <option value="afternoon">Afternoon (12PM-5PM)</option>
+                                    <option value="evening">Evening (5PM-8PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation mt-4">
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                Next Step <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service Details -->
+                    <div class="form-step d-none" id="step2">
+                        <h3 class="step-title">
+                            <span class="step-number">2</span>
+                            Service Details
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">What service do you need? *</label>
+                                <select class="form-select" name="service_type" required>
+                                    <option value="">Select a service</option>
+                                    <option value="ac_installation">AC Installation/Replacement</option>
+                                    <option value="ac_repair">AC Repair</option>
+                                    <option value="heating_installation">Heating Installation</option>
+                                    <option value="heating_repair">Heating Repair</option>
+                                    <option value="maintenance">Maintenance Service</option>
+                                    <option value="indoor_air_quality">Indoor Air Quality</option>
+                                    <option value="emergency">Emergency Service</option>
+                                    <option value="commercial">Commercial HVAC</option>
+                                    <option value="consultation">Free Consultation</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Timeline</label>
+                                <select class="form-select" name="timeline">
+                                    <option value="">When do you need this done?</option>
+                                    <option value="asap">ASAP / Emergency</option>
+                                    <option value="this_week">This week</option>
+                                    <option value="next_week">Next week</option>
+                                    <option value="this_month">This month</option>
+                                    <option value="next_month">Next month</option>
+                                    <option value="flexible">I'm flexible</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Budget Range</label>
+                                <select class="form-select" name="budget_range">
+                                    <option value="">Select budget range</option>
+                                    <option value="under_500">Under $500</option>
+                                    <option value="500_1500">$500 - $1,500</option>
+                                    <option value="1500_3000">$1,500 - $3,000</option>
+                                    <option value="3000_5000">$3,000 - $5,000</option>
+                                    <option value="5000_10000">$5,000 - $10,000</option>
+                                    <option value="over_10000">Over $10,000</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Description of Issue/Project</label>
+                                <textarea class="form-control" name="description" rows="4" 
+                                         placeholder="Please describe your HVAC needs, current issues, or project details..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation mt-4">
+                            <button type="button" class="btn btn-outline-secondary me-2" onclick="prevStep()">
+                                <i class="fas fa-arrow-left me-2"></i>Previous
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                Next Step <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Property Information -->
+                    <div class="form-step d-none" id="step3">
+                        <h3 class="step-title">
+                            <span class="step-number">3</span>
+                            Property Information
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Home Type</label>
+                                <select class="form-select" name="home_type">
+                                    <option value="">Select home type</option>
+                                    <option value="single_family">Single Family Home</option>
+                                    <option value="townhouse">Townhouse</option>
+                                    <option value="condo">Condo/Apartment</option>
+                                    <option value="mobile_home">Mobile Home</option>
+                                    <option value="commercial">Commercial Building</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Square Footage</label>
+                                <select class="form-select" name="square_footage">
+                                    <option value="">Select square footage</option>
+                                    <option value="under_1000">Under 1,000 sq ft</option>
+                                    <option value="1000_1500">1,000 - 1,500 sq ft</option>
+                                    <option value="1500_2000">1,500 - 2,000 sq ft</option>
+                                    <option value="2000_2500">2,000 - 2,500 sq ft</option>
+                                    <option value="2500_3000">2,500 - 3,000 sq ft</option>
+                                    <option value="over_3000">Over 3,000 sq ft</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Year Built</label>
+                                <select class="form-select" name="year_built">
+                                    <option value="">When was it built?</option>
+                                    <option value="2020_newer">2020 or newer</option>
+                                    <option value="2010_2019">2010-2019</option>
+                                    <option value="2000_2009">2000-2009</option>
+                                    <option value="1990_1999">1990-1999</option>
+                                    <option value="1980_1989">1980-1989</option>
+                                    <option value="before_1980">Before 1980</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Number of Stories</label>
+                                <select class="form-select" name="stories">
+                                    <option value="">Select stories</option>
+                                    <option value="1">1 Story</option>
+                                    <option value="2">2 Stories</option>
+                                    <option value="3">3 Stories</option>
+                                    <option value="split">Split Level</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Current HVAC System (if applicable)</label>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <select class="form-select" name="current_system_type">
+                                            <option value="">System Type</option>
+                                            <option value="central_air">Central Air</option>
+                                            <option value="heat_pump">Heat Pump</option>
+                                            <option value="window_units">Window Units</option>
+                                            <option value="mini_split">Mini Split</option>
+                                            <option value="boiler">Boiler</option>
+                                            <option value="furnace">Furnace</option>
+                                            <option value="none">No current system</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" name="system_age">
+                                            <option value="">System Age</option>
+                                            <option value="0_2">0-2 years</option>
+                                            <option value="3_5">3-5 years</option>
+                                            <option value="6_10">6-10 years</option>
+                                            <option value="11_15">11-15 years</option>
+                                            <option value="16_20">16-20 years</option>
+                                            <option value="over_20">Over 20 years</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" name="brand" placeholder="Brand (if known)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation mt-4">
+                            <button type="button" class="btn btn-outline-secondary me-2" onclick="prevStep()">
+                                <i class="fas fa-arrow-left me-2"></i>Previous
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane me-2"></i>Get My Quote
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Progress Indicator -->
+                <div class="progress-indicator mt-4">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" style="width: 33%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <span class="step active" id="progressStep1">Contact</span>
+                        <span class="step" id="progressStep2">Service</span>
+                        <span class="step" id="progressStep3">Property</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.quote-form-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-right: 1rem;
+}
+
+.step-navigation {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+}
+
+.progress-indicator {
+    text-align: center;
+}
+
+.progress {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-steps .step {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.progress-steps .step.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .quote-form-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .step-navigation {
+        text-align: center;
+    }
+    
+    .step-navigation .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+</style>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function nextStep() {
+    if (currentStep < totalSteps) {
+        // Hide current step
+        document.getElementById(`step${currentStep}`).classList.add('d-none');
+        
+        // Show next step
+        currentStep++;
+        document.getElementById(`step${currentStep}`).classList.remove('d-none');
+        
+        // Update progress
+        updateProgress();
+    }
+}
+
+function prevStep() {
+    if (currentStep > 1) {
+        // Hide current step
+        document.getElementById(`step${currentStep}`).classList.add('d-none');
+        
+        // Show previous step
+        currentStep--;
+        document.getElementById(`step${currentStep}`).classList.remove('d-none');
+        
+        // Update progress
+        updateProgress();
+    }
+}
+
+function updateProgress() {
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = (currentStep / totalSteps) * 100;
+    progressBar.style.width = progressPercent + '%';
+    
+    // Update step indicators
+    for (let i = 1; i <= totalSteps; i++) {
+        const stepElement = document.getElementById(`progressStep${i}`);
+        if (i <= currentStep) {
+            stepElement.classList.add('active');
+        } else {
+            stepElement.classList.remove('active');
+        }
+    }
+}
+
+// Handle form submission
+document.getElementById('quoteRequestForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    try {
+        // Show loading state
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+        submitBtn.disabled = true;
+        
+        // Send to API
+        const response = await fetch('/api/generate-quote', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Redirect to quote results page or show success message
+            alert('Quote request submitted successfully! We will contact you within 24 hours with your personalized estimate.');
+            window.location.href = '/';
+        } else {
+            throw new Error(result.error || 'Failed to submit quote request');
+        }
+        
+    } catch (error) {
+        console.error('Quote submission error:', error);
+        alert('There was an error submitting your quote request. Please call us directly at (256) 885-0430.');
+        
+        // Reset button
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+// Pre-fill form if URL parameters are present
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Pre-fill form fields from URL parameters
+    for (const [key, value] of urlParams) {
+        const field = document.querySelector(`[name="${key}"]`);
+        if (field) {
+            field.value = value;
+        }
+    }
+});
+</script>
+{% endblock %}
