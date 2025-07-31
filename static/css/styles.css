@@ -1389,3 +1389,23 @@ img {
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
+/* Removing top margin from navbar and body elements */
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: rgba(108, 117, 125, 0.8);
+    background-color: var(--white);
+    font-size: 20px; /* Further increased base font size */
+    margin-top: 0;
+}
+
+/* Ensure navbar has no top spacing */
+.navbar {
+    transition: all 0.3s ease;
+    padding: 0.3rem 0;
+    background: rgba(68, 114, 200, 0.7) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    margin-top: 0;
+}
