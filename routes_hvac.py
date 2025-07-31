@@ -69,15 +69,10 @@ def register_hvac_routes(app):
         """About us page"""
         return render_template('public/about.html')
 
-    @app.route('/financing')
-    def financing():
-        """Financing options page"""
-        return render_template('specials.html')
-
-    @app.route('/specials')
-    def specials():
-        """Current specials and deals page"""
-        return render_template('specials.html')
+    @app.route('/financing-specials')
+    def financing_specials():
+        """Combined financing options and specials page"""
+        return render_template('financing.html')
 
     @app.route('/quote-request')
     def quote_request():
