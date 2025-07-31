@@ -10,8 +10,9 @@ import pytz
 from utils import phone_formatter
 
 # Import fallback services and models
+# Import models
 try:
-    from models import HandymanStorage, Contact, Job, Quote, Invoice
+    from models.models import HandymanStorage, Contact, Job, Quote, Invoice
 except ImportError:
     # Create fallback classes if models not available
     class HandymanStorage:
@@ -60,8 +61,8 @@ class StaffLogin:
         self.created_at = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
 # Admin credentials
-ADMIN_USERNAME = "spankysadmin808"
-ADMIN_PASSWORD = "Money$$"
+ADMIN_USERNAME = "Admin123"
+ADMIN_PASSWORD = "Password3211"
 
 # Helper function for Hawaii timezone
 def get_hawaii_time():

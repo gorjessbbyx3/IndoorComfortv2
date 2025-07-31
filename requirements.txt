@@ -21,3 +21,7 @@ duckdb
 psycopg2-binary
 groq
 pillow
+trafilatura
+flask-login
+flask-wtf
+openai

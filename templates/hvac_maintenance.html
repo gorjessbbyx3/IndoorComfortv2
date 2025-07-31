@@ -1,0 +1,613 @@
+{% extends "base.html" %}
+{% block title %}HVAC Maintenance Services in Huntsville, AL - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">HVAC Maintenance Services in Huntsville, AL</h1>
+                    <p class="lead mb-4">Keep Your System Running Efficiently Year-Round with Professional Maintenance</p>
+                    <a href="tel:256-885-0430" class="btn btn-primary btn-lg">
+                        <i class="fas fa-phone me-2"></i>(256) 885-0430
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Request Form -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h4>Need AC or Heating Service?</h4>
+                <h5>Request Quote</h5>
+                <form action="/submit-contact" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name*</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone*</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Email*</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Service*</label>
+                            <select class="form-select" name="service_type" required>
+                                <option value="">Select Service</option>
+                                <option value="HVAC Maintenance" selected>HVAC Maintenance</option>
+                                <option value="Residential HVAC">Residential HVAC</option>
+                                <option value="Commercial HVAC">Commercial HVAC</option>
+                                <option value="HVAC System Replacement">HVAC System Replacement</option>
+                                <option value="Heating and Air Products">Heating and Air Products</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <!-- Current Deals -->
+                <div class="deals-section">
+                    <h5 class="mb-3">Current Deals</h5>
+                    <div class="deal-card mb-3">
+                        <h3 class="text-primary">$500 OFF</h3>
+                        <h6>New System Install</h6>
+                        <small class="text-muted">*On new installations only. Cannot be combined with any other offers or promotions.</small>
+                    </div>
+                    <div class="deal-card mb-3">
+                        <h3 class="text-primary">$25 OFF</h3>
+                        <h6>Install Service Part</h6>
+                        <small class="text-muted">*Any install. Cannot be combined with any other offers or promotions. Does not apply to diagnostic fee.</small>
+                    </div>
+                    <a href="tel:256-885-0430" class="btn btn-primary">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Maintenance Matters -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-4">Why Regular HVAC Maintenance Matters</h2>
+                <p class="lead mb-5">Your HVAC system is one of the largest investments in your home. Regular maintenance keeps it running efficiently, extends its lifespan, and prevents costly breakdowns.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-dollar-sign fa-3x text-success"></i>
+                    </div>
+                    <h4>Save Money</h4>
+                    <p>Regular maintenance can reduce energy bills by up to 15% and prevent expensive emergency repairs.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-clock fa-3x text-primary"></i>
+                    </div>
+                    <h4>Extend Equipment Life</h4>
+                    <p>Proper maintenance can extend your HVAC system's lifespan by 5-10 years, protecting your investment.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-shield-alt fa-3x text-info"></i>
+                    </div>
+                    <h4>Prevent Breakdowns</h4>
+                    <p>85% of HVAC problems can be prevented with regular maintenance, avoiding uncomfortable surprises.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-leaf fa-3x text-success"></i>
+                    </div>
+                    <h4>Improve Efficiency</h4>
+                    <p>Clean, well-maintained systems use less energy and reduce your carbon footprint.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-lungs fa-3x text-warning"></i>
+                    </div>
+                    <h4>Better Air Quality</h4>
+                    <p>Regular filter changes and cleaning improve indoor air quality for your family's health.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="maintenance-benefit">
+                    <div class="benefit-icon mb-3">
+                        <i class="fas fa-clipboard-check fa-3x text-primary"></i>
+                    </div>
+                    <h4>Maintain Warranty</h4>
+                    <p>Many manufacturer warranties require regular professional maintenance to remain valid.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Maintenance Plans -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4">Our Comprehensive Maintenance Plans</h2>
+                <p class="lead">Choose the maintenance plan that fits your needs and budget. All plans include priority service and discounts on repairs.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="maintenance-plan">
+                    <div class="plan-header">
+                        <h4>Basic Plan</h4>
+                        <div class="plan-price">
+                            <span class="price">$99</span>
+                            <span class="period">/year</span>
+                        </div>
+                    </div>
+                    <div class="plan-features">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Annual system inspection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Filter replacement (1 per year)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Basic cleaning and adjustment</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Priority scheduling</li>
+                            <li><i class="fas fa-check text-success me-2"></i>10% discount on repairs</li>
+                        </ul>
+                    </div>
+                    <a href="/contact" class="btn btn-outline-primary">Choose Basic</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="maintenance-plan featured">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h4>Premium Plan</h4>
+                        <div class="plan-price">
+                            <span class="price">$179</span>
+                            <span class="period">/year</span>
+                        </div>
+                    </div>
+                    <div class="plan-features">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Bi-annual system inspection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Filter replacement (2 per year)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Comprehensive cleaning</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Coil cleaning and adjustment</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Priority scheduling</li>
+                            <li><i class="fas fa-check text-success me-2"></i>15% discount on repairs</li>
+                            <li><i class="fas fa-check text-success me-2"></i>No overtime charges</li>
+                        </ul>
+                    </div>
+                    <a href="/contact" class="btn btn-primary">Choose Premium</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="maintenance-plan">
+                    <div class="plan-header">
+                        <h4>Ultimate Plan</h4>
+                        <div class="plan-price">
+                            <span class="price">$299</span>
+                            <span class="period">/year</span>
+                        </div>
+                    </div>
+                    <div class="plan-features">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Quarterly system inspection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Filter replacement (4 per year)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Complete system cleaning</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Duct inspection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Thermostat calibration</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Priority scheduling</li>
+                            <li><i class="fas fa-check text-success me-2"></i>20% discount on repairs</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Free emergency service calls</li>
+                        </ul>
+                    </div>
+                    <a href="/contact" class="btn btn-outline-primary">Choose Ultimate</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What's Included -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4">What's Included in Our Maintenance Service</h2>
+                <p class="lead">Our NATE-certified technicians perform a comprehensive 20-point inspection and tune-up.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6">
+                <h4 class="mb-4">Heating System Maintenance</h4>
+                <div class="maintenance-checklist">
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Inspect and clean burner assembly</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Check gas pressure and connections</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Test safety controls and limit switches</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Inspect heat exchanger for cracks</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Clean and adjust pilot light/ignition</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Lubricate all moving parts</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Check and clean flue pipe</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Test carbon monoxide levels</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <h4 class="mb-4">Cooling System Maintenance</h4>
+                <div class="maintenance-checklist">
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Clean and inspect evaporator coils</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Clean and inspect condenser coils</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Check refrigerant levels and pressures</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Inspect and clean condensate drain</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Test electrical connections and controls</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Inspect and tighten all fittings</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Check fan motor and blades</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span>Calibrate thermostat settings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-lg-12">
+                <h4 class="mb-4 text-center">Additional Services Included</h4>
+                <div class="row g-3">
+                    <div class="col-md-4 text-center">
+                        <div class="additional-service">
+                            <i class="fas fa-filter fa-2x text-primary mb-2"></i>
+                            <h6>Filter Replacement</h6>
+                            <p class="small text-muted">High-quality filters installed and old ones disposed of properly</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="additional-service">
+                            <i class="fas fa-clipboard-list fa-2x text-primary mb-2"></i>
+                            <h6>Detailed Report</h6>
+                            <p class="small text-muted">Comprehensive report with photos and recommendations</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="additional-service">
+                            <i class="fas fa-phone fa-2x text-primary mb-2"></i>
+                            <h6>Follow-up Service</h6>
+                            <p class="small text-muted">We check back to ensure everything is running smoothly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seasonal Maintenance -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4">Seasonal Maintenance Calendar</h2>
+                <p class="lead">Different seasons require different maintenance focus to keep your system running optimally.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="season-card spring">
+                    <div class="season-header">
+                        <i class="fas fa-leaf fa-2x mb-2"></i>
+                        <h4>Spring Maintenance</h4>
+                        <p class="small">Prepare for cooling season</p>
+                    </div>
+                    <ul class="season-tasks">
+                        <li>AC system startup and testing</li>
+                        <li>Clean outdoor condenser unit</li>
+                        <li>Check refrigerant levels</li>
+                        <li>Replace air filters</li>
+                        <li>Test thermostat programming</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="season-card fall">
+                    <div class="season-header">
+                        <i class="fas fa-fire fa-2x mb-2"></i>
+                        <h4>Fall Maintenance</h4>
+                        <p class="small">Prepare for heating season</p>
+                    </div>
+                    <ul class="season-tasks">
+                        <li>Heating system startup and testing</li>
+                        <li>Inspect heat exchanger</li>
+                        <li>Clean burner assembly</li>
+                        <li>Test safety controls</li>
+                        <li>Check carbon monoxide levels</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Service -->
+<section class="py-5 bg-danger text-white">
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-4">24/7 Emergency Service Available</h2>
+                <p class="lead mb-4">HVAC emergencies don't wait for business hours. Our maintenance plan members get priority emergency service.</p>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="emergency-feature">
+                            <i class="fas fa-clock fa-2x mb-2"></i>
+                            <h5>Same-Day Service</h5>
+                            <p>Available 24/7 for emergencies</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="emergency-feature">
+                            <i class="fas fa-users fa-2x mb-2"></i>
+                            <h5>Priority Response</h5>
+                            <p>Maintenance members get first priority</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="emergency-feature">
+                            <i class="fas fa-tools fa-2x mb-2"></i>
+                            <h5>Expert Technicians</h5>
+                            <p>NATE-certified professionals</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="tel:256-885-0430" class="btn btn-light btn-lg mt-4">
+                    <i class="fas fa-phone me-2"></i>Call Emergency Line
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer link to dashboard -->
+<div class="text-center py-2 bg-light border-top">
+    <small><a href="/admin-login" class="text-muted text-decoration-none">Staff Login</a></small>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.deals-section {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.deal-card {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+
+.deal-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.maintenance-benefit {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.maintenance-plan {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    position: relative;
+    height: 100%;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.maintenance-plan.featured {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.maintenance-plan:hover {
+    transform: translateY(-5px);
+}
+
+.maintenance-plan.featured:hover {
+    transform: scale(1.05) translateY(-5px);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.plan-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plan-price {
+    margin-top: 1rem;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.period {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.plan-features {
+    margin-bottom: 2rem;
+}
+
+.plan-features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.plan-features li:last-child {
+    border-bottom: none;
+}
+
+.maintenance-checklist {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.check-item:last-child {
+    border-bottom: none;
+}
+
+.additional-service {
+    padding: 1rem;
+}
+
+.season-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.season-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f1f1f1;
+}
+
+.spring .season-header i {
+    color: #28a745;
+}
+
+.fall .season-header i {
+    color: #fd7e14;
+}
+
+.season-tasks {
+    list-style: none;
+    padding: 0;
+}
+
+.season-tasks li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.season-tasks li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.emergency-feature {
+    padding: 1rem;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+{% block title %}Indoor Comfort HSV - Professional HVAC Services{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">Professional HVAC Services in Huntsville</h1>
+                    <p class="lead mb-4">Your trusted partner for heating, cooling, and indoor air quality solutions. Licensed, insured, and available 24/7 for emergency repairs.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contact" class="btn btn-primary btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call Now: (256) 555-HVAC
+                        </a>
+                        <a href="#services" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-wrench me-2"></i>Our Services
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <small class="text-light opacity-75">
+                            <i class="fas fa-check-circle me-2"></i>Licensed & Insured
+                            <i class="fas fa-check-circle ms-3 me-2"></i>24/7 Emergency Service
+                            <i class="fas fa-check-circle ms-3 me-2"></i>Free Estimates
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center">
+                    <svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- HVAC Unit -->
+                        <rect x="50" y="80" width="200" height="120" rx="10" fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
+                        <rect x="70" y="100" width="160" height="80" rx="5" fill="#3498db"/>
+                        
+                        <!-- Fan Grilles -->
+                        <circle cx="120" cy="140" r="25" fill="none" stroke="#fff" stroke-width="2"/>
+                        <circle cx="180" cy="140" r="25" fill="none" stroke="#fff" stroke-width="2"/>
+                        
+                        <!-- Fan Blades -->
+                        <g transform="translate(120,140)">
+                            <path d="M-15,0 L0,-20 L15,0 L0,20 Z" fill="#fff"/>
+                        </g>
+                        <g transform="translate(180,140)">
+                            <path d="M-15,0 L0,-20 L15,0 L0,20 Z" fill="#fff"/>
+                        </g>
+                        
+                        <!-- Ductwork -->
+                        <rect x="250" y="110" width="80" height="30" rx="15" fill="#95a5a6"/>
+                        <rect x="320" y="110" width="50" height="30" rx="15" fill="#95a5a6"/>
+                        
+                        <!-- House silhouette -->
+                        <path d="M280 200 L350 200 L350 250 L280 250 L280 220 L300 200 L330 200 L350 220 L350 200 Z" fill="#e67e22"/>
+                        <rect x="290" y="220" width="15" height="20" fill="#8b4513"/>
+                        <rect x="320" y="220" width="15" height="20" fill="#3498db"/>
+                        
+                        <!-- Temperature indicator -->
+                        <circle cx="320" cy="50" r="30" fill="#e74c3c"/>
+                        <text x="320" y="58" text-anchor="middle" fill="white" font-family="Arial" font-size="20" font-weight="bold">72°F</text>
+                        
+                        <!-- Service truck -->
+                        <rect x="20" y="220" width="60" height="25" rx="5" fill="#2980b9"/>
+                        <circle cx="35" cy="250" r="8" fill="#2c3e50"/>
+                        <circle cx="65" cy="250" r="8" fill="#2c3e50"/>
+                        <text x="50" y="235" text-anchor="middle" fill="white" font-family="Arial" font-size="10">HVAC</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Banner -->
+<section class="bg-danger text-white py-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    HVAC Emergency? We're Available 24/7!
+                </h5>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="tel:256-555-4822" class="btn btn-light btn-sm">
+                    <i class="fas fa-phone me-2"></i>Call Emergency Line
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3">Complete HVAC Solutions</h2>
+                <p class="lead text-muted">From routine maintenance to emergency repairs, we keep your home comfortable year-round.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h4>Air Conditioning</h4>
+                    <p>Professional AC installation, repair, and maintenance. Keep cool with energy-efficient solutions.</p>
+                    <ul class="service-list">
+                        <li>AC Installation & Replacement</li>
+                        <li>Emergency AC Repair</li>
+                        <li>Preventive Maintenance</li>
+                        <li>Duct Cleaning & Sealing</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary">Get Quote</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h4>Heating Systems</h4>
+                    <p>Reliable heating solutions including furnaces, heat pumps, and boiler systems for maximum comfort.</p>
+                    <ul class="service-list">
+                        <li>Furnace Installation & Repair</li>
+                        <li>Heat Pump Services</li>
+                        <li>Boiler Maintenance</li>
+                        <li>Thermostat Installation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary">Get Quote</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h4>Indoor Air Quality</h4>
+                    <p>Improve your home's air quality with professional filtration and ventilation systems.</p>
+                    <ul class="service-list">
+                        <li>Air Purification Systems</li>
+                        <li>Humidity Control</li>
+                        <li>Ventilation Solutions</li>
+                        <li>UV Light Installation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary">Get Quote</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Maintenance Plans</h4>
+                    <p>Keep your HVAC system running efficiently with our comprehensive maintenance programs.</p>
+                    <ul class="service-list">
+                        <li>Bi-Annual Tune-ups</li>
+                        <li>Filter Replacement</li>
+                        <li>System Inspections</li>
+                        <li>Priority Service</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Energy Efficiency</h4>
+                    <p>Reduce energy costs with high-efficiency HVAC systems and smart home integration.</p>
+                    <ul class="service-list">
+                        <li>Energy Audits</li>
+                        <li>High-Efficiency Upgrades</li>
+                        <li>Smart Thermostats</li>
+                        <li>Rebate Assistance</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary">Save Money</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Emergency Service</h4>
+                    <p>24/7 emergency HVAC repair service. We're here when you need us most.</p>
+                    <ul class="service-list">
+                        <li>24/7 Availability</li>
+                        <li>Same-Day Service</li>
+                        <li>Emergency Repairs</li>
+                        <li>No Overtime Charges</li>
+                    </ul>
+                    <a href="tel:256-555-4822" class="btn btn-primary">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Indoor Comfort HSV?</h2>
+                <p class="lead text-muted">Over 15 years of experience serving the Huntsville community with reliable HVAC solutions.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-certificate fa-3x text-primary"></i>
+                    </div>
+                    <h5>Licensed & Insured</h5>
+                    <p class="text-muted">Fully licensed HVAC contractors with comprehensive insurance coverage.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-users fa-3x text-primary"></i>
+                    </div>
+                    <h5>Expert Technicians</h5>
+                    <p class="text-muted">NATE-certified technicians with ongoing training on latest equipment.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                    </div>
+                    <h5>Quality Guarantee</h5>
+                    <p class="text-muted">100% satisfaction guarantee on all work with extended warranties.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-dollar-sign fa-3x text-primary"></i>
+                    </div>
+                    <h5>Fair Pricing</h5>
+                    <p class="text-muted">Transparent pricing with no hidden fees. Free estimates on new installations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3">Get Your Free Estimate</h2>
+                <p class="lead text-muted">Contact us today for professional HVAC services. We respond quickly and provide honest recommendations.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <form action="/submit-contact" method="POST" class="contact-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="service_type" class="form-label">Service Needed *</label>
+                            <select class="form-select" id="service_type" name="service_type" required>
+                                <option value="">Select Service</option>
+                                <option value="AC Repair">AC Repair</option>
+                                <option value="AC Installation">AC Installation</option>
+                                <option value="Heating Repair">Heating Repair</option>
+                                <option value="Heating Installation">Heating Installation</option>
+                                <option value="Maintenance">Maintenance Service</option>
+                                <option value="Emergency">Emergency Service</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="address" class="form-label">Service Address</label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="Street address, City, State">
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label">Describe Your HVAC Issue</label>
+                            <textarea class="form-control" id="message" name="message" rows="4" placeholder="Please describe the problem or service needed..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="preferred_date" class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" id="preferred_date" name="preferred_date">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="urgency" class="form-label">Urgency Level</label>
+                            <select class="form-select" id="urgency" name="urgency">
+                                <option value="routine">Routine Service</option>
+                                <option value="urgent">Urgent (Within 24 hours)</option>
+                                <option value="emergency">Emergency (ASAP)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Request Service
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-lg-4 text-center">
+                <div class="contact-info">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-phone fa-2x text-primary"></i>
+                    </div>
+                    <h5>Call Us</h5>
+                    <p><a href="tel:256-555-4822" class="text-decoration-none">(256) 555-HVAC</a></p>
+                    <p class="text-muted small">24/7 Emergency Service</p>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="contact-info">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-envelope fa-2x text-primary"></i>
+                    </div>
+                    <h5>Email Us</h5>
+                    <p><a href="mailto:info@indoorcomforthsv.com" class="text-decoration-none">info@indoorcomforthsv.com</a></p>
+                    <p class="text-muted small">We respond within 2 hours</p>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="contact-info">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                    </div>
+                    <h5>Serving Huntsville</h5>
+                    <p>Madison County & Surrounding Areas</p>
+                    <p class="text-muted small">Licensed in Alabama</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer link to dashboard -->
+<div class="text-center py-2 bg-light border-top">
+    <small><a href="/admin-login" class="text-muted text-decoration-none">Staff Login</a></small>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.service-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.service-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.service-list li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.contact-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.feature-box {
+    padding: 2rem 1rem;
+}
+
+.contact-info {
+    padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .service-card {
+        margin-bottom: 2rem;
+    }
+}
+</style>
+{% endblock %}
