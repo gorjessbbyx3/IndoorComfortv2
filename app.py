@@ -71,7 +71,7 @@ def get_services():
                     return [{'name': row[0], 'description': row[1], 'price': row[2]} for row in result]
     except Exception as e:
         logging.error(f"Error fetching services: {e}")
-    
+
     # Fallback to default services
     return [
         {'name': 'Air Conditioning', 'description': 'Complete AC installation, repair and maintenance', 'price': 'Starting at $89/service'},
@@ -282,7 +282,7 @@ Message:
 
             flash('Thank you for contacting Indoor Comfort Systems! We will respond within 24 hours.', 'success')
             logging.info(f"New contact form submission from {name} - {service}")
-            
+
         except Exception as e:
             flash('Sorry, there was an error processing your request. Please call us directly at (256) 885-0430.', 'error')
             logging.error(f"Error processing contact form: {e}")
@@ -375,9 +375,11 @@ def admin_dashboard():
 # Register blueprints
 from routes_portal import portal_bp
 from routes_admin import admin_bp
+from routes_scraper import scraper_bp
 
 app.register_blueprint(portal_bp)
-app.register_blueprint(admin_bp)
+app.register_blueprint(admin_bp, url_prefix='/admin')
+app.register_blueprint(scraper_bp)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

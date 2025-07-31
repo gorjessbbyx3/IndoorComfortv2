@@ -1,0 +1,340 @@
+
+{% extends "admin/core/base.html" %}
+
+{% block title %}Image Scraper Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+.scraper-card {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background: white;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.image-item {
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+.image-item img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.scrape-btn {
+    margin: 0.25rem;
+}
+
+.stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.loading {
+    display: none;
+    color: #6c757d;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="fas fa-download"></i> 
+                Image Scraper Dashboard
+            </h2>
+            
+            {% if error %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Error: {{ error }}
+            </div>
+            {% endif %}
+            
+            <!-- Statistics -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-number">{{ summary.total_images or 0 }}</div>
+                    <div>Total Images</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ summary.total_size_formatted or '0 B' }}</div>
+                    <div>Total Size</div>
+                </div>
+            </div>
+            
+            <!-- Scraper Controls -->
+            <div class="scraper-card">
+                <h4><i class="fas fa-robot"></i> Scraper Controls</h4>
+                <p class="text-muted">
+                    Scrape images from IndoorComfortHSV.com website
+                </p>
+                
+                <div class="mb-3">
+                    <button id="scrapeAllBtn" class="btn btn-primary scrape-btn">
+                        <i class="fas fa-download"></i> Scrape All Images
+                    </button>
+                    
+                    <button id="scrapeHomeBtn" class="btn btn-secondary scrape-btn">
+                        <i class="fas fa-home"></i> Scrape Homepage Only
+                    </button>
+                    
+                    <button id="refreshSummaryBtn" class="btn btn-info scrape-btn">
+                        <i class="fas fa-sync"></i> Refresh Summary
+                    </button>
+                    
+                    <button id="clearImagesBtn" class="btn btn-danger scrape-btn">
+                        <i class="fas fa-trash"></i> Clear All Images
+                    </button>
+                </div>
+                
+                <div id="scrapeStatus" class="alert" style="display: none;"></div>
+                <div id="loadingIndicator" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Processing...
+                </div>
+            </div>
+            
+            <!-- Custom Page Scraper -->
+            <div class="scraper-card">
+                <h4><i class="fas fa-link"></i> Scrape Specific Page</h4>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">https://www.indoorcomforthsv.com</span>
+                    <input type="text" id="pagePathInput" class="form-control" placeholder="/contact-us" value="/">
+                    <button id="scrapePageBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Scrape Page
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Download Specific Image -->
+            <div class="scraper-card">
+                <h4><i class="fas fa-image"></i> Download Specific Image</h4>
+                <div class="input-group mb-3">
+                    <input type="text" id="imageUrlInput" class="form-control" placeholder="https://www.indoorcomforthsv.com/image.jpg">
+                    <input type="text" id="imageAltInput" class="form-control" placeholder="Alt text (optional)">
+                    <button id="downloadImageBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Scraped Images Gallery -->
+            {% if summary.images %}
+            <div class="scraper-card">
+                <h4><i class="fas fa-images"></i> Scraped Images ({{ summary.total_images }})</h4>
+                <div class="image-grid" id="imageGrid">
+                    {% for image in summary.images[:20] %}
+                    <div class="image-item">
+                        <img src="/scraped-image/{{ image.filename }}" 
+                             alt="Scraped image" 
+                             title="{{ image.filename }}"
+                             loading="lazy">
+                        <div class="mt-1">
+                            <small class="text-muted">{{ (image.size / 1024) | round(1) }}KB</small>
+                        </div>
+                        <div>
+                            <small class="text-truncate d-block">{{ image.filename }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if summary.total_images > 20 %}
+                <div class="text-center mt-3">
+                    <small class="text-muted">Showing first 20 images of {{ summary.total_images }} total</small>
+                </div>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="scraper-card text-center">
+                <h4><i class="fas fa-images text-muted"></i></h4>
+                <p class="text-muted">No images scraped yet. Start by scraping the website!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const scrapeAllBtn = document.getElementById('scrapeAllBtn');
+    const scrapeHomeBtn = document.getElementById('scrapeHomeBtn');
+    const scrapePageBtn = document.getElementById('scrapePageBtn');
+    const downloadImageBtn = document.getElementById('downloadImageBtn');
+    const refreshSummaryBtn = document.getElementById('refreshSummaryBtn');
+    const clearImagesBtn = document.getElementById('clearImagesBtn');
+    const pagePathInput = document.getElementById('pagePathInput');
+    const imageUrlInput = document.getElementById('imageUrlInput');
+    const imageAltInput = document.getElementById('imageAltInput');
+    const scrapeStatus = document.getElementById('scrapeStatus');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    
+    function showLoading() {
+        loadingIndicator.style.display = 'block';
+        scrapeStatus.style.display = 'none';
+    }
+    
+    function hideLoading() {
+        loadingIndicator.style.display = 'none';
+    }
+    
+    function showStatus(message, isError = false) {
+        scrapeStatus.className = `alert ${isError ? 'alert-danger' : 'alert-success'}`;
+        scrapeStatus.textContent = message;
+        scrapeStatus.style.display = 'block';
+        hideLoading();
+    }
+    
+    // Scrape all images
+    scrapeAllBtn.addEventListener('click', function() {
+        showLoading();
+        fetch('/api/scraper/scrape-all', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(response => response.json())
+        .then(data => {
+            showStatus(data.message, !data.success);
+            if (data.success) {
+                setTimeout(() => location.reload(), 2000);
+            }
+        })
+        .catch(error => {
+            showStatus('Error: ' + error.message, true);
+        });
+    });
+    
+    // Scrape homepage only
+    scrapeHomeBtn.addEventListener('click', function() {
+        showLoading();
+        fetch('/api/scraper/scrape-page', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({page_path: '/'})
+        })
+        .then(response => response.json())
+        .then(data => {
+            showStatus(data.message, !data.success);
+            if (data.success) {
+                setTimeout(() => location.reload(), 2000);
+            }
+        })
+        .catch(error => {
+            showStatus('Error: ' + error.message, true);
+        });
+    });
+    
+    // Scrape specific page
+    scrapePageBtn.addEventListener('click', function() {
+        const pagePath = pagePathInput.value.trim() || '/';
+        showLoading();
+        fetch('/api/scraper/scrape-page', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({page_path: pagePath})
+        })
+        .then(response => response.json())
+        .then(data => {
+            showStatus(data.message, !data.success);
+            if (data.success) {
+                setTimeout(() => location.reload(), 2000);
+            }
+        })
+        .catch(error => {
+            showStatus('Error: ' + error.message, true);
+        });
+    });
+    
+    // Download specific image
+    downloadImageBtn.addEventListener('click', function() {
+        const imageUrl = imageUrlInput.value.trim();
+        const altText = imageAltInput.value.trim();
+        
+        if (!imageUrl) {
+            showStatus('Please enter an image URL', true);
+            return;
+        }
+        
+        showLoading();
+        fetch('/api/scraper/download-image', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                image_url: imageUrl,
+                alt_text: altText
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            showStatus(data.message, !data.success);
+            if (data.success) {
+                imageUrlInput.value = '';
+                imageAltInput.value = '';
+                setTimeout(() => location.reload(), 2000);
+            }
+        })
+        .catch(error => {
+            showStatus('Error: ' + error.message, true);
+        });
+    });
+    
+    // Refresh summary
+    refreshSummaryBtn.addEventListener('click', function() {
+        location.reload();
+    });
+    
+    // Clear all images
+    clearImagesBtn.addEventListener('click', function() {
+        if (confirm('Are you sure you want to clear all scraped images? This cannot be undone.')) {
+            showLoading();
+            fetch('/api/scraper/clear', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            })
+            .then(response => response.json())
+            .then(data => {
+                showStatus(data.message, !data.success);
+                if (data.success) {
+                    setTimeout(() => location.reload(), 1000);
+                }
+            })
+            .catch(error => {
+                showStatus('Error: ' + error.message, true);
+            });
+        }
+    });
+});
+</script>
+{% endblock %}
