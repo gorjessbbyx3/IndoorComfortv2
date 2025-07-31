@@ -65,52 +65,7 @@
         overflow: hidden;
     }
 
-    /* Promotional Banner Scrolling Animation */
-    .promotional-banner-scroll {
-        overflow: hidden;
-        white-space: nowrap;
-        color: white;
-        font-size: 0.9rem;
-        font-weight: 500;
-        padding: 8px 0;
-        position: relative;
-    }
-
-    .scrolling-text {
-        display: inline-block;
-        animation: scroll-horizontal 45s linear infinite;
-        padding-left: 100%;
-    }
-
-    .scroll-content {
-        display: inline-block;
-        white-space: nowrap;
-    }
-
-    @keyframes scroll-horizontal {
-        0% {
-            transform: translateX(0);
-        }
-        100% {
-            transform: translateX(-100%);
-        }
-    }
-
-    .promotional-banner-scroll:hover .scrolling-text {
-        animation-play-state: paused;
-    }
-
-    /* Mobile responsive adjustments for banner */
-    @media (max-width: 768px) {
-        .promotional-banner-scroll {
-            font-size: 0.8rem;
-            padding: 6px 0;
-        }
-        
-        .scrolling-text {
-            animation-duration: 60s; /* Slower on mobile for readability */
-        }
-    }
+    
 
     .hero-section::before {
         content: '';
@@ -355,24 +310,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- Enhanced Blue Alert Bar with All Deals and Trust Indicators -->
-<div class="promotional-banner-scroll" style="background: rgba(108, 117, 125, 0.8); backdrop-filter: blur(5px); border-bottom: 1px solid rgba(255,255,255,0.1);">
-    <div class="scrolling-text">
-        <div class="scroll-content">
-            <span><i class="fas fa-gift me-2 text-warning"></i><strong>Current Deals: $500 OFF New System Install | $25 OFF Service Parts</strong></span>
-            <span class="mx-4">|</span>
-            <span><i class="fas fa-star text-warning me-1"></i><strong>4.9/5 Google Rating</strong></span>
-            <span class="mx-4">|</span>
-            <span><i class="fas fa-shield-alt text-success me-1"></i><strong>Locally Owned & Operated</strong></span>
-            <span class="mx-4">|</span>
-            <span><i class="fas fa-clock text-danger me-1"></i><strong>24/7 Emergency HVAC Services</strong></span>
-            <span class="mx-4">|</span>
-            <span><i class="fas fa-map-marker-alt text-info me-1"></i><strong>Serving Athens • Decatur • Huntsville • Madison • Owens Cross Roads</strong></span>
-            <span class="mx-4">|</span>
-            <span><i class="fas fa-phone text-warning me-1"></i><strong>Call (256) 885-0430 Anytime</strong></span>
-        </div>
-    </div>
-</div>
 
 <!-- Hero Section -->
 <section class="hero-section position-relative">

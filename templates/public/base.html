@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Indoor Comfort Systems - Professional HVAC Services{% endblock %}</title>
     <meta name="description" content="{% block description %}Professional HVAC services for heating, cooling, and indoor air quality in Huntsville, Alabama. Licensed and insured with 24/7 emergency service.{% endblock %}">
-    
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -15,9 +15,9 @@
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename='css/styles.css') }}?v=20250731b" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/mobile-responsive.css') }}?v=20250731b" rel="stylesheet">
-    
+
     {% block extra_css %}{% endblock %}
-    
+
     <style>
     /* Custom Navigation Button Styles */
     .navbar .btn {
@@ -26,30 +26,30 @@
         font-weight: 600;
         text-decoration: none;
     }
-    
+
     .navbar .btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    
+
     .navbar .btn-outline-primary {
         border: 2px solid #1a365d;
         color: #1a365d;
         background: transparent;
     }
-    
+
     .navbar .btn-outline-primary:hover {
         background: #1a365d;
         color: white;
         border-color: #1a365d;
     }
-    
+
     .navbar .btn-warning {
         background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
         border: none;
         color: white;
     }
-    
+
     /* Mobile responsive adjustments */
     @media (max-width: 991px) {
         .navbar .d-flex.gap-2 {
@@ -57,19 +57,19 @@
             width: 100%;
             margin-top: 1rem;
         }
-        
+
         .navbar .btn {
             width: 100%;
             text-align: center;
             margin-bottom: 0.5rem;
         }
-        
+
         .navbar .me-3 {
             margin-bottom: 1rem !important;
             text-align: center;
         }
     }
-    
+
     @media (max-width: 576px) {
         .navbar-brand img {
             height: 60px;
@@ -90,15 +90,15 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" style="position: fixed; top: 0; width: 100%; z-index: 1050;">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="/">
-                <img src="{{ url_for('static', filename='images/annette-hales-logo.jpg') }}" 
-                     alt="Indoor Comfort Systems" height="70" 
-                     onerror="this.style.display='none'">
+                        <img src="{{ url_for('static', filename='images/annette-hales-logo.jpg') }}" 
+                             alt="Indoor Comfort Systems" height="70" 
+                             onerror="this.style.display='none'">
             </a>
-            
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
@@ -180,7 +180,7 @@
                 </div>
             {% endif %}
         {% endwith %}
-        
+
         {% block content %}{% endblock %}
         {% block admin_content %}{% endblock %}
         {% block portal_content %}{% endblock %}
@@ -208,7 +208,7 @@
                         <a href="https://www.yelp.com/biz/annette-hales-indoor-comfort-systems-huntsville-2" target="_blank" class="text-white-50 me-3"><i class="fab fa-yelp"></i></a>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-2">
                     <h6 class="fw-bold mb-3">Services</h6>
                     <ul class="list-unstyled">
@@ -219,7 +219,7 @@
                         <li><a href="/services/emergency" class="text-white-50 text-decoration-none">Emergency</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="col-lg-2">
                     <h6 class="fw-bold mb-3">Company</h6>
                     <ul class="list-unstyled">
@@ -230,7 +230,7 @@
                         <li><a href="/portal" class="text-white-50 text-decoration-none">Client Portal</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="col-lg-4">
                     <h6 class="fw-bold mb-3">Contact Info</h6>
                     <div class="contact-info">
@@ -253,9 +253,9 @@
                     </div>
                 </div>
             </div>
-            
+
             <hr class="my-4 border-secondary">
-            
+
             <div class="row align-items-center">
                 <div class="col-md-6">
                     <p class="mb-0 text-white-50">
@@ -276,19 +276,19 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/safe-init.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    
+
     {% block extra_js %}{% endblock %}
-    
+
     <script>
     // Enhanced button functionality for navigation
     document.addEventListener('DOMContentLoaded', function() {
         // Detect and send user timezone
         try {
             const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            
+
             // Set timezone in session storage for future requests
             sessionStorage.setItem('userTimezone', userTimezone);
-            
+
             // Send timezone header with future AJAX requests
             const originalFetch = window.fetch;
             window.fetch = function(...args) {
@@ -304,7 +304,7 @@
                 }
                 return originalFetch.apply(this, args);
             };
-            
+
             // Also set for XMLHttpRequest
             const originalOpen = XMLHttpRequest.prototype.open;
             XMLHttpRequest.prototype.open = function(...args) {
@@ -312,16 +312,16 @@
                 this.setRequestHeader('X-User-Timezone', userTimezone);
                 return result;
             };
-            
+
             console.log('User timezone detected:', userTimezone);
-            
+
         } catch (e) {
             console.warn('Could not detect user timezone:', e);
         }
-        
+
         // Add click tracking and animations for CTA buttons
         const callButtons = document.querySelectorAll('a[href^="tel:"]');
-        
+
         // Client portal button interactions
         const clientButtons = document.querySelectorAll('a[href="/portal"]');
         clientButtons.forEach(button => {
@@ -331,12 +331,12 @@
                 setTimeout(() => {
                     this.style.transform = '';
                 }, 150);
-                
+
                 // Log client portal access (can be extended for analytics)
                 console.log('Client portal access initiated from navigation');
             });
         });
-        
+
         // Call button interactions
         callButtons.forEach(button => {
             button.addEventListener('click', function(e) {
@@ -345,10 +345,10 @@
                 setTimeout(() => {
                     this.style.transform = '';
                 }, 150);
-                
+
                 // Log call interaction
                 console.log('Phone call initiated:', this.href);
-                
+
                 // Optional: Show confirmation on mobile devices
                 if (window.innerWidth <= 768) {
                     // Small delay to allow tel: link to work
@@ -360,19 +360,19 @@
                 }
             });
         });
-        
+
         // Add hover effects for better interactivity
         const navButtons = document.querySelectorAll('.navbar .btn');
         navButtons.forEach(button => {
             button.addEventListener('mouseenter', function() {
                 this.style.transform = 'translateY(-2px)';
             });
-            
+
             button.addEventListener('mouseleave', function() {
                 this.style.transform = '';
             });
         });
-        
+
         // Emergency service quick access
         document.addEventListener('keydown', function(e) {
             // Press Ctrl+E for emergency call (desktop shortcut)
