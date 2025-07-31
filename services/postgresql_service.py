@@ -7,7 +7,10 @@ import os
 import logging
 import psycopg2
 from psycopg2.extras import RealDictCursor
-from psycopg2 import pool
+try:
+    from psycopg2 import pool
+except ImportError:
+    pool = None
 from datetime import datetime
 
 logger = logging.getLogger(__name__)
@@ -23,12 +26,16 @@ class PostgreSQLService:
         
         # Create connection pool
         try:
-            self.connection_pool = psycopg2.pool.SimpleConnectionPool(
-                1, 10, 
-                self.database_url,
-                cursor_factory=RealDictCursor
-            )
-            logger.info("✓ PostgreSQL connection pool created successfully")
+            if pool:
+                self.connection_pool = pool.SimpleConnectionPool(
+                    1, 10, 
+                    self.database_url,
+                    cursor_factory=RealDictCursor
+                )
+                logger.info("✓ PostgreSQL connection pool created successfully")
+            else:
+                logger.error("psycopg2.pool module not available")
+                raise ImportError("psycopg2.pool not available")
         except Exception as e:
             logger.error(f"Failed to create connection pool: {e}")
             raise
@@ -37,17 +44,24 @@ class PostgreSQLService:
 
     def get_connection(self):
         """Get a connection from the pool"""
-        return self.connection_pool.getconn()
+        if self.connection_pool:
+            return self.connection_pool.getconn()
+        return None
 
     def return_connection(self, conn):
         """Return a connection to the pool"""
-        self.connection_pool.putconn(conn)
+        if self.connection_pool and conn:
+            self.connection_pool.putconn(conn)
 
     def init_database(self):
         """Initialize PostgreSQL database with required tables"""
         conn = None
+        cur = None
         try:
             conn = self.get_connection()
+            if not conn:
+                logger.error("Failed to get database connection")
+                return
             cur = conn.cursor()
 
             # Create contacts table
@@ -199,8 +213,9 @@ class PostgreSQLService:
             logger.error(f"Error initializing PostgreSQL database: {e}")
             raise
         finally:
-            if conn:
+            if cur:
                 cur.close()
+            if conn:
                 self.return_connection(conn)
 
     def execute_query(self, query, params=None):

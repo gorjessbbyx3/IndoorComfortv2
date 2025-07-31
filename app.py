@@ -3,6 +3,7 @@ import logging
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 from services.upstash_vector_service import init_upstash_vector_service, get_upstash_vector_service
 from services.enhanced_client_portal_service import EnhancedClientPortalService
+from services.image_scraper_service import ImageScraperService
 
 # Configure logging
 logging.basicConfig(
@@ -25,10 +26,8 @@ def init_services_data():
         if db_service is None:
             return
         with db_service.get_connection() as conn:
-            with conn.cursor() as cursor:
                 # Check if services exist
-                cursor.execute("SELECT COUNT(*) FROM services")
-                result = cursor.fetchone()
+                result = conn.execute("SELECT COUNT(*) FROM services").fetchone()
                 if result and result[0] == 0:
                     # Insert default HVAC services
                     services_data = [
@@ -38,12 +37,11 @@ def init_services_data():
                     ]
 
                     for i, (name, desc, price_min, price_max, category, active) in enumerate(services_data, 1):
-                        cursor.execute("""
+                        conn.execute("""
                             INSERT INTO services (id, name, description, price_min, price_max, category, active)
-                            VALUES (%s, %s, %s, %s, %s, %s, %s)
+                            VALUES (?, ?, ?, ?, ?, ?, ?)
                         """, (i, name, desc, price_min, price_max, category, active))
 
-                    conn.commit()
                     logging.info("✓ Initialized HVAC services in database")
     except Exception as e:
         logging.error(f"Error initializing services: {e}")
@@ -56,18 +54,16 @@ def get_services():
     try:
         if db_service:
             with db_service.get_connection() as conn:
-                with conn.cursor() as cursor:
-                    cursor.execute("""
+                    result = conn.execute("""
                         SELECT name, description, 
                                CASE 
-                                   WHEN price_min = price_max THEN CONCAT('$', CAST(price_min AS VARCHAR))
-                                   ELSE CONCAT('Starting at $', CAST(price_min AS VARCHAR), '/service')
+                                   WHEN price_min = price_max THEN '$' || CAST(price_min AS VARCHAR)
+                                   ELSE 'Starting at $' || CAST(price_min AS VARCHAR) || '/service'
                                END as price
                         FROM services 
                         WHERE active = TRUE 
                         ORDER BY name
-                    """)
-                    result = cursor.fetchall()
+                    """).fetchall()
                     return [{'name': row[0], 'description': row[1], 'price': row[2]} for row in result]
     except Exception as e:
         logging.error(f"Error fetching services: {e}")
@@ -83,11 +79,11 @@ def get_services():
 def init_services():
     """Initialize all application services"""
     try:
-        # Initialize PostgreSQL service
-        from services.postgresql_service import init_postgresql_service
+        # Initialize DuckDB service (migrated from PostgreSQL)
+        from services.duckdb_service import DuckDBService
         global db_service, portal_service
-        db_service = init_postgresql_service()
-        logging.info("✓ PostgreSQL service initialized")
+        db_service = DuckDBService()
+        logging.info("✓ DuckDB service initialized")
 
         # Initialize Upstash Vector service
         vector_service = init_upstash_vector_service()
@@ -259,20 +255,16 @@ Message:
 {message}
             """.strip()
 
-            # Save to PostgreSQL database
+            # Save to DuckDB database
             if db_service:
                 try:
                     with db_service.get_connection() as conn:
-                        with conn.cursor() as cursor:
-                            cursor.execute("""
-                                INSERT INTO contact_messages 
-                                (name, email, phone, message, source, status, response_sent, follow_up_date)
-                                VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_DATE + INTERVAL '1 day')
-                                RETURNING id
-                            """, (name, email, phone, full_message, 'contact_form', 'new', False))
-                            contact_id = cursor.fetchone()[0]
-                            conn.commit()
-                            logging.info(f"Contact message saved with ID: {contact_id}")
+                        cursor = conn.execute("""
+                            INSERT INTO contacts 
+                            (name, email, phone, message, status)
+                            VALUES (?, ?, ?, ?, ?)
+                        """, (name, email, phone, full_message, 'new'))
+                        logging.info(f"Contact message saved successfully")
                 except Exception as db_error:
                     logging.error(f"Database error saving contact: {db_error}")
 
