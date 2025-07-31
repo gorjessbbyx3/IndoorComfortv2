@@ -30,13 +30,13 @@ def init_services_data():
                     ('Heating Systems', 'Heating installation and repair services', 100.00, 800.00, 'HVAC', True),
                     ('Indoor Air Quality', 'Improve your home air quality systems', 150.00, 600.00, 'HVAC', True)
                 ]
-                
+
                 for i, (name, desc, price_min, price_max, category, active) in enumerate(services_data, 1):
                     conn.execute("""
                         INSERT INTO services (id, name, description, price_min, price_max, category, active)
                         VALUES (?, ?, ?, ?, ?, ?, ?)
                     """, (i, name, desc, price_min, price_max, category, active))
-                
+
                 logging.info("✓ Initialized HVAC services in database")
     except Exception as e:
         logging.error(f"Error initializing services: {e}")
@@ -58,7 +58,7 @@ def get_services():
                 WHERE active = TRUE 
                 ORDER BY name
             """).fetchall()
-            
+
             return [{'name': row[0], 'description': row[1], 'price': row[2]} for row in result]
     except Exception as e:
         logging.error(f"Error fetching services: {e}")
@@ -114,7 +114,7 @@ def consultation():
                 # Get next ID for contact
                 max_id_result = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM contacts").fetchone()
                 next_id = max_id_result[0] if max_id_result else 1
-                
+
                 conn.execute("""
                     INSERT INTO contacts (id, name, email, phone, service, message)
                     VALUES (?, ?, ?, ?, ?, ?)
@@ -131,9 +131,9 @@ def consultation():
         except Exception as e:
             flash('Sorry, there was an error processing your request. Please try again.', 'error')
             logging.error(f"Error saving consultation: {e}")
-        
+
         return redirect(url_for('consultation'))
-    
+
     services = get_services()
     return render_template('public/consultation.html', services=services)
 
@@ -158,15 +158,15 @@ def client_portal_dashboard():
     # This would normally check for authentication
     # For demo purposes, showing sample data
     from services.enhanced_client_portal_service import EnhancedClientPortalService
-    
+
     portal_service = EnhancedClientPortalService()
-    
+
     # Demo client data
     client_id = "CUST001"
     job_id = "1"
-    
+
     portal_data = portal_service.get_client_portal_data(client_id, job_id)
-    
+
     return render_template('portal/client/dashboard.html', portal_data=portal_data)
 
 @app.route('/admin/dashboard')
@@ -177,10 +177,10 @@ def admin_dashboard():
             # Get contact statistics
             contacts_result = conn.execute("SELECT COUNT(*) FROM contacts").fetchone()
             services_result = conn.execute("SELECT COUNT(*) FROM services WHERE active = TRUE").fetchone()
-            
+
             total_contacts = contacts_result[0] if contacts_result else 0
             total_services = services_result[0] if services_result else 0
-            
+
             # Get recent contacts
             recent_contacts_data = conn.execute("""
                 SELECT name, email, phone, service, message, created_at 
@@ -188,7 +188,7 @@ def admin_dashboard():
                 ORDER BY created_at DESC 
                 LIMIT 5
             """).fetchall()
-            
+
             recent_contacts = [
                 {
                     'name': row[0],
@@ -200,7 +200,7 @@ def admin_dashboard():
                 }
                 for row in recent_contacts_data
             ]
-            
+
         stats = {
             'total_contacts': total_contacts,
             'total_services': total_services,
@@ -213,7 +213,7 @@ def admin_dashboard():
             'total_services': 0,
             'recent_contacts': []
         }
-    
+
     return render_template('admin/dashboard/main.html', stats=stats)
 
 if __name__ == '__main__':
