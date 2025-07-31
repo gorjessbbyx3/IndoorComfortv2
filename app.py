@@ -237,5 +237,12 @@ def admin_dashboard():
         logging.error(f"Error loading dashboard stats: {e}")
         return render_template('admin/dashboard/main.html', stats={})
 
+# Register blueprints
+from routes_portal import portal_bp
+from routes_admin import admin_bp
+
+app.register_blueprint(portal_bp)
+app.register_blueprint(admin_bp)
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

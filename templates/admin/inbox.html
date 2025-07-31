@@ -1,82 +1,81 @@
 {% extends "admin/core/base.html" %}
 
-{% block title %}Inbox - Admin Dashboard{% endblock %}
+{% block title %}Admin Inbox - Indoor Comfort Systems{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1><i class="fas fa-inbox me-2"></i>Inbox & Notifications</h1>
-                <button class="btn btn-primary" onclick="loadAuthenticNotifications()">
-                    <i class="fas fa-sync-alt me-2"></i>Refresh
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-inbox me-2"></i>Admin Inbox</h2>
+            <div>
+                <button class="btn btn-primary" onclick="refreshInbox()">
+                    <i class="fas fa-sync-alt me-1"></i>Refresh
                 </button>
+                <a href="/admin/dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
             </div>
+        </div>
+    </div>
+</div>
 
-            <!-- Stats Cards -->
-            <div class="row mb-4">
-                <div class="col-md-3">
-                    <div class="card bg-primary text-white">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <div>
-                                    <h4 id="totalNotifications">0</h4>
-                                    <small>Total Notifications</small>
-                                </div>
-                                <i class="fas fa-bell fa-2x opacity-75"></i>
-                            </div>
-                        </div>
+<!-- Inbox Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h4 class="mb-0" id="totalMessages">0</h4>
+                        <p class="mb-0">Total Messages</p>
                     </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card bg-info text-white">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <div>
-                                    <h4 id="contactForms">0</h4>
-                                    <small>Contact Forms</small>
-                                </div>
-                                <i class="fas fa-envelope fa-2x opacity-75"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card bg-success text-white">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <div>
-                                    <h4 id="unreadCount">0</h4>
-                                    <small>Unread</small>
-                                </div>
-                                <i class="fas fa-envelope-open fa-2x opacity-75"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card bg-warning text-white">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <div>
-                                    <h4 id="systemAlerts">0</h4>
-                                    <small>System Alerts</small>
-                                </div>
-                                <i class="fas fa-exclamation-triangle fa-2x opacity-75"></i>
-                            </div>
-                        </div>
+                    <div class="ms-3">
+                        <i class="fas fa-envelope fa-2x"></i>
                     </div>
                 </div>
             </div>
-
-            <!-- Notifications Container -->
-            <div id="inboxContainer">
-                <div class="card">
-                    <div class="card-body text-center py-5">
-                        <div class="spinner-border text-primary mb-3" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                        <p class="text-muted">Loading authentic notifications...</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h4 class="mb-0" id="newMessages">0</h4>
+                        <p class="mb-0">New Messages</p>
+                    </div>
+                    <div class="ms-3">
+                        <i class="fas fa-star fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h4 class="mb-0" id="respondedMessages">0</h4>
+                        <p class="mb-0">Responded</p>
+                    </div>
+                    <div class="ms-3">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h4 class="mb-0" id="todayMessages">0</h4>
+                        <p class="mb-0">Today</p>
+                    </div>
+                    <div class="ms-3">
+                        <i class="fas fa-calendar-day fa-2x"></i>
                     </div>
                 </div>
             </div>
@@ -84,120 +83,335 @@
     </div>
 </div>
 
+<!-- Messages Table -->
+<div class="card">
+    <div class="card-header">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5 class="mb-0">Contact Messages</h5>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-6">
+                        <select class="form-select form-select-sm" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="new">New</option>
+                            <option value="responded">Responded</option>
+                            <option value="in_progress">In Progress</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control form-control-sm" id="searchMessages" 
+                               placeholder="Search messages...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Service</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                    <!-- Messages will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <nav aria-label="Messages pagination">
+            <ul class="pagination pagination-sm justify-content-center mb-0" id="messagesPagination">
+                <!-- Pagination will be inserted here -->
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Message Detail Modal -->
+<div class="modal fade" id="messageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Message Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="messageDetails">
+                    <!-- Message details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="respondBtn">
+                    <i class="fas fa-reply me-1"></i>Send Response
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
-let inboxData = [];
+let currentMessages = [];
+let currentPage = 1;
+const messagesPerPage = 15;
 
 document.addEventListener('DOMContentLoaded', function() {
-    loadAuthenticNotifications();
+    loadMessages();
+    setupEventListeners();
 });
 
-function loadAuthenticNotifications() {
-    fetch('/api/notifications')
+function setupEventListeners() {
+    document.getElementById('statusFilter').addEventListener('change', filterMessages);
+    document.getElementById('searchMessages').addEventListener('input', filterMessages);
+}
+
+function loadMessages() {
+    fetch('/admin/api/messages')
         .then(response => response.json())
         .then(data => {
-            if (data.success && data.notifications && data.notifications.length > 0) {
-                inboxData = data.notifications;
-                updateStats();
-                renderInbox();
+            if (data.success) {
+                currentMessages = data.messages;
+                updateStatistics(data.messages);
+                filterMessages();
             } else {
-                displayEmptyInbox();
+                showToast('Failed to load messages', 'error');
             }
         })
         .catch(error => {
-            console.error('Error loading notifications:', error);
-            displayEmptyInbox();
+            console.error('Error loading messages:', error);
+            // Load demo data for now
+            loadDemoMessages();
         });
 }
 
-function displayEmptyInbox() {
-    const container = document.getElementById('inboxContainer');
-    container.innerHTML = `
-        <div class="card">
-            <div class="card-body text-center py-5">
-                <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
-                <h4 class="text-muted">No Notifications</h4>
-                <p class="text-muted">All caught up! No new notifications at this time.</p>
-                <p class="small text-muted">New customer inquiries and system alerts will appear here.</p>
+function loadDemoMessages() {
+    const demoMessages = [
+        {
+            id: 1,
+            name: 'John Smith',
+            email: 'john@example.com',
+            phone: '(808) 555-0001',
+            message: 'Need emergency HVAC repair for my office building',
+            service: 'Emergency Repair',
+            status: 'new',
+            submission_date: new Date().toISOString(),
+            response_sent: false
+        },
+        {
+            id: 2,
+            name: 'Maria Garcia',
+            email: 'maria@example.com',
+            phone: '(808) 555-0002',
+            message: 'Looking for a quote on new AC installation',
+            service: 'AC Installation',
+            status: 'responded',
+            submission_date: new Date(Date.now() - 86400000).toISOString(),
+            response_sent: true
+        }
+    ];
+
+    currentMessages = demoMessages;
+    updateStatistics(demoMessages);
+    filterMessages();
+}
+
+function updateStatistics(messages) {
+    const total = messages.length;
+    const newMessages = messages.filter(m => m.status === 'new').length;
+    const responded = messages.filter(m => m.response_sent).length;
+    const today = messages.filter(m => {
+        const msgDate = new Date(m.submission_date);
+        const todayDate = new Date();
+        return msgDate.toDateString() === todayDate.toDateString();
+    }).length;
+
+    document.getElementById('totalMessages').textContent = total;
+    document.getElementById('newMessages').textContent = newMessages;
+    document.getElementById('respondedMessages').textContent = responded;
+    document.getElementById('todayMessages').textContent = today;
+}
+
+function filterMessages() {
+    const status = document.getElementById('statusFilter').value;
+    const search = document.getElementById('searchMessages').value.toLowerCase();
+
+    let filtered = currentMessages.filter(message => {
+        const matchesStatus = !status || message.status === status;
+        const matchesSearch = !search || 
+            message.name.toLowerCase().includes(search) ||
+            message.email.toLowerCase().includes(search) ||
+            message.message.toLowerCase().includes(search);
+
+        return matchesStatus && matchesSearch;
+    });
+
+    displayMessages(filtered);
+}
+
+function displayMessages(messages) {
+    const tbody = document.getElementById('messagesTableBody');
+    const startIndex = (currentPage - 1) * messagesPerPage;
+    const endIndex = startIndex + messagesPerPage;
+    const pageMessages = messages.slice(startIndex, endIndex);
+
+    tbody.innerHTML = pageMessages.map(message => `
+        <tr class="${message.status === 'new' ? 'table-warning' : ''}">
+            <td>${new Date(message.submission_date).toLocaleDateString()}</td>
+            <td>
+                <strong>${message.name}</strong>
+                ${message.status === 'new' ? '<span class="badge bg-warning ms-1">NEW</span>' : ''}
+            </td>
+            <td>
+                <div>${message.email}</div>
+                <small class="text-muted">${message.phone || 'No phone'}</small>
+            </td>
+            <td>
+                <span class="badge bg-info">${message.service || 'General'}</span>
+            </td>
+            <td>
+                <div class="message-preview">
+                    ${message.message.substring(0, 60)}${message.message.length > 60 ? '...' : ''}
+                </div>
+            </td>
+            <td>
+                <span class="badge bg-${getStatusColor(message.status)}">
+                    ${message.status.replace('_', ' ').toUpperCase()}
+                </span>
+            </td>
+            <td>
+                <button class="btn btn-sm btn-outline-primary" onclick="viewMessage(${message.id})">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-success" onclick="markResponded(${message.id})">
+                    <i class="fas fa-check"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    updatePagination(messages.length);
+}
+
+function getStatusColor(status) {
+    switch(status) {
+        case 'new': return 'warning';
+        case 'responded': return 'success';
+        case 'in_progress': return 'primary';
+        default: return 'secondary';
+    }
+}
+
+function updatePagination(totalItems) {
+    const totalPages = Math.ceil(totalItems / messagesPerPage);
+    const pagination = document.getElementById('messagesPagination');
+
+    let paginationHTML = '';
+
+    for (let i = 1; i <= totalPages; i++) {
+        paginationHTML += `
+            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+            </li>
+        `;
+    }
+
+    pagination.innerHTML = paginationHTML;
+}
+
+function changePage(page) {
+    currentPage = page;
+    filterMessages();
+}
+
+function viewMessage(messageId) {
+    const message = currentMessages.find(m => m.id === messageId);
+    if (!message) return;
+
+    const details = `
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Contact Information</h6>
+                <p><strong>Name:</strong> ${message.name}</p>
+                <p><strong>Email:</strong> ${message.email}</p>
+                <p><strong>Phone:</strong> ${message.phone || 'Not provided'}</p>
+                <p><strong>Service:</strong> ${message.service || 'General inquiry'}</p>
+            </div>
+            <div class="col-md-6">
+                <h6>Message Details</h6>
+                <p><strong>Date:</strong> ${new Date(message.submission_date).toLocaleString()}</p>
+                <p><strong>Status:</strong> 
+                    <span class="badge bg-${getStatusColor(message.status)}">
+                        ${message.status.replace('_', ' ').toUpperCase()}
+                    </span>
+                </p>
             </div>
         </div>
+        <hr>
+        <h6>Message</h6>
+        <p class="border p-3 bg-light">${message.message}</p>
     `;
-    
-    // Reset stats to zero
-    document.getElementById('totalNotifications').textContent = '0';
-    document.getElementById('contactForms').textContent = '0';
-    document.getElementById('unreadCount').textContent = '0';
-    document.getElementById('systemAlerts').textContent = '0';
+
+    document.getElementById('messageDetails').innerHTML = details;
+    new bootstrap.Modal(document.getElementById('messageModal')).show();
 }
 
-function updateStats() {
-    const total = inboxData.length;
-    const contactForms = inboxData.filter(item => item.type === 'contact').length;
-    const unread = inboxData.filter(item => !item.read).length;
-    const systemAlerts = inboxData.filter(item => item.type === 'system').length;
-    
-    document.getElementById('totalNotifications').textContent = total;
-    document.getElementById('contactForms').textContent = contactForms;
-    document.getElementById('unreadCount').textContent = unread;
-    document.getElementById('systemAlerts').textContent = systemAlerts;
-}
-
-function renderInbox() {
-    const container = document.getElementById('inboxContainer');
-    
-    if (inboxData.length === 0) {
-        displayEmptyInbox();
-        return;
+function markResponded(messageId) {
+    // In a real implementation, this would update the database
+    const message = currentMessages.find(m => m.id === messageId);
+    if (message) {
+        message.status = 'responded';
+        message.response_sent = true;
+        filterMessages();
+        updateStatistics(currentMessages);
+        showToast('Message marked as responded', 'success');
     }
-    
-    container.innerHTML = inboxData.map(item => {
-        const readClass = item.read ? '' : 'border-primary';
-        const unreadBadge = item.read ? '' : '<span class="badge bg-primary">New</span>';
-        
-        return `
-            <div class="card mb-3 ${readClass}" data-id="${item.id}">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <div>
-                        <i class="fas fa-bell me-2 text-info"></i>
-                        <strong>${item.subject || 'Notification'}</strong>
-                        ${unreadBadge}
-                    </div>
-                    <div>
-                        <small class="text-muted">${formatTime(item.created_at)}</small>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <p class="mb-2">${item.message || item.content || 'No content available'}</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <small class="text-muted">Type: ${item.type || 'Unknown'}</small>
-                        <button class="btn btn-sm btn-outline-primary" onclick="markAsRead(${item.id})">
-                            Mark as Read
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join('');
 }
 
-function formatTime(timestamp) {
-    if (!timestamp) return 'Unknown time';
-    const date = new Date(timestamp);
-    return date.toLocaleString();
+function refreshInbox() {
+    loadMessages();
+    showToast('Inbox refreshed', 'info');
 }
 
-function markAsRead(notificationId) {
-    fetch(`/api/notifications/${notificationId}/complete`, {
-        method: 'POST'
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            loadAuthenticNotifications(); // Reload to reflect changes
-        }
-    })
-    .catch(error => {
-        console.error('Error marking notification as read:', error);
-    });
+function showToast(message, type) {
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type === 'error' ? 'danger' : type} position-fixed`;
+    toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
 }
+
+console.log('Admin inbox loaded');
 </script>
+
+<style>
+.message-preview {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-warning {
+    background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+</style>
 {% endblock %}

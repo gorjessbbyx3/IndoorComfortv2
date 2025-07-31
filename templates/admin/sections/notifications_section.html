@@ -782,3 +782,236 @@ input:checked + .slider:before {
     }
     console.log('Email history loading - function needs to be implemented');
     </script>
+<!-- Notifications Management Section -->
+<div class="content-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">
+            <i class="fas fa-bell me-2"></i>Notification Management
+        </h3>
+        <button class="btn btn-outline-primary btn-sm" onclick="location.href='/admin/dashboard'">
+            <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+        </button>
+    </div>
+    <div class="card-body">
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-primary">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>{{ statistics.total_sent or 0 }}</h4>
+                        <p>Total Sent (30 days)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>{{ statistics.success_rate or 0 }}%</h4>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-info">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>{{ statistics.by_channel.email or 0 }}</h4>
+                        <p>Email Notifications</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-warning">
+                        <i class="fas fa-sms"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>{{ statistics.by_channel.sms or 0 }}</h4>
+                        <p>SMS Notifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <h5><i class="fas fa-cog me-2"></i>Notification Settings</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Channel</th>
+                                    <th>Enabled</th>
+                                    <th>Timing</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for setting in settings %}
+                                <tr>
+                                    <td>{{ setting.type|title }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ setting.channel|upper }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" 
+                                                   {% if setting.enabled %}checked{% endif %}
+                                                   onchange="updateNotificationSetting({{ setting.id }}, this.checked)">
+                                        </div>
+                                    </td>
+                                    <td>{{ setting.timing_minutes }} min</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <h5><i class="fas fa-test-tube me-2"></i>Test Notifications</h5>
+                    <form id="testNotificationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Channel</label>
+                            <select class="form-select" name="channel" required>
+                                <option value="email">Email</option>
+                                <option value="sms">SMS</option>
+                                <option value="inapp">In-App</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Recipient</label>
+                            <input type="text" class="form-control" name="recipient" 
+                                   placeholder="email@example.com or phone number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-select" name="type" required>
+                                <option value="appointment_reminder">Appointment Reminder</option>
+                                <option value="quote_ready">Quote Ready</option>
+                                <option value="payment_due">Payment Due</option>
+                                <option value="job_completed">Job Completed</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" name="body" rows="3" 
+                                      placeholder="Test message content" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-1"></i>Send Test
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Notification Logs -->
+        <div class="section-card mt-4">
+            <h5><i class="fas fa-history me-2"></i>Recent Notifications</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Recipient</th>
+                            <th>Channel</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Subject</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>{{ log.sent_at.strftime('%Y-%m-%d %H:%M') if log.sent_at else 'N/A' }}</td>
+                            <td>{{ log.recipient }}</td>
+                            <td>
+                                <span class="badge bg-info">{{ log.channel|upper }}</span>
+                            </td>
+                            <td>{{ log.type|replace('_', ' ')|title }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if log.status == 'sent' else 'danger' }}">
+                                    {{ log.status|title }}
+                                </span>
+                            </td>
+                            <td>{{ log.subject or 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateNotificationSetting(settingId, enabled) {
+    fetch('/admin/api/notifications/setting/' + settingId, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({enabled: enabled})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Notification setting updated', 'success');
+        } else {
+            showToast('Failed to update setting', 'error');
+        }
+    });
+}
+
+document.getElementById('testNotificationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    fetch('/admin/api/notifications/send-test', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Test notification sent successfully', 'success');
+            this.reset();
+        } else {
+            showToast('Failed to send test notification: ' + data.message, 'error');
+        }
+    });
+});
+
+function showToast(message, type) {
+    // Simple toast notification
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type === 'error' ? 'danger' : 'success'} position-fixed`;
+    toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+console.log('Notifications management section loaded');
+</script>
