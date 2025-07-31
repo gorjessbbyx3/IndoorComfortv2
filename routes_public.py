@@ -65,47 +65,43 @@ def specials_financing():
 def contact_submit():
     """Handle contact form submission"""
     try:
-        # Get form data
+        from services.duckdb_service import get_duckdb_service
+
         contact_data = {
-            'name': request.form.get('name', '').strip(),
-            'email': request.form.get('email', '').strip(),
-            'phone': request.form.get('phone', '').strip(),
-            'message': request.form.get('message', '').strip(),
-            'service': request.form.get('service', ''),
-            'budget_range': request.form.get('budget_range', '')
+            'name': request.form.get('name'),
+            'email': request.form.get('email'),
+            'phone': request.form.get('phone'),
+            'message': request.form.get('message'),
+            'timestamp': datetime.now().isoformat(),
+            'source': 'contact_form',
+            'status': 'new'
         }
 
-        # Validate required fields
-        if not all([contact_data['name'], contact_data['email']]):
-            flash('Please fill in all required fields.', 'error')
-            return redirect(url_for('public_contact'))
+        # Store in MotherDuck database
+        duckdb_service = get_duckdb_service()
+        with duckdb_service.get_connection() as conn:
+            conn.execute("""
+                INSERT INTO contact_messages 
+                (name, email, phone, message, submission_date, source, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                contact_data['name'],
+                contact_data['email'], 
+                contact_data['phone'],
+                contact_data['message'],
+                contact_data['timestamp'],
+                contact_data['source'],
+                contact_data['status']
+            ))
 
-        # Save to DuckDB
-        db_service = get_duckdb_service()
-        if db_service:
-            with db_service.get_connection() as conn:
-                conn.execute("""
-                    INSERT INTO contacts (name, email, phone, message, service, budget_range, status, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, 'new', CURRENT_TIMESTAMP)
-                """, [
-                    contact_data['name'],
-                    contact_data['email'],
-                    contact_data['phone'],
-                    contact_data['message'],
-                    contact_data['service'],
-                    contact_data['budget_range']
-                ])
-
-            flash('Contact message submitted successfully! We will get back to you soon.', 'success')
-            return redirect(f'/form-confirmation?type=contact&ref=CON-{datetime.now().strftime("%Y%m%d")}')
-
-        flash('Database error. Please try again.', 'error')
+        flash('Thank you for your message! We\'ll get back to you soon.', 'success')
         return redirect(url_for('public_contact'))
 
     except Exception as e:
-        logger.error(f"Contact submission error: {str(e)}")
-        flash('Internal server error. Please try again.', 'error')
+        flash('Sorry, there was an error sending your message. Please try again.', 'danger')
         return redirect(url_for('public_contact'))
+
+    return render_template('public/contact.html')
 
 @app.route('/consultation', methods=['GET', 'POST'])
 def public_consultation():

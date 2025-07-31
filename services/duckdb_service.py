@@ -14,33 +14,33 @@ class DuckDBService:
         # Try MotherDuck first, but fallback to local on any error
         self.motherduck_token = os.environ.get('MOTHERDUCK_TOKEN')
         self.use_motherduck = False
-        
+
         if self.motherduck_token and len(self.motherduck_token.split('.')) == 3:
             try:
                 # Test MotherDuck connection
                 test_conn = duckdb.connect(f"md:?motherduck_token={self.motherduck_token}")
                 test_conn.execute("SELECT 1")
                 test_conn.close()
-                
+
                 self.connection_string = f"md:?motherduck_token={self.motherduck_token}"
                 self.use_motherduck = True
                 logger.info("✓ Using MotherDuck cloud database")
             except Exception as e:
                 logger.warning(f"MotherDuck connection failed: {e}")
                 self.use_motherduck = False
-        
+
         if not self.use_motherduck:
             # Fallback to local DuckDB
             self.db_path = db_path or 'business_platform.duckdb'
             self.connection_string = self.db_path
             logger.info("📁 Using local DuckDB database")
-            
+
         self.init_database()
-    
+
     def get_connection(self):
         """Get DuckDB connection (MotherDuck or local)"""
         return duckdb.connect(self.connection_string)
-    
+
     def init_database(self):
         """Initialize DuckDB database with basic tables (no seeding)"""
         try:
@@ -59,7 +59,7 @@ class DuckDBService:
                         status VARCHAR(20) DEFAULT 'new'
                     )
                 """)
-                
+
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS services (
                         id INTEGER PRIMARY KEY,
@@ -72,7 +72,7 @@ class DuckDBService:
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
                 """)
-                
+
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS bookings (
                         id INTEGER PRIMARY KEY,
@@ -87,7 +87,7 @@ class DuckDBService:
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
                 """)
-                
+
                 # File storage tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS file_storage (
@@ -107,7 +107,7 @@ class DuckDBService:
                         is_active BOOLEAN DEFAULT TRUE
                     )
                 """)
-                
+
                 # Photo management tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS photo_documentation (
@@ -130,7 +130,7 @@ class DuckDBService:
                         FOREIGN KEY (file_storage_id) REFERENCES file_storage(id)
                     )
                 """)
-                
+
                 # Document storage tables
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS document_storage (
@@ -153,7 +153,7 @@ class DuckDBService:
                         FOREIGN KEY (file_storage_id) REFERENCES file_storage(id)
                     )
                 """)
-                
+
                 # Backup management table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS backup_history (
@@ -169,7 +169,7 @@ class DuckDBService:
                         created_by VARCHAR(50)
                     )
                 """)
-                
+
                 # File access log for security tracking
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS file_access_log (
@@ -184,7 +184,7 @@ class DuckDBService:
                         notes TEXT
                     )
                 """)
-                
+
                 # Create indexes for better performance
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_file_storage_job_id ON file_storage(job_id)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_file_storage_category ON file_storage(category)")
@@ -195,7 +195,7 @@ class DuckDBService:
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_backup_date ON backup_history(backup_date)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_file_id ON file_access_log(file_id)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_access_log_date ON file_access_log(access_date)")
-                
+
                 # Create consultations table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS consultations (
@@ -212,22 +212,46 @@ class DuckDBService:
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
                 """)
-                
-                # Create quotes table
+
+                # Quotes table with Hawaii tax support
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS quotes (
                         id INTEGER PRIMARY KEY,
-                        contact_id INTEGER,
+                        client_name VARCHAR(255) NOT NULL,
+                        client_email VARCHAR(255),
+                        client_phone VARCHAR(20),
+                        quote_title VARCHAR(255),
                         service_type VARCHAR(100),
+                        items JSON,
+                        subtotal DECIMAL(10,2),
+                        hawaii_tax_rate DECIMAL(5,4) DEFAULT 0.04712,
+                        hawaii_tax_amount DECIMAL(10,2),
                         total_amount DECIMAL(10,2),
+                        status VARCHAR(50) DEFAULT 'pending',
+                        created_date DATE DEFAULT CURRENT_DATE,
                         valid_until DATE,
-                        status VARCHAR(20) DEFAULT 'pending',
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        items_json TEXT,
-                        notes TEXT
+                        notes TEXT,
+                        accepted_date DATE,
+                        payment_terms VARCHAR(100) DEFAULT 'Net 30'
                     )
                 """)
-                
+
+                # Contact messages table
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS contact_messages (
+                        id INTEGER PRIMARY KEY,
+                        name VARCHAR(255) NOT NULL,
+                        email VARCHAR(255),
+                        phone VARCHAR(20),
+                        message TEXT,
+                        submission_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        source VARCHAR(50) DEFAULT 'contact_form',
+                        status VARCHAR(50) DEFAULT 'new',
+                        response_sent BOOLEAN DEFAULT FALSE,
+                        follow_up_date DATE
+                    )
+                """)
+
                 # Create contacts table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS contacts (
@@ -240,7 +264,7 @@ class DuckDBService:
                         status VARCHAR(20) DEFAULT 'active'
                     )
                 """)
-                
+
                 # Create invoices table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS invoices (
@@ -253,7 +277,7 @@ class DuckDBService:
                         due_date DATE
                     )
                 """)
-                
+
                 # Create jobs table
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS jobs (
@@ -266,7 +290,7 @@ class DuckDBService:
                         service_type VARCHAR(100)
                     )
                 """)
-                
+
                 # Create or use database in MotherDuck
                 if self.use_motherduck:
                     db_name = os.environ.get('MOTHERDUCK_DATABASE', 'business_platform')
@@ -275,10 +299,10 @@ class DuckDBService:
                     logger.info(f"MotherDuck database '{db_name}' initialized successfully")
                 else:
                     logger.info("Local DuckDB database initialized successfully")
-                
+
         except Exception as e:
             logger.error(f"Error initializing DuckDB database: {e}")
-    
+
     def execute_query(self, query, params=None):
         """Execute a query and return results"""
         try:
@@ -291,7 +315,7 @@ class DuckDBService:
         except Exception as e:
             logger.error(f"Error executing query: {e}")
             return []
-    
+
     def insert_contact(self, name, email, phone=None, message=None):
         """Insert a new contact (no seeding, real data only)"""
         try:
@@ -305,15 +329,15 @@ class DuckDBService:
         except Exception as e:
             logger.error(f"Error inserting contact: {e}")
             return False
-    
+
     def get_contacts(self):
         """Get all contacts"""
         return self.execute_query("SELECT * FROM contacts ORDER BY created_at DESC")
-    
+
     def get_services(self):
         """Get all active services"""
         return self.execute_query("SELECT * FROM services WHERE active = TRUE ORDER BY name")
-    
+
     def get_bookings(self):
         """Get all bookings"""
         return self.execute_query("SELECT * FROM bookings ORDER BY created_at DESC")
