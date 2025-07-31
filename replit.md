@@ -4,6 +4,8 @@
 
 This is a professional HVAC services website for "Indoor Comfort Systems" built with Flask. The application features a clean, modern design focused on heating, ventilation, and air conditioning services. Built using organized template structure with proper navigation and HVAC-specific content for customer-facing website and basic admin functionality.
 
+**Color Theme**: Updated to match original IndoorComfortHSV.com branding with navy blue primary colors (#1a365d, #2d5a8a) and bright orange accents (#ff6600) for professional, trustworthy appearance.
+
 ## System Architecture
 
 The application follows a simple Flask MVC pattern with the following structure:
@@ -225,6 +227,8 @@ python app.py
 - Proper error handling and logging
 
 ## Recent Changes
+
+- July 31, 2025. **Color Theme Update to Match Original Site**: Updated application color scheme to match the original IndoorComfortHSV.com branding. Changed primary colors from blue to navy blue (#1a365d, #2d5a8a) and accent color to bright orange (#ff6600) to match the professional, trustworthy appearance of the original site. Updated button styles, navigation elements, hero sections, CTA backgrounds, and footer styling. Enhanced template inline styles for consistent branding across all pages. Color scheme now accurately reflects the original IndoorComfortHSV visual identity.
 
 - July 31, 2025. **Navigation Enhancement with Admin Portal Access**: Updated base.html navigation to include admin portal button alongside call-to-action functionality. Replaced "Get Quote" button with "Admin Portal" button (gear icon) linking to /admin route for business management access. Enhanced navigation with professional styling including gradient buttons, hover animations, responsive mobile design, and JavaScript functionality for better user interaction. Added keyboard shortcut (Ctrl+E) for emergency calls and click animations. Navigation now provides direct access to admin functionality while maintaining professional customer-facing appearance.
 
