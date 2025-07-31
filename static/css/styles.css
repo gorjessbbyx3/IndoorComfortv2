@@ -45,7 +45,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
-    color: rgba(73, 80, 87, 0.85);
+    color: rgba(255, 255, 255, 0.95);
 }
 
 h1 { font-size: 4rem; }
@@ -256,7 +256,7 @@ p {
 
 /* Professional Header Section with Animated Background */
 .hero-section {
-    background: transparent;
+    background: rgba(26, 54, 93, 0.6);
     padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
@@ -1393,8 +1393,8 @@ img {
 body {
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    color: rgba(108, 117, 125, 0.8);
-    background-color: var(--white);
+    color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(26, 54, 93, 0.8);
     font-size: 20px; /* Further increased base font size */
     margin-top: 0;
 }
