@@ -105,6 +105,28 @@ function initializeDashboardWidgets() {
     }
 }
 
+// Dynamic Navbar Transparency
+document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.navbar');
+    
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.01;
+            
+            if (scrolled > 50) {
+                navbar.classList.add('scrolled');
+                // Gradually increase opacity as user scrolls
+                const opacity = Math.min(0.4 + (scrolled / 1000), 0.8);
+                navbar.style.background = `rgba(26, 95, 63, ${opacity}) !important`;
+            } else {
+                navbar.classList.remove('scrolled');
+                navbar.style.background = 'rgba(26, 95, 63, 0.15) !important';
+            }
+        });
+    }
+});
+
 // Form Handlers
 function initializeFormHandlers() {
     // Contact form

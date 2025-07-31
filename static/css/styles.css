@@ -707,24 +707,3 @@ img {
     color: var(--primary-color);
     font-weight: 600;
 }
-
-.deal-card {
-    background: white;
-    padding: 2.5rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.3s ease;
-    min-height: 280px;
-}
-
-.service-category-card {
-    background: white;
-    padding: 2.5rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    min-height: 320px;
-}
