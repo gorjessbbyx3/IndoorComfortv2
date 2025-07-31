@@ -1,0 +1,351 @@
+
+{% extends "portal/core/base.html" %}
+
+{% block title %}Dashboard - Client Portal{% endblock %}
+
+{% block portal_content %}
+<!-- Welcome Header -->
+<div class="portal-card">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2 class="mb-2">
+                <i class="fas fa-home text-primary me-2"></i>
+                Welcome, {{ portal_data.client_info.name or 'Valued Customer' }}
+            </h2>
+            <p class="text-muted mb-0">
+                Project: {{ portal_data.job_info.project_name or 'HVAC Service Project' }}
+                <span class="status-badge status-{{ portal_data.job_info.status or 'scheduled' }} ms-2">
+                    {{ (portal_data.job_info.status or 'scheduled')|title }}
+                </span>
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <p class="mb-1 small text-muted">Job ID</p>
+            <h5 class="text-primary mb-0">{{ portal_data.job_info.job_id or '1' }}</h5>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="portal-card text-center">
+            <div class="text-primary mb-2">
+                <i class="fas fa-file-invoice fa-2x"></i>
+            </div>
+            <h4 class="mb-1">{{ (portal_data.quotes or [])|length }}</h4>
+            <p class="text-muted mb-0 small">Active Quotes</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="portal-card text-center">
+            <div class="text-success mb-2">
+                <i class="fas fa-check-circle fa-2x"></i>
+            </div>
+            <h4 class="mb-1">{{ (portal_data.invoices or [])|length }}</h4>
+            <p class="text-muted mb-0 small">Invoices</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="portal-card text-center">
+            <div class="text-info mb-2">
+                <i class="fas fa-images fa-2x"></i>
+            </div>
+            <h4 class="mb-1">{{ ((portal_data.photos.before or []) + (portal_data.photos.progress or []) + (portal_data.photos.after or []))|length }}</h4>
+            <p class="text-muted mb-0 small">Project Photos</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="portal-card text-center">
+            <div class="text-warning mb-2">
+                <i class="fas fa-clock fa-2x"></i>
+            </div>
+            <h4 class="mb-1">{{ (portal_data.timeline or [])|length }}</h4>
+            <p class="text-muted mb-0 small">Timeline Events</p>
+        </div>
+    </div>
+</div>
+
+<!-- Next Steps -->
+{% if portal_data.next_steps %}
+<div class="portal-card" id="next-steps">
+    <h4 class="mb-3">
+        <i class="fas fa-tasks text-primary me-2"></i>Next Steps
+    </h4>
+    <div class="list-group list-group-flush">
+        {% for step in portal_data.next_steps %}
+        <div class="list-group-item border-0 px-0">
+            <i class="fas fa-arrow-right text-primary me-2"></i>{{ step }}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Active Quotes -->
+<div class="portal-card" id="quotes">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">
+            <i class="fas fa-file-invoice text-primary me-2"></i>Quotes
+        </h4>
+        <span class="badge bg-primary">{{ (portal_data.quotes or [])|length }} Total</span>
+    </div>
+    
+    {% if portal_data.quotes %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Quote #</th>
+                    <th>Service</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quote in portal_data.quotes %}
+                <tr>
+                    <td><strong>{{ quote.quote_number or 'Q001' }}</strong></td>
+                    <td>{{ quote.service_type or 'HVAC Service' }}</td>
+                    <td><strong>${{ "%.2f"|format(quote.total_amount or 0) }}</strong></td>
+                    <td>{{ quote.created_at or '2025-01-01' }}</td>
+                    <td>
+                        {% if quote.approval_status.approved %}
+                        <span class="status-badge status-approved">Approved</span>
+                        {% else %}
+                        <span class="status-badge status-pending">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not quote.approval_status.approved %}
+                        <button class="btn btn-primary btn-sm" onclick="approveQuote('{{ quote.id }}')">
+                            <i class="fas fa-check me-1"></i>Approve
+                        </button>
+                        {% else %}
+                        <span class="text-muted small">
+                            <i class="fas fa-check-circle me-1"></i>Approved
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="fas fa-file-invoice fa-3x mb-3 opacity-50"></i>
+        <p>No quotes available at this time.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Invoice History -->
+<div class="portal-card" id="invoices">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">
+            <i class="fas fa-receipt text-primary me-2"></i>Invoices & Payments
+        </h4>
+        <span class="badge bg-primary">{{ (portal_data.invoices or [])|length }} Total</span>
+    </div>
+    
+    {% if portal_data.invoices %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Amount</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Balance Due</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for invoice in portal_data.invoices %}
+                <tr>
+                    <td><strong>{{ invoice.invoice_number or 'INV001' }}</strong></td>
+                    <td>${{ "%.2f"|format(invoice.amount or 0) }}</td>
+                    <td>{{ invoice.issue_date or '2025-01-01' }}</td>
+                    <td>{{ invoice.due_date or '2025-01-31' }}</td>
+                    <td>
+                        <strong class="{{ 'text-success' if (invoice.balance_due or 0) == 0 else 'text-warning' }}">
+                            ${{ "%.2f"|format(invoice.balance_due or 0) }}
+                        </strong>
+                    </td>
+                    <td>
+                        {% if (invoice.balance_due or 0) == 0 %}
+                        <span class="status-badge status-paid">Paid</span>
+                        {% else %}
+                        <span class="status-badge status-pending">Due</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="fas fa-receipt fa-3x mb-3 opacity-50"></i>
+        <p>No invoices available at this time.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Project Photos -->
+<div class="portal-card" id="photos">
+    <h4 class="mb-3">
+        <i class="fas fa-images text-primary me-2"></i>Project Photos
+    </h4>
+    
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <h6 class="text-muted">Before</h6>
+            {% if portal_data.photos.before %}
+            <div class="row g-2">
+                {% for photo in portal_data.photos.before %}
+                <div class="col-6">
+                    <img src="{{ photo.url }}" class="img-fluid rounded shadow-sm" alt="Before photo">
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-3 border rounded">
+                <i class="fas fa-camera fa-2x mb-2 opacity-50"></i>
+                <p class="mb-0 small">No photos yet</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <h6 class="text-muted">Progress</h6>
+            {% if portal_data.photos.progress %}
+            <div class="row g-2">
+                {% for photo in portal_data.photos.progress %}
+                <div class="col-6">
+                    <img src="{{ photo.url }}" class="img-fluid rounded shadow-sm" alt="Progress photo">
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-3 border rounded">
+                <i class="fas fa-camera fa-2x mb-2 opacity-50"></i>
+                <p class="mb-0 small">No photos yet</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <h6 class="text-muted">Completed</h6>
+            {% if portal_data.photos.after %}
+            <div class="row g-2">
+                {% for photo in portal_data.photos.after %}
+                <div class="col-6">
+                    <img src="{{ photo.url }}" class="img-fluid rounded shadow-sm" alt="After photo">
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-3 border rounded">
+                <i class="fas fa-camera fa-2x mb-2 opacity-50"></i>
+                <p class="mb-0 small">No photos yet</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Project Timeline -->
+<div class="portal-card" id="timeline">
+    <h4 class="mb-3">
+        <i class="fas fa-clock text-primary me-2"></i>Project Timeline
+    </h4>
+    
+    {% if portal_data.timeline %}
+    <div class="timeline">
+        {% for event in portal_data.timeline %}
+        <div class="timeline-item {{ 'completed' if event.status == 'completed' else '' }}">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 class="mb-1">{{ event.event }}</h6>
+                    <p class="text-muted mb-0 small">{{ event.description }}</p>
+                </div>
+                <small class="text-muted">{{ event.date }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="fas fa-clock fa-3x mb-3 opacity-50"></i>
+        <p>No timeline events available yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Support Section -->
+<div class="portal-card" id="support">
+    <h4 class="mb-3">
+        <i class="fas fa-headset text-primary me-2"></i>Need Support?
+    </h4>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center p-3 border rounded">
+                <div class="me-3">
+                    <i class="fas fa-phone fa-2x text-primary"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1">Call Us</h6>
+                    <p class="mb-0 text-muted">Available 24/7 for emergencies</p>
+                    <a href="tel:(256)885-0430" class="btn btn-primary btn-sm mt-2">
+                        (256) 885-0430
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center p-3 border rounded">
+                <div class="me-3">
+                    <i class="fas fa-envelope fa-2x text-primary"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1">Email Support</h6>
+                    <p class="mb-0 text-muted">Get help with your project</p>
+                    <a href="/consultation" class="btn btn-outline-primary btn-sm mt-2">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function approveQuote(quoteId) {
+    if (confirm('Are you sure you want to approve this quote? This action cannot be undone.')) {
+        // In a real implementation, this would send an API request
+        alert('Quote approved successfully! You will be contacted within 24 hours to schedule the work.');
+        location.reload();
+    }
+}
+
+// Demo data for empty portal
+document.addEventListener('DOMContentLoaded', function() {
+    // If no real data is loaded, show demo message
+    const hasQuotes = {{ (portal_data.quotes or [])|length }};
+    const hasInvoices = {{ (portal_data.invoices or [])|length }};
+    
+    if (hasQuotes === 0 && hasInvoices === 0) {
+        console.log('Demo mode: No real client data loaded');
+    }
+    
+    console.log('Client portal dashboard loaded');
+});
+</script>
+{% endblock %}

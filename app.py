@@ -147,6 +147,28 @@ def admin():
     """Simple admin page"""
     return render_template('admin/core/login.html')
 
+@app.route('/portal')
+def client_portal_login():
+    """Client portal login page"""
+    return render_template('portal/client/login.html')
+
+@app.route('/portal/dashboard')
+def client_portal_dashboard():
+    """Client portal dashboard"""
+    # This would normally check for authentication
+    # For demo purposes, showing sample data
+    from services.enhanced_client_portal_service import EnhancedClientPortalService
+    
+    portal_service = EnhancedClientPortalService()
+    
+    # Demo client data
+    client_id = "CUST001"
+    job_id = "1"
+    
+    portal_data = portal_service.get_client_portal_data(client_id, job_id)
+    
+    return render_template('portal/client/dashboard.html', portal_data=portal_data)
+
 @app.route('/admin/dashboard')
 def admin_dashboard():
     """Admin dashboard"""
