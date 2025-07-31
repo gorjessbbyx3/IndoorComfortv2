@@ -1,0 +1,612 @@
+{% extends "base.html" %}
+{% block title %}Customer Portal - Indoor Comfort HSV{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Customer Portal</h1>
+                <p class="lead mb-4">Track your quotes, view service history, and manage your HVAC projects</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portal Access -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <!-- Login Form -->
+                <div id="loginForm" class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="mb-0">Access Your Portal</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="portalLoginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Quote/Service ID</label>
+                                <input type="text" class="form-control" name="reference_id" required 
+                                       placeholder="e.g., Q-2024-001 or Service ID">
+                                <div class="form-text">Found in your quote email or service documentation</div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Access Portal</button>
+                            </div>
+                        </form>
+                        
+                        <div class="text-center mt-3">
+                            <p class="text-muted">Need help? <a href="tel:256-885-0430">Call (256) 885-0430</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portal Dashboard (Hidden initially) -->
+                <div id="portalDashboard" style="display: none;">
+                    <!-- Customer Information -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Welcome Back!</h4>
+                            <button class="btn btn-outline-light btn-sm" onclick="logoutPortal()">Logout</button>
+                        </div>
+                        <div class="card-body">
+                            <div id="customerInfo">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Projects -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Active Projects</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="activeProjects">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quotes -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Your Quotes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="customerQuotes">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service History -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-history me-2"></i>Service History</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="serviceHistory">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Maintenance Reminders -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Maintenance Reminders</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="maintenanceReminders">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-tools me-2"></i>Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary w-100" onclick="requestService()">
+                                        <i class="fas fa-wrench me-2"></i>Request Service
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-success w-100" onclick="scheduleMaintenancePortal()">
+                                        <i class="fas fa-calendar me-2"></i>Schedule Maintenance
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-info w-100" onclick="newQuoteRequest()">
+                                        <i class="fas fa-calculator me-2"></i>New Quote Request
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <a href="tel:256-885-0430" class="btn btn-warning w-100">
+                                        <i class="fas fa-phone me-2"></i>Emergency Service
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h3 class="mb-4">Customer Portal Benefits</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="benefit-item">
+                            <i class="fas fa-eye fa-2x text-primary mb-3"></i>
+                            <h5>Track Everything</h5>
+                            <p>Monitor your quotes, service appointments, and project progress in real-time</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="benefit-item">
+                            <i class="fas fa-history fa-2x text-primary mb-3"></i>
+                            <h5>Service History</h5>
+                            <p>Access your complete HVAC service history and maintenance records</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="benefit-item">
+                            <i class="fas fa-bell fa-2x text-primary mb-3"></i>
+                            <h5>Smart Reminders</h5>
+                            <p>Receive automatic maintenance reminders and seasonal service notifications</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.benefit-item {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.portal-dashboard .card {
+    border: none;
+    border-radius: 10px;
+}
+
+.project-card {
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.quote-card {
+    border-left: 4px solid #28a745;
+    margin-bottom: 1rem;
+}
+
+.service-card {
+    border-left: 4px solid #17a2b8;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-completed {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-scheduled {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.maintenance-item {
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f8f9fa;
+    margin-bottom: 1rem;
+}
+
+.maintenance-due {
+    border-left: 4px solid #dc3545;
+}
+
+.maintenance-upcoming {
+    border-left: 4px solid #ffc107;
+}
+
+.maintenance-current {
+    border-left: 4px solid #28a745;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentCustomer = null;
+
+document.getElementById('portalLoginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const loginData = Object.fromEntries(formData.entries());
+    
+    try {
+        const response = await fetch('/api/customer-portal-login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(loginData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            currentCustomer = result.customer;
+            loadPortalDashboard(result.customer);
+        } else {
+            alert(result.error || 'Login failed. Please check your credentials.');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        alert('Connection error. Please try again.');
+    }
+});
+
+function loadPortalDashboard(customer) {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('portalDashboard').style.display = 'block';
+    
+    // Load customer information
+    loadCustomerInfo(customer);
+    
+    // Load all portal sections
+    loadActiveProjects(customer.id);
+    loadCustomerQuotes(customer.id);
+    loadServiceHistory(customer.id);
+    loadMaintenanceReminders(customer.id);
+}
+
+function loadCustomerInfo(customer) {
+    const customerInfo = document.getElementById('customerInfo');
+    customerInfo.innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <h5>${customer.name}</h5>
+                <p class="text-muted mb-1">
+                    <i class="fas fa-envelope me-2"></i>${customer.email}
+                </p>
+                <p class="text-muted mb-1">
+                    <i class="fas fa-phone me-2"></i>${customer.phone}
+                </p>
+                <p class="text-muted">
+                    <i class="fas fa-home me-2"></i>${customer.address || 'Address on file'}
+                </p>
+            </div>
+            <div class="col-md-6">
+                <div class="customer-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">${customer.total_projects || 0}</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">${customer.total_quotes || 0}</span>
+                        <span class="stat-label">Quotes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">${customer.years_customer || 'New'}</span>
+                        <span class="stat-label">Years</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+async function loadActiveProjects(customerId) {
+    try {
+        const response = await fetch(`/api/customer-projects/${customerId}`);
+        const result = await response.json();
+        
+        const container = document.getElementById('activeProjects');
+        
+        if (result.success && result.projects.length > 0) {
+            container.innerHTML = result.projects.map(project => `
+                <div class="project-card p-3 border rounded">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">${project.title}</h6>
+                        <span class="status-badge status-${project.status.toLowerCase()}">${project.status}</span>
+                    </div>
+                    <p class="text-muted mb-2">${project.description}</p>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                Started: ${new Date(project.start_date).toLocaleDateString()}
+                            </small>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-dollar-sign me-1"></i>
+                                Value: ${project.total_value}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="progress mt-2" style="height: 6px;">
+                        <div class="progress-bar" style="width: ${project.progress_percent}%"></div>
+                    </div>
+                    <small class="text-muted">${project.progress_percent}% Complete</small>
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = '<p class="text-muted text-center">No active projects</p>';
+        }
+    } catch (error) {
+        console.error('Error loading projects:', error);
+        document.getElementById('activeProjects').innerHTML = '<p class="text-danger">Error loading projects</p>';
+    }
+}
+
+async function loadCustomerQuotes(customerId) {
+    try {
+        const response = await fetch(`/api/customer-quotes/${customerId}`);
+        const result = await response.json();
+        
+        const container = document.getElementById('customerQuotes');
+        
+        if (result.success && result.quotes.length > 0) {
+            container.innerHTML = result.quotes.map(quote => `
+                <div class="quote-card p-3 border rounded">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">Quote #${quote.quote_id}</h6>
+                        <span class="status-badge status-${quote.status.toLowerCase()}">${quote.status}</span>
+                    </div>
+                    <p class="text-muted mb-2">${quote.service_description}</p>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                Created: ${new Date(quote.created_date).toLocaleDateString()}
+                            </small>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-dollar-sign me-1"></i>
+                                Amount: ${quote.total_amount}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary me-2" onclick="viewQuoteDetails('${quote.quote_id}')">
+                            View Details
+                        </button>
+                        ${quote.status === 'Pending' ? `
+                            <button class="btn btn-sm btn-success me-2" onclick="acceptQuote('${quote.quote_id}')">
+                                Accept Quote
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-sm btn-outline-secondary" onclick="downloadQuotePDF('${quote.quote_id}')">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = '<p class="text-muted text-center">No quotes available</p>';
+        }
+    } catch (error) {
+        console.error('Error loading quotes:', error);
+        document.getElementById('customerQuotes').innerHTML = '<p class="text-danger">Error loading quotes</p>';
+    }
+}
+
+async function loadServiceHistory(customerId) {
+    try {
+        const response = await fetch(`/api/customer-service-history/${customerId}`);
+        const result = await response.json();
+        
+        const container = document.getElementById('serviceHistory');
+        
+        if (result.success && result.services.length > 0) {
+            container.innerHTML = result.services.map(service => `
+                <div class="service-card p-3 border rounded">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">${service.service_type}</h6>
+                        <span class="status-badge status-${service.status.toLowerCase()}">${service.status}</span>
+                    </div>
+                    <p class="text-muted mb-2">${service.description}</p>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                Date: ${new Date(service.service_date).toLocaleDateString()}
+                            </small>
+                        </div>
+                        <div class="col-sm-4">
+                            <small class="text-muted">
+                                <i class="fas fa-user me-1"></i>
+                                Technician: ${service.technician_name}
+                            </small>
+                        </div>
+                        <div class="col-sm-4">
+                            <small class="text-muted">
+                                <i class="fas fa-dollar-sign me-1"></i>
+                                Cost: ${service.total_cost}
+                            </small>
+                        </div>
+                    </div>
+                    ${service.warranty_info ? `
+                        <div class="mt-2">
+                            <small class="text-info">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Warranty: ${service.warranty_info}
+                            </small>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = '<p class="text-muted text-center">No service history available</p>';
+        }
+    } catch (error) {
+        console.error('Error loading service history:', error);
+        document.getElementById('serviceHistory').innerHTML = '<p class="text-danger">Error loading service history</p>';
+    }
+}
+
+async function loadMaintenanceReminders(customerId) {
+    try {
+        const response = await fetch(`/api/customer-maintenance-reminders/${customerId}`);
+        const result = await response.json();
+        
+        const container = document.getElementById('maintenanceReminders');
+        
+        if (result.success && result.reminders.length > 0) {
+            container.innerHTML = result.reminders.map(reminder => `
+                <div class="maintenance-item ${reminder.priority_class}">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">${reminder.service_type}</h6>
+                        <span class="badge bg-${reminder.urgency_color}">${reminder.urgency}</span>
+                    </div>
+                    <p class="mb-2">${reminder.description}</p>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                Due: ${new Date(reminder.due_date).toLocaleDateString()}
+                            </small>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                Last Service: ${new Date(reminder.last_service).toLocaleDateString()}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-primary" onclick="scheduleMaintenanceService('${reminder.id}')">
+                            Schedule Service
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = '<p class="text-muted text-center">No maintenance reminders at this time</p>';
+        }
+    } catch (error) {
+        console.error('Error loading maintenance reminders:', error);
+        document.getElementById('maintenanceReminders').innerHTML = '<p class="text-danger">Error loading reminders</p>';
+    }
+}
+
+// Portal Actions
+function logoutPortal() {
+    currentCustomer = null;
+    document.getElementById('portalDashboard').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('portalLoginForm').reset();
+}
+
+function requestService() {
+    // Redirect to service request form with customer info pre-filled
+    window.location.href = '/request-service?customer_id=' + currentCustomer.id;
+}
+
+function scheduleMaintenancePortal() {
+    // Redirect to maintenance scheduling with customer info
+    window.location.href = '/schedule-maintenance?customer_id=' + currentCustomer.id;
+}
+
+function newQuoteRequest() {
+    // Redirect to quote request form with customer info pre-filled
+    window.location.href = '/quote-request?customer_id=' + currentCustomer.id;
+}
+
+function viewQuoteDetails(quoteId) {
+    // Open quote details modal or redirect
+    window.open('/quote-details/' + quoteId, '_blank');
+}
+
+function acceptQuote(quoteId) {
+    if (confirm('Are you sure you want to accept this quote?')) {
+        fetch('/api/accept-quote', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                quote_id: quoteId,
+                customer_id: currentCustomer.id
+            })
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                alert('Quote accepted successfully! We will contact you to schedule the work.');
+                loadCustomerQuotes(currentCustomer.id); // Refresh quotes
+                loadActiveProjects(currentCustomer.id); // Refresh projects
+            } else {
+                alert(result.error || 'Failed to accept quote');
+            }
+        })
+        .catch(error => {
+            console.error('Error accepting quote:', error);
+            alert('Error accepting quote. Please try again.');
+        });
+    }
+}
+
+function downloadQuotePDF(quoteId) {
+    window.open('/api/download-quote-pdf/' + quoteId, '_blank');
+}
+
+function scheduleMaintenanceService(reminderId) {
+    // Redirect to maintenance scheduling for specific reminder
+    window.location.href = '/schedule-maintenance?reminder_id=' + reminderId + '&customer_id=' + currentCustomer.id;
+}
+
+// Auto-refresh portal data every 5 minutes
+setInterval(() => {
+    if (currentCustomer) {
+        loadActiveProjects(currentCustomer.id);
+        loadMaintenanceReminders(currentCustomer.id);
+    }
+}, 300000); // 5 minutes
+</script>
+{% endblock %}
