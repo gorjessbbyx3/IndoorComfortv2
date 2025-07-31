@@ -23,5 +23,34 @@ mode = "sequential"
 task = "shell.exec"
 args = "python main.py"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "flask-app"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "flask-server"
+
+[[workflows.workflow]]
+name = "flask-app"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[[workflows.workflow]]
+name = "flask-server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 main.py"
+
 [agent]
 integrations = ["python_openai==1.0.0", "web_scraper==1.0.0", "flask_authentication==1.0.0"]
