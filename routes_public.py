@@ -28,6 +28,16 @@ def public_about():
     """About page"""
     return render_template('public/about.html')
 
+@app.route('/consultation')
+def public_consultation():
+    """Consultation request page"""
+    return render_template('public/consultation.html')
+
+@app.route('/contact')
+def public_contact():
+    """Contact page"""
+    return render_template('public/consultation.html')
+
 @app.route('/services')
 def public_services():
     """Services page - clean template without seeded data"""
