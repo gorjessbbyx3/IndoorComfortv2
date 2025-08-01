@@ -56,7 +56,7 @@
     }
 
     .hero-section {
-        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/static/images/hvac-hero-bg.jpg');
+        background: url('/static/images/hvac-hero-bg.jpg');
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -68,16 +68,7 @@
         overflow: hidden;
     }
 
-    .hero-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.2);
-        z-index: 1;
-    }
+    /* Removed overlay to show background image clearly */
 
     .hero-content {
         position: relative;
@@ -120,12 +111,13 @@
     }
 
     .trust-badge {
-        background: rgba(255,255,255,0.2);
+        background: transparent;
         padding: 0.5rem 1rem;
         border-radius: 20px;
         font-size: 0.9rem;
         font-weight: 500;
         color: white;
+        border: 1px solid rgba(255,255,255,0.3);
     }
 
     .btn-primary {
