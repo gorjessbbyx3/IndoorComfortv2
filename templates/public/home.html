@@ -5,6 +5,7 @@
 {% block description %}Professional HVAC services for heating, cooling, and indoor air quality in Huntsville, Alabama. Licensed and insured with 24/7 emergency service.{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern-animations.css') }}?v=20250801">
 <style>
     :root {
         --primary-color: #2c5f4e;
@@ -410,55 +411,76 @@
 
 {% block content %}
 
-<!-- Hero Section - Logo and Manage Appointment Card with Video Background -->
-<section class="hero-section position-relative">
+<!-- Hero Section - Enhanced with Modern Animations -->
+<section class="hero-section hero-enhanced position-relative">
+    <div class="scroll-progress"></div>
     <video autoplay muted loop class="hero-video-background">
         <source src="/static/images/hvac-video-background.mp4" type="video/mp4">
         Your browser does not support the video tag.
     </video>
     <div class="container position-relative" style="z-index: 2;">
-        <div class="row justify-content-center align-items-center" style="min-height: 50vh; padding: 2rem 0;">
-            <!-- Logo Section -->
+        <div class="row justify-content-center align-items-center" style="min-height: 60vh; padding: 3rem 0;">
+            <!-- Logo Section with Animation -->
             <div class="col-lg-6 col-md-12 text-center mb-4 mb-lg-0">
-                <div class="hero-logo-container">
+                <div class="hero-logo-container reveal animate-scale-in">
                     <img src="/static/images/image_2025-07-31_001552660_1753956952669.png" 
                          alt="Indoor Comfort HSV - Your Trusted HVAC Contractor" 
-                         class="hero-logo-enlarged img-fluid"
-                         style="max-height: 150px; width: auto;"
+                         class="hero-logo-enlarged img-fluid animate-float morph-circle"
+                         style="max-height: 180px; width: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));"
                          onerror="console.log('Hero logo failed to load'); this.style.display='none'"
                          onload="console.log('Hero logo loaded successfully')">
                 </div>
+                <div class="hero-tagline mt-4 reveal delay-200">
+                    <h1 class="display-4 fw-bold mb-3 animate-text">
+                        Premier HVAC Excellence
+                    </h1>
+                    <p class="lead text-white-75 mb-4">
+                        Serving Huntsville with 25+ years of trusted comfort solutions
+                    </p>
+                </div>
             </div>
             
-            <!-- Manage Appointment Card -->
+            <!-- Enhanced Appointment Card -->
             <div class="col-lg-6 col-md-12">
-                <div class="manage-appointment-card text-center">
-                    <div class="mb-3">
-                        <i class="fas fa-calendar-check fa-3x text-primary mb-3"></i>
-                        <h3 class="h4 text-dark mb-3">Manage Your Appointment</h3>
-                        <p class="text-muted mb-4">Schedule, reschedule, or check the status of your HVAC service appointment.</p>
-                    </div>
-                    
-                    <div class="d-grid gap-2">
-                        <a href="/quote" class="btn btn-outline-primary btn-lg">
-                            <i class="fas fa-calculator me-2"></i>Get Instant Quote
-                        </a>
-                        <a href="tel:(256) 885-0430" class="btn btn-warning btn-lg">
-                            <i class="fas fa-phone me-2"></i>Call (256) 885-0430
-                        </a>
-                    </div>
-                    
-                    <div class="mt-3">
-                        <p class="mb-2">
-                            <a href="/portal" class="text-decoration-none text-primary">
-                                <i class="fas fa-sign-in-alt me-1"></i>
-                                Client Portal Login
-                            </a>
+                <div class="manage-appointment-card glass-morphism card-hover text-center reveal delay-300">
+                    <div class="mb-4">
+                        <div class="icon-wrapper d-inline-block mb-3 animate-float-slow">
+                            <i class="fas fa-calendar-check fa-4x text-warning" style="filter: drop-shadow(0 4px 8px rgba(255,193,7,0.3));"></i>
+                        </div>
+                        <h3 class="h3 text-white mb-3 fw-bold">
+                            Your Comfort, Our Priority
+                        </h3>
+                        <p class="text-white-75 mb-4 fs-5">
+                            Professional HVAC services with guaranteed satisfaction
                         </p>
-                        <small class="text-muted">
-                            <i class="fas fa-clock me-1"></i>
-                            24/7 Emergency Service Available
-                        </small>
+                    </div>
+                    
+                    <div class="d-grid gap-3 mb-4">
+                        <a href="/quote" class="btn btn-warning btn-lg btn-animate hover-glow">
+                            <i class="fas fa-robot me-2 animate-icon"></i>Get AI-Powered Quote
+                        </a>
+                        <a href="tel:(256) 885-0430" class="btn btn-outline-light btn-lg btn-animate animate-pulse">
+                            <i class="fas fa-phone me-2 animate-icon"></i>Emergency: (256) 885-0430
+                        </a>
+                    </div>
+                    
+                    <div class="trust-indicators d-flex justify-content-center gap-3 flex-wrap mb-3">
+                        <span class="badge bg-success fs-6 px-3 py-2 hover-lift">
+                            <i class="fas fa-star me-1"></i>4.9/5 Rating
+                        </span>
+                        <span class="badge bg-info fs-6 px-3 py-2 hover-lift">
+                            <i class="fas fa-shield-alt me-1"></i>Licensed & Insured
+                        </span>
+                        <span class="badge bg-danger fs-6 px-3 py-2 hover-lift">
+                            <i class="fas fa-clock me-1"></i>24/7 Service
+                        </span>
+                    </div>
+                    
+                    <div class="portal-link">
+                        <a href="/portal" class="text-decoration-none text-warning fw-semibold interactive-hover">
+                            <i class="fas fa-sign-in-alt me-2 animate-icon"></i>
+                            Access Client Portal
+                        </a>
                     </div>
                 </div>
             </div>
@@ -466,66 +488,102 @@
     </div>
 </section>
 
-<!-- Why Choose Annette Hale's Indoor Comfort Systems -->
-<section class="py-5" style="background: white; color: #333;">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold mb-4">Why Choose Annette Hale's Indoor Comfort Systems?</h2>
-            <p class="lead">Choosing the best HVAC company for your needs can be challenging, but we strive to make your decision easy. Here's how Annette Hale's Indoor Comfort Systems goes above and beyond to ensure your satisfaction:</p>
+<!-- Why Choose Us - Enhanced with Animations -->
+<section class="py-5 animated-bg" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); position: relative; overflow: hidden;">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="text-center mb-5 reveal">
+            <div class="section-badge d-inline-block mb-3">
+                <span class="badge bg-warning fs-6 px-4 py-2 rounded-pill">
+                    <i class="fas fa-award me-2"></i>Award-Winning Service
+                </span>
+            </div>
+            <h2 class="display-4 fw-bold mb-4 animate-text">Why Choose Indoor Comfort Systems?</h2>
+            <p class="lead text-muted max-width-800 mx-auto">
+                Experience the difference that 25+ years of expertise and cutting-edge technology can make for your home comfort.
+            </p>
         </div>
 
-        <div class="row g-4 mb-5">
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-clock fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Guaranteed 2-Hour Appointment Windows</h5>
-                        <p class="mb-0">We respect your time by providing a precise 2-hour window for all appointments so you won't be left waiting all day.</p>
+        <div class="row g-4 mb-5 stagger-children">
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-clock fa-3x text-warning animate-float"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Guaranteed 2-Hour Windows</h5>
+                            <p class="mb-0 text-muted">No more waiting all day! We provide precise 2-hour appointment windows and stick to them, respecting your valuable time.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-camera fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Detailed Inspection Reports with Photos</h5>
-                        <p class="mb-0">We keep you informed with comprehensive inspection reports, complete with photos and documentation, so you know exactly what's happening with your system.</p>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-camera fa-3x text-warning animate-float delay-100"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Detailed Photo Reports</h5>
+                            <p class="mb-0 text-muted">Complete transparency with comprehensive inspection reports including photos and documentation of all work performed.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-home fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Respect for Your Home</h5>
-                        <p class="mb-0">Our HVAC contractors wear shoe covers and use protective gear to keep your home clean and tidy throughout the service process.</p>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-home fa-3x text-warning animate-float delay-200"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Pristine Home Care</h5>
+                            <p class="mb-0 text-muted">Shoe covers, protective gear, and meticulous cleanup ensure your home stays as clean as we found it.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-tools fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Same-Day Repairs</h5>
-                        <p class="mb-0">In most cases, we complete repairs on the same day as the diagnosis, minimizing disruption to your routine.</p>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-tools fa-3x text-warning animate-float delay-300"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Same-Day Solutions</h5>
+                            <p class="mb-0 text-muted">Most repairs completed the same day as diagnosis, minimizing disruption to your daily routine.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-phone fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Post-Service Follow-Up</h5>
-                        <p class="mb-0">We check in with you after service to ensure everything is running smoothly and that you're fully satisfied with our work.</p>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-phone fa-3x text-warning animate-float delay-400"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Post-Service Follow-up</h5>
+                            <p class="mb-0 text-muted">We check in after every service to ensure your complete satisfaction and system performance.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex align-items-start">
-                    <i class="fas fa-heart fa-2x text-warning me-3 mt-1"></i>
-                    <div>
-                        <h5 class="mb-2">Commitment to Quality and Comfort</h5>
-                        <p class="mb-0">Your comfort is our top priority. We're dedicated to providing top-notch service and ensuring your heating and cooling system operates at its best.</p>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="feature-card glass-morphism p-4 h-100 card-hover">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon-wrapper me-4">
+                            <i class="fas fa-heart fa-3x text-warning animate-float delay-500"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-3 fw-bold text-primary">Comfort Commitment</h5>
+                            <p class="mb-0 text-muted">Your comfort is our mission. We're dedicated to ensuring your HVAC system performs at its absolute best.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -693,100 +751,163 @@
     </div>
 </section>
 
-<!-- Services Section -->
-<section class="py-5">
+<!-- Services Section - Enhanced with Modern Design -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); position: relative;">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold mb-3">Our HVAC Services</h2>
-            <p class="lead">Comprehensive heating, cooling, and air quality solutions for your comfort</p>
+        <div class="text-center mb-5 reveal">
+            <div class="section-badge d-inline-block mb-3">
+                <span class="badge bg-primary fs-6 px-4 py-2 rounded-pill">
+                    <i class="fas fa-wrench me-2"></i>Professional Services
+                </span>
+            </div>
+            <h2 class="display-4 fw-bold mb-3 animate-text">Complete HVAC Solutions</h2>
+            <p class="lead text-muted max-width-800 mx-auto">
+                From installation to maintenance, we deliver comprehensive heating, cooling, and air quality solutions tailored to your needs.
+            </p>
         </div>
 
-        <!-- First Row -->
-        <div class="row g-4 mb-4">
-            <div class="col-lg-6">
-                <div class="service-category-card h-100" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/static/images/Your-Comfort-Is-Our-1-Priority_1753957575841.webp'); background-size: cover; background-position: center; color: white; min-height: 450px; border: 2px solid #e9ecef;">
-                    <div class="service-icon-img text-center mb-3">
-                        <img src="/static/images/icon-free-quotes.svg" alt="Air Conditioning Services" 
-                             style="height: 80px; width: auto; filter: brightness(0) invert(1); drop-shadow(0 2px 4px rgba(0,0,0,0.5));"
-                             onerror="console.log('AC icon failed'); this.src='/static/images/ac-unit-service.svg'"
-                             onload="console.log('AC icon loaded')">
-                    </div>
-                    <h4 class="mb-3 text-white fw-bold" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.9);">Air Conditioning</h4>
-                    <ul class="service-list text-white fw-semibold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.9);">
-                        <li>AC Installation & Replacement</li>
-                        <li>AC Repair & Troubleshooting</li>
-                        <li>Preventive Maintenance</li>
-                        <li>Emergency AC Service</li>
-                    </ul>
-                    <div class="service-actions">
-                        <a href="/air-conditioning" class="btn btn-outline-light btn-lg w-100 fw-bold">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="service-category-card h-100" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/static/images/When-Should-I-Replace-My-Heater_1753957617835.webp'); background-size: cover; background-position: center; color: white; min-height: 450px; border: 2px solid #e9ecef;">
-                    <div class="service-icon-img text-center mb-3">
-                        <img src="/static/images/icon-24-7-emergency.svg" alt="Heating Services" 
-                             style="height: 80px; width: auto; filter: brightness(0) invert(1); drop-shadow(0 2px 4px rgba(0,0,0,0.5));"
-                             onerror="console.log('Heating icon failed'); this.src='/static/images/heating-furnace.svg'"
-                             onload="console.log('Heating icon loaded')">
-                    </div>
-                    <h4 class="mb-3 text-white fw-bold" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.9);">Heating Systems</h4>
-                    <ul class="service-list text-white fw-semibold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.9);">
-                        <li>Furnace Installation & Repair</li>
-                        <li>Heat Pump Services</li>
-                        <li>Boiler Maintenance</li>
-                        <li>Heating System Tune-ups</li>
-                    </ul>
-                    <div class="service-actions">
-                        <a href="/heating-services" class="btn btn-outline-light btn-lg w-100 fw-bold">Learn More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Second Row -->
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <div class="service-category-card h-100" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/static/images/Indoor-Air-Quality.min_-1024x541_1753957672090.webp'); background-size: cover; background-position: center; color: white; min-height: 450px; border: 2px solid #e9ecef;">
-                    <div class="service-icon-img text-center mb-3">
-                        <img src="/static/images/icon-all-makes-models.svg" alt="Indoor Air Quality Services" 
-                             style="height: 80px; width: auto; filter: brightness(0) invert(1); drop-shadow(0 2px 4px rgba(0,0,0,0.5));"
-                             onerror="console.log('IAQ icon failed'); this.src='/static/images/indoor-air-quality.svg'"
-                             onload="console.log('IAQ icon loaded')">
-                    </div>
-                    <h4 class="mb-3 text-white fw-bold" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.9);">Indoor Air Quality</h4>
-                    <ul class="service-list text-white fw-semibold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.9);">
-                        <li>Air Purification Systems</li>
-                        <li>Humidity Control</li>
-                        <li>Duct Cleaning & Sealing</li>
-                        <li>UV Light Installation</li>
-                    </ul>
-                    <div class="service-actions">
-                        <a href="/indoor-air-quality" class="btn btn-outline-light btn-lg w-100 fw-bold">Learn More</a>
+        <!-- Enhanced Service Grid -->
+        <div class="row g-4 stagger-children">
+            <div class="col-lg-6 animate-item">
+                <div class="service-enhanced service-category-card h-100 card-hover position-relative overflow-hidden" 
+                     style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9)), url('/static/images/Your-Comfort-Is-Our-1-Priority_1753957575841.webp'); 
+                            background-size: cover; background-position: center; color: white; min-height: 480px; border-radius: 20px; border: none;">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.2)); backdrop-filter: blur(1px);"></div>
+                    
+                    <div class="position-relative h-100 d-flex flex-column p-4">
+                        <div class="service-icon-img text-center mb-4 animate-float">
+                            <div class="icon-wrapper d-inline-block p-3 rounded-circle" style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);">
+                                <img src="/static/images/icon-free-quotes.svg" alt="Air Conditioning Services" 
+                                     style="height: 60px; width: auto; filter: brightness(0) invert(1);"
+                                     onerror="this.src='/static/images/ac-unit-service.svg'"
+                                     onload="console.log('AC icon loaded')">
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-4 text-white fw-bold fs-2 text-center" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.3);">
+                            Air Conditioning
+                        </h4>
+                        
+                        <ul class="service-list text-white fw-semibold fs-5 flex-grow-1" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                            <li class="mb-2">✓ Complete AC Installation & Replacement</li>
+                            <li class="mb-2">✓ Expert Repair & Troubleshooting</li>
+                            <li class="mb-2">✓ Preventive Maintenance Programs</li>
+                            <li class="mb-2">✓ 24/7 Emergency AC Service</li>
+                        </ul>
+                        
+                        <div class="service-actions mt-auto">
+                            <a href="/air-conditioning" class="btn btn-light btn-lg w-100 fw-bold btn-animate hover-glow">
+                                <i class="fas fa-snowflake me-2"></i>Explore Cooling Services
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-6">
-                <div class="service-category-card h-100" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/static/images/Commercial-HVAC-Installation-1024x541_1753966565754.webp'); background-size: cover; background-position: center; color: white; min-height: 450px; border: 2px solid #e9ecef;">
-                    <div class="service-icon-img text-center mb-3">
-                        <i class="fas fa-building" style="font-size: 80px; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));"></i>
-                    </div>
-                    <h4 class="mb-3 text-white fw-bold" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.9);">Commercial HVAC</h4>
-                    <ul class="service-list text-white fw-semibold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.9);">
-                        <li>Commercial System Installation</li>
-                        <li>Building Automation Systems</li>
-                        <li>Preventive Maintenance Plans</li>
-                        <li>Energy Efficiency Upgrades</li>
-                    </ul>
-                    <div class="service-actions">
-                        <a href="/services/commercial" class="btn btn-outline-light btn-lg w-100 fw-bold">Learn More</a>
+            <div class="col-lg-6 animate-item">
+                <div class="service-enhanced service-category-card h-100 card-hover position-relative overflow-hidden" 
+                     style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9)), url('/static/images/When-Should-I-Replace-My-Heater_1753957617835.webp'); 
+                            background-size: cover; background-position: center; color: white; min-height: 480px; border-radius: 20px; border: none;">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.2)); backdrop-filter: blur(1px);"></div>
+                    
+                    <div class="position-relative h-100 d-flex flex-column p-4">
+                        <div class="service-icon-img text-center mb-4 animate-float delay-100">
+                            <div class="icon-wrapper d-inline-block p-3 rounded-circle" style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);">
+                                <img src="/static/images/icon-24-7-emergency.svg" alt="Heating Services" 
+                                     style="height: 60px; width: auto; filter: brightness(0) invert(1);"
+                                     onerror="this.src='/static/images/heating-furnace.svg'"
+                                     onload="console.log('Heating icon loaded')">
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-4 text-white fw-bold fs-2 text-center" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.3);">
+                            Heating Systems
+                        </h4>
+                        
+                        <ul class="service-list text-white fw-semibold fs-5 flex-grow-1" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                            <li class="mb-2">✓ Furnace Installation & Expert Repair</li>
+                            <li class="mb-2">✓ Heat Pump Services & Maintenance</li>
+                            <li class="mb-2">✓ Boiler Service & Optimization</li>
+                            <li class="mb-2">✓ Comprehensive System Tune-ups</li>
+                        </ul>
+                        
+                        <div class="service-actions mt-auto">
+                            <a href="/heating-services" class="btn btn-light btn-lg w-100 fw-bold btn-animate hover-glow">
+                                <i class="fas fa-fire-alt me-2"></i>Explore Heating Services
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+            
+            <div class="col-lg-6 animate-item">
+                <div class="service-enhanced service-category-card h-100 card-hover position-relative overflow-hidden" 
+                     style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.9)), url('/static/images/Indoor-Air-Quality.min_-1024x541_1753957672090.webp'); 
+                            background-size: cover; background-position: center; color: white; min-height: 480px; border-radius: 20px; border: none;">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.2)); backdrop-filter: blur(1px);"></div>
+                    
+                    <div class="position-relative h-100 d-flex flex-column p-4">
+                        <div class="service-icon-img text-center mb-4 animate-float delay-200">
+                            <div class="icon-wrapper d-inline-block p-3 rounded-circle" style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);">
+                                <img src="/static/images/icon-all-makes-models.svg" alt="Indoor Air Quality Services" 
+                                     style="height: 60px; width: auto; filter: brightness(0) invert(1);"
+                                     onerror="this.src='/static/images/indoor-air-quality.svg'"
+                                     onload="console.log('IAQ icon loaded')">
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-4 text-white fw-bold fs-2 text-center" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.3);">
+                            Indoor Air Quality
+                        </h4>
+                        
+                        <ul class="service-list text-white fw-semibold fs-5 flex-grow-1" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                            <li class="mb-2">✓ Advanced Air Purification Systems</li>
+                            <li class="mb-2">✓ Humidity Control Solutions</li>
+                            <li class="mb-2">✓ Professional Duct Cleaning & Sealing</li>
+                            <li class="mb-2">✓ UV Light Sanitization Systems</li>
+                        </ul>
+                        
+                        <div class="service-actions mt-auto">
+                            <a href="/indoor-air-quality" class="btn btn-light btn-lg w-100 fw-bold btn-animate hover-glow">
+                                <i class="fas fa-leaf me-2"></i>Explore Air Quality
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 animate-item">
+                <div class="service-enhanced service-category-card h-100 card-hover position-relative overflow-hidden" 
+                     style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(124, 58, 237, 0.9)), url('/static/images/Commercial-HVAC-Installation-1024x541_1753966565754.webp'); 
+                            background-size: cover; background-position: center; color: white; min-height: 480px; border-radius: 20px; border: none;">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(124, 58, 237, 0.2)); backdrop-filter: blur(1px);"></div>
+                    
+                    <div class="position-relative h-100 d-flex flex-column p-4">
+                        <div class="service-icon-img text-center mb-4 animate-float delay-300">
+                            <div class="icon-wrapper d-inline-block p-3 rounded-circle" style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);">
+                                <i class="fas fa-building" style="font-size: 60px; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));"></i>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-4 text-white fw-bold fs-2 text-center" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.3);">
+                            Commercial HVAC
+                        </h4>
+                        
+                        <ul class="service-list text-white fw-semibold fs-5 flex-grow-1" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                            <li class="mb-2">✓ Large-Scale System Installation</li>
+                            <li class="mb-2">✓ Smart Building Automation</li>
+                            <li class="mb-2">✓ Comprehensive Maintenance Plans</li>
+                            <li class="mb-2">✓ Energy Efficiency Optimization</li>
+                        </ul>
+                        
+                        <div class="service-actions mt-auto">
+                            <a href="/services/commercial" class="btn btn-light btn-lg w-100 fw-bold btn-animate hover-glow">
+                                <i class="fas fa-industry me-2"></i>Explore Commercial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

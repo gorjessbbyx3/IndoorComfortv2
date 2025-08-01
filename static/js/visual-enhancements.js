@@ -15,6 +15,9 @@ class VisualEnhancements {
         this.setupParallaxEffects();
         this.setupSmoothScrolling();
         this.addLoadingAnimations();
+        this.setupScrollProgress();
+        this.setupMagneticEffects();
+        this.setupCounterAnimations();
     }
 
     setupScrollAnimations() {
@@ -146,6 +149,78 @@ class VisualEnhancements {
         document.querySelectorAll('.service-icon, .feature-icon').forEach(icon => {
             icon.classList.add('animate-float');
         });
+    }
+
+    // Scroll Progress Indicator
+    setupScrollProgress() {
+        const progressBar = document.querySelector('.scroll-progress');
+        if (!progressBar) return;
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+    }
+
+    // Magnetic Effect for Interactive Elements
+    setupMagneticEffects() {
+        document.querySelectorAll('.magnetic').forEach(element => {
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                element.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.05)`;
+            });
+
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'translate(0px, 0px) scale(1)';
+            });
+        });
+    }
+
+    // Enhanced Counter Animations
+    setupCounterAnimations() {
+        const counters = document.querySelectorAll('[data-count]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    this.animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        counters.forEach(counter => observer.observe(counter));
+    }
+
+    animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-count'));
+        const duration = 2000;
+        const start = Date.now();
+        
+        const updateCounter = () => {
+            const elapsed = Date.now() - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const current = Math.floor(target * this.easeOutCubic(progress));
+            
+            element.textContent = current;
+            element.classList.add('counter-animate');
+            
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.textContent = target;
+            }
+        };
+        
+        updateCounter();
+    }
+
+    easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
     }
 
     // Progressive enhancement for modern browsers
