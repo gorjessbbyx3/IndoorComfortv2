@@ -265,9 +265,9 @@ p {
     }
 }
 
-/* Professional Header Section - Clean Background */
+/* Professional Header Section - GIF Background */
 .hero-section {
-    background: transparent;
+    background: url('/static/images/hvacgif_1753959473989.gif') center/cover !important;
     padding-top: 110px;
     padding-bottom: 80px;
     position: relative;
@@ -892,6 +892,7 @@ img {
 /* Responsive Design */
 @media (max-width: 768px) {
     .hero-section {
+        background: url('/static/images/hvacgif_1753959473989.gif') center/cover !important;
         padding-top: 110px;
         padding-bottom: 60px;
         text-align: center;
