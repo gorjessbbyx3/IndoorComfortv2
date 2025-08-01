@@ -6,19 +6,17 @@
     top: 0;
     width: 100%;
     z-index: 1050;
-    background: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
     padding: 1rem 0;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modern-nav.scrolled {
-    background: rgba(255, 255, 255, 0.98) !important;
+    background: transparent !important;
     padding: 0.75rem 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: none;
 }
 
 /* Brand Logo Section */
@@ -104,12 +102,10 @@
 
 /* Modern Dropdown Menus */
 .modern-dropdown-menu {
-    background: rgba(255, 255, 255, 0.98) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: white !important;
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     padding: 1rem;
     margin-top: 0.5rem;
     min-width: 320px;
