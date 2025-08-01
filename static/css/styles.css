@@ -265,11 +265,11 @@ p {
     }
 }
 
-/* Professional Header Section - AC Condenser GIF Background */
+/* Professional Header Section - Video Background */
 .hero-section {
-    background: url('/static/images/ac-condenser-cycling.gif') center/cover no-repeat !important;
     position: relative;
     overflow: hidden;
+    background: #000; /* Fallback background */
 }
 
 /* Removed hero overlay to show background gif clearly */
