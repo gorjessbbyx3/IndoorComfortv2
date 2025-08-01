@@ -6,6 +6,9 @@ This project is a professional Flask-based HVAC services website for "Indoor Com
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+- **Navigation Upgrade (August 1, 2025)**: Completely redesigned navigation menu with modern glassmorphism design, enhanced brand section with logo and tagline, improved dropdown menus with colored icons and descriptions, professional gradient buttons with ripple effects, and animated mobile hamburger menu. Added `static/css/modern-navigation.css` and `static/js/modern-navigation.js` for enhanced functionality.
+
 ## System Architecture
 The application uses a Flask MVC pattern with Python 3.11, Bootstrap 5 for the frontend, and DuckDB for local data storage. It is configured for Replit deployment with Gunicorn.
 
@@ -18,7 +21,7 @@ The application uses a Flask MVC pattern with Python 3.11, Bootstrap 5 for the f
 - `/utils/`: Provides utility functions like phone formatting and template helpers.
 
 **Key Technical Implementations & Features:**
-- **UI/UX**: Responsive Bootstrap 5 interface with custom CSS and JavaScript. Color theme uses navy blue (`#1a365d`, `#2d5a8a`) and bright orange (`#ff6600`) for a professional aesthetic. Clean white background design and minimal navigation.
+- **UI/UX**: Responsive Bootstrap 5 interface with custom CSS and JavaScript. Color theme uses navy blue (`#1a365d`, `#2d5a8a`) and bright orange (`#ff6600`) for a professional aesthetic. Clean white background design with modern glassmorphism navigation featuring blur effects, gradient buttons, and enhanced mobile experience.
 - **Data Storage**: Primarily uses DuckDB local file database (`business_platform.duckdb`). Designed for direct DuckDB connections without SQLAlchemy complexity.
 - **Authentication**: Simple session-based admin authentication.
 - **Service Showcase**: Dynamically loads HVAC services (Air Conditioning, Heating Systems, Indoor Air Quality).
