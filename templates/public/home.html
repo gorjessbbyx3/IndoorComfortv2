@@ -81,6 +81,56 @@
         50% { transform: translateY(-10px); }
     }
 
+    .manage-appointment-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        animation: cardFloat 6s ease-in-out infinite;
+        animation-delay: -3s;
+    }
+
+    .manage-appointment-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes cardFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* Responsive adjustments for appointment card */
+    @media (max-width: 991px) {
+        .manage-appointment-card {
+            margin-top: 2rem;
+            padding: 1.5rem;
+        }
+        
+        .hero-section {
+            min-height: 70vh;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .manage-appointment-card {
+            padding: 1rem;
+            margin: 1rem;
+        }
+        
+        .manage-appointment-card h3 {
+            font-size: 1.2rem;
+        }
+        
+        .manage-appointment-card .btn {
+            font-size: 0.9rem;
+            padding: 0.75rem 1rem;
+        }
+    }
+
     .content-card {
         border: 1px solid rgba(0,0,0,0.1);
         transition: all 0.3s ease;
@@ -361,22 +411,53 @@
 
 {% block content %}
 
-<!-- Hero Section - Logo Only with Video Background -->
+<!-- Hero Section - Logo and Manage Appointment Card with Video Background -->
 <section class="hero-section position-relative">
     <video autoplay muted loop class="hero-video-background">
         <source src="/static/images/hvac-video-background.mp4" type="video/mp4">
         Your browser does not support the video tag.
     </video>
     <div class="container position-relative" style="z-index: 2;">
-        <div class="row justify-content-center align-items-center" style="min-height: 12vh; padding: 0.5rem 0;">
-            <div class="col-12 text-center">
+        <div class="row justify-content-center align-items-center" style="min-height: 50vh; padding: 2rem 0;">
+            <!-- Logo Section -->
+            <div class="col-lg-6 col-md-12 text-center mb-4 mb-lg-0">
                 <div class="hero-logo-container">
                     <img src="/static/images/image_2025-07-31_001552660_1753956952669.png" 
                          alt="Indoor Comfort HSV - Your Trusted HVAC Contractor" 
                          class="hero-logo-enlarged img-fluid"
-                         style="max-height: 150px; width: auto;"
+                         style="max-height: 200px; width: auto;"
                          onerror="console.log('Hero logo failed to load'); this.style.display='none'"
                          onload="console.log('Hero logo loaded successfully')">
+                </div>
+            </div>
+            
+            <!-- Manage Appointment Card -->
+            <div class="col-lg-6 col-md-12">
+                <div class="manage-appointment-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-calendar-check fa-3x text-primary mb-3"></i>
+                        <h3 class="h4 text-dark mb-3">Manage Your Appointment</h3>
+                        <p class="text-muted mb-4">Schedule, reschedule, or check the status of your HVAC service appointment.</p>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="/portal" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Client Portal Login
+                        </a>
+                        <a href="/consultation" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-plus me-2"></i>Schedule New Appointment
+                        </a>
+                        <a href="tel:(256) 885-0430" class="btn btn-warning btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call (256) 885-0430
+                        </a>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>
+                            24/7 Emergency Service Available
+                        </small>
+                    </div>
                 </div>
             </div>
         </div>
