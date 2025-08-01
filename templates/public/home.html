@@ -311,17 +311,7 @@
         padding-top: 0px; /* No padding needed for transparent navbar */
     }
 
-    .hero-background::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: white;
-        backdrop-filter: none;
-        z-index: 2;
-    }
+    /* Removed hero-background::after overlay to show GIF background */
     body {
         font-family: 'Arial', sans-serif;
         line-height: 1.7;
@@ -343,9 +333,7 @@
 
 <!-- Hero Section -->
 <section class="hero-section position-relative">
-    <div class="hero-background">
-        <div class="hero-overlay"></div>
-    </div>
+    <!-- Removed hero-background and hero-overlay divs to show GIF background -->
     <div class="container hero-content">
         <div class="row align-items-center min-vh-100">
             <div class="col-lg-6">
