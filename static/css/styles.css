@@ -265,26 +265,14 @@ p {
     }
 }
 
-/* Professional Header Section - GIF Background */
+/* Professional Header Section - AC Condenser GIF Background */
 .hero-section {
-    background: url('/static/images/hvacgif_1753959473989.gif') center/cover !important;
-    padding-top: 110px;
-    padding-bottom: 80px;
+    background: url('/static/images/ac-condenser-cycling.gif') center/cover no-repeat !important;
     position: relative;
     overflow: hidden;
 }
 
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(3px);
-    z-index: 1;
-}
+/* Removed hero overlay to show background gif clearly */
 
 /* Removed all overlays to show background image clearly */
 
