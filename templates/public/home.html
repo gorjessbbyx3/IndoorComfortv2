@@ -64,7 +64,7 @@
         min-height: 100vh;
         display: flex;
         align-items: center;
-        color: white;
+        color: #333;
         position: relative;
         overflow: hidden;
     }
@@ -76,8 +76,8 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(2px);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(3px);
         z-index: 1;
     }
 
@@ -97,8 +97,9 @@
     .feature-item {
         display: flex;
         align-items: center;
-        color: white;
+        color: #333;
         font-weight: 500;
+        text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
     }
 
     .feature-item i {
@@ -404,29 +405,29 @@
 
             <div class="col-lg-6">
                 <div class="hero-form-card">
-                    <h3 class="text-white mb-4"><i class="fas fa-calendar-check me-2 text-warning"></i>Manage Your Appointments</h3>
+                    <h3 class="text-dark mb-4"><i class="fas fa-calendar-check me-2 text-warning"></i>Manage Your Appointments</h3>
                     <div class="text-center mb-4">
-                        <p class="text-white mb-3">Access your client portal to manage appointments, view service history, and track ongoing projects.</p>
+                        <p class="text-dark mb-3">Access your client portal to manage appointments, view service history, and track ongoing projects.</p>
                         <a href="/portal" class="btn btn-warning btn-lg w-100 mb-3">
                             <i class="fas fa-user-circle me-2"></i>Access Client Portal
                         </a>
-                        <div class="text-white-50 mb-3">
+                        <div class="text-muted mb-3">
                             <small>- or -</small>
                         </div>
                     </div>
-                    <h5 class="text-white mb-3"><i class="fas fa-plus-circle me-2 text-warning"></i>Schedule New Service</h5>
+                    <h5 class="text-dark mb-3"><i class="fas fa-plus-circle me-2 text-warning"></i>Schedule New Service</h5>
                     <form action="/consultation" method="POST">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label text-white">Name</label>
+                                <label class="form-label text-dark">Name</label>
                                 <input type="text" class="form-control" name="name" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-white">Phone</label>
+                                <label class="form-label text-dark">Phone</label>
                                 <input type="tel" class="form-control" name="phone" required>
                             </div>
                             <div class="col-12">
-                                <label class="form-label text-white">Service Needed</label>
+                                <label class="form-label text-dark">Service Needed</label>
                                 <select class="form-select" name="service" required>
                                     <option value="">Select Service...</option>
                                     <option value="AC Repair">AC Repair</option>
@@ -437,7 +438,7 @@
                                 </select>
                             </div>
                             <div class="col-12">
-                                <label class="form-label text-white">Message</label>
+                                <label class="form-label text-dark">Message</label>
                                 <textarea class="form-control" name="message" rows="2" placeholder="Describe your HVAC needs..."></textarea>
                             </div>
                             <div class="col-12">
