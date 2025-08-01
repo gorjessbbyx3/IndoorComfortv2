@@ -82,12 +82,12 @@
     }
 
     .manage-appointment-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: transparent;
+        backdrop-filter: none;
+        border: none;
         border-radius: 15px;
         padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        box-shadow: none;
         transition: all 0.3s ease;
         animation: cardFloat 6s ease-in-out infinite;
         animation-delay: -3s;
@@ -95,7 +95,6 @@
 
     .manage-appointment-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     }
 
     @keyframes cardFloat {
@@ -425,7 +424,7 @@
                     <img src="/static/images/image_2025-07-31_001552660_1753956952669.png" 
                          alt="Indoor Comfort HSV - Your Trusted HVAC Contractor" 
                          class="hero-logo-enlarged img-fluid"
-                         style="max-height: 200px; width: auto;"
+                         style="max-height: 150px; width: auto;"
                          onerror="console.log('Hero logo failed to load'); this.style.display='none'"
                          onload="console.log('Hero logo loaded successfully')">
                 </div>
