@@ -71,17 +71,24 @@
 
     /* Overlay removed to show background gif clearly */
 
-    .hero-content {
-        position: relative;
-        z-index: 3;
-        background: transparent !important;
+    .hero-logo-enlarged {
+        transition: all 0.3s ease;
+        animation: logoFloat 6s ease-in-out infinite;
     }
 
-    .hero-content .container,
-    .hero-content .row,
-    .hero-content .col-lg-6,
-    .hero-content div {
-        background: transparent !important;
+    @keyframes logoFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .content-card {
+        border: 1px solid rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
     }
 
     .hero-features {
@@ -344,63 +351,72 @@
 
 {% block content %}
 
-<!-- Hero Section -->
+<!-- Hero Section - Logo Only -->
 <section class="hero-section position-relative">
-    <!-- Removed hero-background and hero-overlay divs to show GIF background -->
-    <div class="container hero-content">
-        <div class="row align-items-center min-vh-100">
-            <div class="col-lg-6">
-                <div class="hero-logo-container text-center mb-4">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-12 text-center">
+                <div class="hero-logo-container">
                     <img src="/static/images/image_2025-07-31_001552660_1753956952669.png" 
                          alt="Indoor Comfort HSV - Your Trusted HVAC Contractor" 
-                         class="hero-logo img-fluid"
-                         style="max-height: 2000px; width: auto; filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));"
+                         class="hero-logo-enlarged img-fluid"
+                         style="max-height: 500px; width: auto; filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.9));"
                          onerror="console.log('Hero logo failed to load'); this.style.display='none'"
                          onload="console.log('Hero logo loaded successfully')">
                 </div>
-                <h2 class="h4 text-warning mb-4">
-                    <i class="fas fa-robot me-2"></i>Get a FREE AI-Powered Quote Today and Experience Top-Rated Service!
-                </h2>
-                <p class="lead text-dark mb-4">
-                    Now serving nationwide through our partner network! Experience our award-winning service with 25+ years of expertise, enhanced by AI technology for instant quotes and superior customer support.
-                </p>
-                <div class="hero-features mb-4">
-                    <div class="feature-item">
-                        <i class="fas fa-certificate text-warning"></i>
-                        EPA Certified Technicians
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Cards Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="content-card p-4 bg-white rounded-3 shadow h-100">
+                    <h2 class="h4 text-warning mb-4">
+                        <i class="fas fa-robot me-2"></i>Get a FREE AI-Powered Quote Today and Experience Top-Rated Service!
+                    </h2>
+                    <p class="lead text-dark mb-4">
+                        Now serving nationwide through our partner network! Experience our award-winning service with 25+ years of expertise, enhanced by AI technology for instant quotes and superior customer support.
+                    </p>
+                    <div class="hero-features mb-4">
+                        <div class="feature-item mb-2">
+                            <i class="fas fa-certificate text-warning me-2"></i>
+                            EPA Certified Technicians
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="fas fa-shield-alt text-warning me-2"></i>
+                            Licensed & Insured HVAC Professionals
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="fas fa-clock text-warning me-2"></i>
+                            24/7 Emergency Service Available
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="fas fa-star text-warning me-2"></i>
+                            4.9/5 Google Rating - Over 200 Reviews
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="fas fa-users text-warning me-2"></i>
+                            Veteran & Woman-Owned Business
+                        </div>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-shield-alt text-warning"></i>
-                        Licensed & Insured HVAC Professionals
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-clock text-warning"></i>
-                        24/7 Emergency Service Available
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-star text-warning"></i>
-                        4.9/5 Google Rating - Over 200 Reviews
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-users text-warning"></i>
-                        Veteran & Woman-Owned Business
+
+                    <div class="hero-actions">
+                        <a href="/quote-request" class="btn btn-warning btn-lg me-3 mb-2 pulse-button">
+                            <i class="fas fa-robot me-2"></i>Get AI Quote - FREE
+                        </a>
+                        <a href="/consultation" class="btn btn-outline-primary btn-lg mb-2">
+                            <i class="fas fa-calendar-check me-2"></i>Schedule Service
+                        </a>
                     </div>
                 </div>
-
-                <div class="hero-actions mb-4">
-                    <a href="/quote-request" class="btn btn-warning btn-lg me-3 mb-2 pulse-button">
-                        <i class="fas fa-robot me-2"></i>Get AI Quote - FREE
-                    </a>
-                    <a href="/consultation" class="btn btn-outline-light btn-lg mb-2">
-                        <i class="fas fa-calendar-check me-2"></i>Schedule Service
-                    </a>
-                </div>
-
-
             </div>
 
             <div class="col-lg-6">
-                <div class="hero-form-card">
+                <div class="content-card p-4 bg-white rounded-3 shadow h-100">
                     <h3 class="text-dark mb-4"><i class="fas fa-calendar-check me-2 text-warning"></i>Manage Your Appointments</h3>
                     <div class="text-center mb-4">
                         <p class="text-dark mb-3">Access your client portal to manage appointments, view service history, and track ongoing projects.</p>
