@@ -2,22 +2,36 @@
 
 /* Base Navigation Container */
 .modern-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1050;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 1050 !important;
     background: transparent !important;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0;
-    margin-top: 0;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-top: 0 !important;
+    transform: translateY(0) !important;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container inside navigation */
+.modern-nav .container {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
 }
 
 .modern-nav.scrolled {
     background: transparent !important;
-    padding: 0.25rem 0;
-    box-shadow: none;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.modern-nav.scrolled .container {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
 }
 
 /* Brand Logo Section */

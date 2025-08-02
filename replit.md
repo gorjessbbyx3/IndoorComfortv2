@@ -7,6 +7,7 @@ This project is a professional Flask-based HVAC services website for "Indoor Com
 Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
+- **Navigation Positioning Fix (August 2, 2025)**: Updated navigation CSS to position at absolute top of page with aggressive positioning rules, zero margins/padding, and !important declarations to override any conflicts. Navigation now starts at top edge of browser window.
 - **Navigation Upgrade (August 1, 2025)**: Completely redesigned navigation menu with modern glassmorphism design, enhanced brand section with logo and tagline, improved dropdown menus with colored icons and descriptions, professional gradient buttons with ripple effects, and animated mobile hamburger menu. Added `static/css/modern-navigation.css` and `static/js/modern-navigation.js` for enhanced functionality.
 
 ## System Architecture

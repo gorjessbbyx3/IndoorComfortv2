@@ -16,7 +16,7 @@
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename='css/styles.css') }}?v=20250731b" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/mobile-responsive.css') }}?v=20250731b" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/modern-navigation.css') }}?v=20250801" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/modern-navigation.css') }}?v=20250802" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/modern-animations.css') }}?v=20250801" rel="stylesheet">
 
     {% block extra_css %}{% endblock %}
@@ -178,13 +178,39 @@
 
     /* Ensure body starts at absolute top */
     body {
-        margin: 0;
-        padding: 0;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     html {
-        margin: 0;
-        padding: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Force navigation to absolute top with nuclear CSS */
+    nav.navbar,
+    nav.modern-nav,
+    .navbar,
+    .modern-nav,
+    #mainNavbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Container padding instead of nav padding */
+    nav.navbar .container,
+    nav.modern-nav .container,
+    .navbar .container,
+    .modern-nav .container,
+    #mainNavbar .container {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
     }
 
     /* Clean navigation links */
