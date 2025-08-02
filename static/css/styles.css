@@ -153,10 +153,7 @@ p {
     background-clip: text;
 }
 
-/* Body adjustment for navbar positioning */
-body {
-    margin-top: 60px;
-}
+/* Body adjustment for navbar positioning - removed to allow hero to start at top */
 
 /* Navigation - Transparent */
 .navbar {
@@ -361,6 +358,7 @@ body {
     align-items: center;
     background: var(--gradient-hero);
     background-attachment: fixed;
+    padding-top: 70px; /* Account for navbar height */
 }
 
 .hero-section::before {
@@ -453,7 +451,6 @@ main {
 }
 
 /* Ensure header text is visible */
-.hero-section, 
 .container-fluid > .row:first-child {
     margin-top: 0;
     padding-top: 1rem;
@@ -469,6 +466,12 @@ main {
 .hero-section .container,
 .hero-section .container-fluid {
     padding-top: 0;
+}
+
+/* Hero sections don't need main padding since they have their own */
+.hero-section {
+    margin-top: -70px;
+    padding-top: 70px;
 }
 
 .service-card {
