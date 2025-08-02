@@ -3,7 +3,7 @@
 /* Base Navigation Container */
 .modern-nav {
     position: fixed;
-    top: 0;
+    top: -10px;
     width: 100%;
     z-index: 1050;
     background: transparent !important;

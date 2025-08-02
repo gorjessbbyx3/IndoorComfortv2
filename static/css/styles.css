@@ -153,6 +153,11 @@ p {
     background-clip: text;
 }
 
+/* Body adjustment for navbar positioning */
+body {
+    margin-top: 60px;
+}
+
 /* Navigation - Transparent */
 .navbar {
     transition: all 0.3s ease;
