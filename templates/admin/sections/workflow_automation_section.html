@@ -1,0 +1,166 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Workflow Automation{% endblock %}
+
+{% block section_content %}
+<div class="workflow-automation-dashboard">
+    <!-- Automation Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Active Workflows</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ workflow_data.active_workflows | length }}</p>
+            <p class="text-sm text-gray-500">Currently running</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Success Rate</h3>
+            <p class="text-3xl font-bold text-green-600">{{ workflow_data.automation_stats.success_rate | default(0) | round(1) }}%</p>
+            <p class="text-sm text-gray-500">Automation success</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Pending Approvals</h3>
+            <p class="text-3xl font-bold text-orange-600">{{ workflow_data.pending_approvals | length }}</p>
+            <p class="text-sm text-gray-500">Awaiting approval</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Saved</h3>
+            <p class="text-3xl font-bold text-purple-600">0h</p>
+            <p class="text-sm text-gray-500">This month</p>
+        </div>
+    </div>
+    
+    <!-- Workflow Management -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Active Workflows -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Active Workflows</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for workflow in workflow_data.active_workflows %}
+                <div class="p-4 border border-blue-200 bg-blue-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-blue-800">{{ workflow.name }}</h4>
+                        <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded">{{ workflow.status }}</span>
+                    </div>
+                    <p class="text-sm text-blue-700">{{ workflow.description }}</p>
+                    <div class="mt-2 flex justify-between items-center">
+                        <span class="text-xs text-blue-600">{{ workflow.trigger_count }} triggers</span>
+                        <div class="flex space-x-2">
+                            <button class="btn btn-xs btn-primary">View</button>
+                            <button class="btn btn-xs btn-secondary">Edit</button>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No active workflows</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Recent Automations -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Automations</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for automation in workflow_data.recent_automations %}
+                <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800">{{ automation.workflow_name }}</h4>
+                        <span class="px-2 py-1 bg-{{ 'green' if automation.status == 'success' else 'red' }}-600 text-white text-xs rounded">
+                            {{ automation.status }}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600">{{ automation.action_taken }}</p>
+                    <p class="text-xs text-gray-500 mt-2">{{ automation.timestamp }}</p>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No recent automations</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Workflow Templates -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Workflow Templates</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-4 border border-gray-200 rounded">
+                <h4 class="font-semibold text-gray-800 mb-2">Quote Follow-up</h4>
+                <p class="text-sm text-gray-600 mb-4">Automatically follow up on quotes after 3 days</p>
+                <button class="btn btn-primary btn-sm">Use Template</button>
+            </div>
+            
+            <div class="p-4 border border-gray-200 rounded">
+                <h4 class="font-semibold text-gray-800 mb-2">Job Completion</h4>
+                <p class="text-sm text-gray-600 mb-4">Send invoice and satisfaction survey after job completion</p>
+                <button class="btn btn-primary btn-sm">Use Template</button>
+            </div>
+            
+            <div class="p-4 border border-gray-200 rounded">
+                <h4 class="font-semibold text-gray-800 mb-2">Maintenance Reminder</h4>
+                <p class="text-sm text-gray-600 mb-4">Remind customers of upcoming maintenance</p>
+                <button class="btn btn-primary btn-sm">Use Template</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pending Approvals -->
+    {% if workflow_data.pending_approvals %}
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Pending Approvals</h3>
+        <div class="space-y-3">
+            {% for approval in workflow_data.pending_approvals %}
+            <div class="p-4 border border-orange-200 bg-orange-50 rounded">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-semibold text-orange-800">{{ approval.workflow_name }}</h4>
+                        <p class="text-sm text-orange-700">{{ approval.description }}</p>
+                        <p class="text-xs text-orange-600 mt-1">Submitted: {{ approval.submitted_at }}</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="btn btn-xs btn-green">Approve</button>
+                        <button class="btn btn-xs btn-red">Reject</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Workflow Tools -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Workflow Management Tools</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <button class="btn btn-primary">Create New Workflow</button>
+            <button class="btn btn-secondary">View Analytics</button>
+            <button class="btn btn-secondary">Workflow Builder</button>
+            <button class="btn btn-secondary">Export Reports</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+.btn-green {
+    @apply bg-green-600 text-white hover:bg-green-700;
+}
+.btn-red {
+    @apply bg-red-600 text-white hover:bg-red-700;
+}
+.btn-xs {
+    @apply px-2 py-1 text-xs;
+}
+.btn-sm {
+    @apply px-3 py-1.5 text-sm;
+}
+</style>
+{% endblock %}

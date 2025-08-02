@@ -37,6 +37,92 @@
         </div>
     </div>
 
+    <!-- Business Management Tools -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🚀 Business Management Tools</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Financial Management -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-primary">💰 Financial Management</h6>
+                                <p class="small text-muted">Revenue tracking, expense management, and profit analysis</p>
+                                <a href="{{ url_for('admin.financial_reporting') }}" class="btn btn-outline-primary btn-sm">Access Financial Reports</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Job Tracking -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-success">📋 Job Management</h6>
+                                <p class="small text-muted">Track active jobs, scheduling, and project progress</p>
+                                <a href="{{ url_for('admin.job_tracking_section') }}" class="btn btn-outline-success btn-sm">Manage Jobs</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Inventory -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-warning">📦 Inventory Control</h6>
+                                <p class="small text-muted">Stock management, ordering, and usage tracking</p>
+                                <a href="{{ url_for('admin.inventory_management') }}" class="btn btn-outline-warning btn-sm">View Inventory</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Customer Engagement -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-info">👥 Customer Engagement</h6>
+                                <p class="small text-muted">Customer analytics, satisfaction tracking, and retention</p>
+                                <a href="{{ url_for('admin.customer_engagement_section') }}" class="btn btn-outline-info btn-sm">Customer Analytics</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Workflow Automation -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-secondary">⚙️ Process Automation</h6>
+                                <p class="small text-muted">Automate workflows, approvals, and routine tasks</p>
+                                <a href="{{ url_for('admin.workflow_automation_section') }}" class="btn btn-outline-secondary btn-sm">Automation Hub</a>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Analytics -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-danger">🤖 AI Insights</h6>
+                                <p class="small text-muted">Business intelligence, predictions, and recommendations</p>
+                                <a href="{{ url_for('admin.ai_analytics_section') }}" class="btn btn-outline-danger btn-sm">AI Dashboard</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Scheduling -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-dark">📅 Advanced Scheduling</h6>
+                                <p class="small text-muted">Optimize appointments, routes, and staff utilization</p>
+                                <a href="{{ url_for('admin.scheduling_section') }}" class="btn btn-outline-dark btn-sm">Schedule Manager</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Photo Management -->
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 border rounded h-100">
+                                <h6 class="text-primary">📸 Photo Management</h6>
+                                <p class="small text-muted">Organize project photos, create galleries, and documentation</p>
+                                <a href="{{ url_for('admin.photo_management_section') }}" class="btn btn-outline-primary btn-sm">Photo Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {% if stats.recent_contacts %}
     <div class="row mt-4">
         <div class="col-12">

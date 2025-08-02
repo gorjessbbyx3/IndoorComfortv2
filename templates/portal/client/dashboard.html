@@ -325,6 +325,86 @@
     </div>
 </div>
 
+<!-- Project Management Tools -->
+<div class="portal-card">
+    <h4 class="mb-3">
+        <i class="fas fa-tools text-primary me-2"></i>Project Management Tools
+    </h4>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.view_photos') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-primary text-center mb-2">
+                        <i class="fas fa-camera-retro fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Project Photos</h6>
+                    <p class="text-muted text-center small mb-0">View before, during, and after photos</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.view_schedule') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-success text-center mb-2">
+                        <i class="fas fa-calendar-alt fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Schedule & Timeline</h6>
+                    <p class="text-muted text-center small mb-0">Track appointments and progress</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.view_documents') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-info text-center mb-2">
+                        <i class="fas fa-file-alt fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Documents</h6>
+                    <p class="text-muted text-center small mb-0">Quotes, invoices, and contracts</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.communication') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-warning text-center mb-2">
+                        <i class="fas fa-comments fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Communication</h6>
+                    <p class="text-muted text-center small mb-0">Message your service team</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.payments') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-danger text-center mb-2">
+                        <i class="fas fa-credit-card fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Payments</h6>
+                    <p class="text-muted text-center small mb-0">View billing and payment history</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('portal.feedback') }}" class="text-decoration-none">
+                <div class="p-3 border rounded h-100 hover-card">
+                    <div class="text-secondary text-center mb-2">
+                        <i class="fas fa-star fa-2x"></i>
+                    </div>
+                    <h6 class="text-center mb-2">Leave Feedback</h6>
+                    <p class="text-muted text-center small mb-0">Rate your service experience</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
 <script>
 function approveQuote(quoteId) {
     if (confirm('Are you sure you want to approve this quote? This action cannot be undone.')) {

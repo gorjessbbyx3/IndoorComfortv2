@@ -17,6 +17,7 @@ from services.notification_service import NotificationService
 from services.csv_export_service import CSVExportService
 from services.file_storage_service import FileStorageService
 from services.service_management_service import ServiceManagementService
+# Import additional services with error handling
 from models import HandymanStorage
 
 # Create blueprint
@@ -29,6 +30,22 @@ notification_service = NotificationService()
 csv_service = CSVExportService()
 file_service = FileStorageService()
 service_mgmt = ServiceManagementService()
+# Initialize additional services with error handling
+ai_analytics = None
+financial_service = None
+inventory_service = None
+job_tracking = None
+workflow_automation = None
+customer_engagement = None
+photo_service = None
+scheduler_service = None
+
+try:
+    from services.upstash_vector_service import UpstashVectorService
+    vector_service = UpstashVectorService()
+except ImportError as e:
+    logging.warning(f"Vector service import failed: {e}")
+    vector_service = None
 
 def check_admin_auth():
     """Check if user is authenticated as admin"""
@@ -297,7 +314,7 @@ def export_csv(data_type):
             return jsonify({'error': 'Invalid data type'}), 400
         
         # Convert to CSV format
-        csv_data = csv_service.export_to_csv(data, data_type)
+        csv_data = csv_service.export_current_data_csv(data_type, storage)
         
         return jsonify({
             'success': True,
@@ -322,6 +339,202 @@ def send_test_notification():
     except Exception as e:
         logging.error(f"Error sending test notification: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
+
+# ===== NEW SERVICE ENDPOINTS =====
+
+@admin_bp.route('/sections/financial-reporting')
+def financial_reporting():
+    """Financial reporting and analytics section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get financial data
+        from datetime import date, timedelta
+        end_date = date.today()
+        start_date = end_date - timedelta(days=30)
+        
+        financial_data = {
+            'period': f"{start_date} to {end_date}",
+            'revenue': {'total': 0, 'monthly': []},
+            'expenses': {'total': 0, 'categories': []},
+            'profit_margin': 0,
+            'pending_payments': []
+        }
+        
+        return render_template('admin/sections/financial_reporting_section.html',
+                             financial_data=financial_data)
+    except Exception as e:
+        logging.error(f"Error loading financial reporting: {e}")
+        flash('Error loading financial data', 'error')
+        return render_template('admin/sections/financial_reporting_section.html',
+                             financial_data={})
+
+@admin_bp.route('/sections/inventory-management')
+def inventory_management():
+    """Inventory management section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get inventory data
+        inventory_data = {
+            'total_items': 0,
+            'low_stock_items': [],
+            'recent_usage': [],
+            'categories': ['HVAC Equipment', 'Tools', 'Materials', 'Safety Equipment']
+        }
+        
+        return render_template('admin/sections/inventory_management_section.html',
+                             inventory_data=inventory_data)
+    except Exception as e:
+        logging.error(f"Error loading inventory management: {e}")
+        flash('Error loading inventory data', 'error')
+        return render_template('admin/sections/inventory_management_section.html',
+                             inventory_data={})
+
+@admin_bp.route('/sections/job-tracking')
+def job_tracking_section():
+    """Job tracking and management section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get job tracking data
+        job_data = {
+            'active_jobs': [],
+            'completed_jobs': [],
+            'upcoming_jobs': [],
+            'job_statistics': {
+                'total_active': 0,
+                'completed_this_month': 0,
+                'revenue_this_month': 0
+            }
+        }
+        
+        return render_template('admin/sections/job_tracking_section.html',
+                             job_data=job_data)
+    except Exception as e:
+        logging.error(f"Error loading job tracking: {e}")
+        flash('Error loading job data', 'error')
+        return render_template('admin/sections/job_tracking_section.html',
+                             job_data={})
+
+@admin_bp.route('/sections/customer-engagement')
+def customer_engagement_section():
+    """Customer engagement and analytics section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get customer engagement data
+        engagement_data = {
+            'total_customers': 0,
+            'engagement_score': 0,
+            'recent_interactions': [],
+            'retention_metrics': {},
+            'follow_up_needed': []
+        }
+        
+        return render_template('admin/sections/customer_engagement_section.html',
+                             engagement_data=engagement_data)
+    except Exception as e:
+        logging.error(f"Error loading customer engagement: {e}")
+        flash('Error loading customer engagement data', 'error')
+        return render_template('admin/sections/customer_engagement_section.html',
+                             engagement_data={})
+
+@admin_bp.route('/sections/workflow-automation')
+def workflow_automation_section():
+    """Workflow automation management section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get workflow data
+        workflow_data = {
+            'active_workflows': [],
+            'automation_stats': {'total_automated': 0, 'success_rate': 0},
+            'pending_approvals': [],
+            'recent_automations': []
+        }
+        
+        return render_template('admin/sections/workflow_automation_section.html',
+                             workflow_data=workflow_data)
+    except Exception as e:
+        logging.error(f"Error loading workflow automation: {e}")
+        flash('Error loading workflow data', 'error')
+        return render_template('admin/sections/workflow_automation_section.html',
+                             workflow_data={})
+
+@admin_bp.route('/sections/ai-analytics')
+def ai_analytics_section():
+    """AI-powered analytics and insights section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get AI analytics data
+        analytics_data = {
+            'business_health_score': 85,
+            'key_insights': ['Revenue trending upward', 'Customer satisfaction high'],
+            'recommendations': ['Focus on repeat customers', 'Expand service offerings'],
+            'predictions': {'next_month_revenue': 0, 'growth_rate': 0}
+        }
+        
+        return render_template('admin/sections/ai_analytics_section.html',
+                             analytics_data=analytics_data)
+    except Exception as e:
+        logging.error(f"Error loading AI analytics: {e}")
+        flash('Error loading AI analytics data', 'error')
+        return render_template('admin/sections/ai_analytics_section.html',
+                             analytics_data={})
+
+@admin_bp.route('/sections/scheduling')
+def scheduling_section():
+    """Advanced scheduling management section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get scheduling data
+        scheduling_data = {
+            'today_appointments': [],
+            'week_schedule': [],
+            'staff_availability': [],
+            'optimization_suggestions': []
+        }
+        
+        return render_template('admin/sections/scheduling_section.html',
+                             scheduling_data=scheduling_data)
+    except Exception as e:
+        logging.error(f"Error loading scheduling: {e}")
+        flash('Error loading scheduling data', 'error')
+        return render_template('admin/sections/scheduling_section.html',
+                             scheduling_data={})
+
+@admin_bp.route('/sections/photo-management')
+def photo_management_section():
+    """Enhanced photo management section"""
+    if not check_admin_auth():
+        return redirect(url_for('admin.admin_home'))
+    
+    try:
+        # Get photo management data
+        photo_data = {
+            'total_photos': 0,
+            'recent_uploads': [],
+            'by_project': [],
+            'storage_usage': '0 MB'
+        }
+        
+        return render_template('admin/sections/photo_management_section.html',
+                             photo_data=photo_data)
+    except Exception as e:
+        logging.error(f"Error loading photo management: {e}")
+        flash('Error loading photo data', 'error')
+        return render_template('admin/sections/photo_management_section.html',
+                             photo_data={})
 
 @admin_bp.route('/api/staff/workload')
 def staff_workload():

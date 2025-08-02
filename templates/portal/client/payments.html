@@ -1,0 +1,210 @@
+{% extends "portal/core/base.html" %}
+
+{% block title %}Payments & Billing - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Payments & Billing</h1>
+        <p class="text-gray-600">Track your payments and manage billing information</p>
+    </div>
+    
+    <!-- Account Summary -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-orange-600">${{ payment_data.outstanding_balance | default(0) }}</div>
+            <div class="text-sm text-gray-600">Outstanding Balance</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-green-600">{{ payment_data.payment_history | length }}</div>
+            <div class="text-sm text-gray-600">Payments Made</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-blue-600">
+                {% if payment_data.next_payment_due %}
+                {{ payment_data.next_payment_due.days_until }}
+                {% else %}
+                N/A
+                {% endif %}
+            </div>
+            <div class="text-sm text-gray-600">Days Until Next Payment</div>
+        </div>
+    </div>
+    
+    <!-- Outstanding Balance -->
+    {% if payment_data.outstanding_balance > 0 %}
+    <div class="bg-orange-50 border border-orange-200 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-orange-800 mb-4">💳 Outstanding Balance</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-orange-700">Total Amount Due</h3>
+                <p class="text-3xl font-bold text-orange-600 mb-2">${{ payment_data.outstanding_balance }}</p>
+                
+                {% if payment_data.next_payment_due %}
+                <h3 class="font-semibold text-orange-700 mt-4">Due Date</h3>
+                <p class="text-orange-600">{{ payment_data.next_payment_due.date }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <h3 class="font-semibold text-orange-700 mb-3">Payment Options</h3>
+                <div class="space-y-2">
+                    {% for method in payment_data.payment_methods %}
+                    <button class="btn-primary btn-block">Pay by {{ method }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Payment History -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">📊 Payment History</h2>
+        
+        {% if payment_data.payment_history %}
+        <div class="overflow-x-auto">
+            <table class="w-full table-auto">
+                <thead>
+                    <tr class="bg-gray-50">
+                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Date</th>
+                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Description</th>
+                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Method</th>
+                        <th class="px-4 py-3 text-right text-sm font-medium text-gray-700">Amount</th>
+                        <th class="px-4 py-3 text-center text-sm font-medium text-gray-700">Status</th>
+                        <th class="px-4 py-3 text-center text-sm font-medium text-gray-700">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for payment in payment_data.payment_history %}
+                    <tr>
+                        <td class="px-4 py-3 text-sm text-gray-800">{{ payment.date }}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">{{ payment.description }}</td>
+                        <td class="px-4 py-3 text-sm text-gray-600">{{ payment.method }}</td>
+                        <td class="px-4 py-3 text-sm text-right font-semibold text-green-600">${{ payment.amount }}</td>
+                        <td class="px-4 py-3 text-center">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">{{ payment.status }}</span>
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <button class="btn-secondary btn-xs">Receipt</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-gray-500">
+            <div class="text-4xl mb-4">💳</div>
+            <p>No payment history available yet</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Payment Methods -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">💰 Available Payment Methods</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border border-gray-200 rounded-lg p-4 text-center">
+                <div class="text-3xl mb-3">🏦</div>
+                <h3 class="font-semibold text-gray-800 mb-2">Bank Transfer</h3>
+                <p class="text-sm text-gray-600 mb-4">Secure bank-to-bank transfer</p>
+                <button class="btn-primary btn-sm">Set Up Transfer</button>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg p-4 text-center">
+                <div class="text-3xl mb-3">📝</div>
+                <h3 class="font-semibold text-gray-800 mb-2">Check Payment</h3>
+                <p class="text-sm text-gray-600 mb-4">Mail check to our office</p>
+                <button class="btn-secondary btn-sm">Get Address</button>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg p-4 text-center">
+                <div class="text-3xl mb-3">💳</div>
+                <h3 class="font-semibold text-gray-800 mb-2">Credit Card</h3>
+                <p class="text-sm text-gray-600 mb-4">Pay online with card</p>
+                <button class="btn-primary btn-sm">Pay Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Billing Information -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">📋 Billing Information</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Contact Information</h3>
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Phone:</strong> (808) 550-5865</p>
+                    <p><strong>Email:</strong> billing@indoorcomfortsystems.com</p>
+                    <p><strong>Hours:</strong> Monday - Friday, 9am - 5pm HST</p>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Mailing Address</h3>
+                <div class="text-sm text-gray-600">
+                    <p>Indoor Comfort Systems</p>
+                    <p>1234 Ala Moana Blvd</p>
+                    <p>Honolulu, HI 96814</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Billing FAQ -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">❓ Billing FAQ</h2>
+        
+        <div class="space-y-4">
+            <div class="border border-gray-200 rounded p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">When is payment due?</h3>
+                <p class="text-sm text-gray-600">Payment is typically due within 30 days of invoice date. Net 30 terms apply unless otherwise specified.</p>
+            </div>
+            
+            <div class="border border-gray-200 rounded p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">What payment methods do you accept?</h3>
+                <p class="text-sm text-gray-600">We accept bank transfers, checks, and major credit cards. Contact us for financing options on larger projects.</p>
+            </div>
+            
+            <div class="border border-gray-200 rounded p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">Can I set up automatic payments?</h3>
+                <p class="text-sm text-gray-600">Yes! Contact our billing department to set up automatic bank transfers for recurring services.</p>
+            </div>
+            
+            <div class="border border-gray-200 rounded p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">What if I have a billing question?</h3>
+                <p class="text-sm text-gray-600">Please contact our billing department at (808) 550-5865 or billing@indoorcomfortsystems.com. We're happy to help!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="mt-8 flex justify-between">
+        <a href="{{ url_for('portal.dashboard') }}" class="btn-secondary">← Back to Dashboard</a>
+        <a href="{{ url_for('portal.communication') }}" class="btn-secondary">Contact Support →</a>
+    </div>
+</div>
+
+<style>
+.btn-primary {
+    @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors;
+}
+.btn-sm {
+    @apply px-3 py-1.5 text-sm;
+}
+.btn-xs {
+    @apply px-2 py-1 text-xs;
+}
+.btn-block {
+    @apply w-full;
+}
+</style>
+{% endblock %}

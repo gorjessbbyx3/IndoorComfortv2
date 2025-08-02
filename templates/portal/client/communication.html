@@ -1,0 +1,239 @@
+{% extends "portal/core/base.html" %}
+
+{% block title %}Communication Center - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Communication Center</h1>
+        <p class="text-gray-600">Stay connected with your Indoor Comfort Systems team</p>
+    </div>
+    
+    <!-- Quick Contact -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-blue-800 mb-4">📞 Need Immediate Assistance?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-blue-700">Phone</h3>
+                <p class="text-blue-600 text-lg">{{ communication_data.contact_info.phone }}</p>
+                <p class="text-sm text-blue-500">Available Monday - Saturday, 8am - 6pm HST</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-blue-700">Email</h3>
+                <p class="text-blue-600 text-lg">{{ communication_data.contact_info.email }}</p>
+                <p class="text-sm text-blue-500">We respond within 4 hours during business hours</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Send Message -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">📝 Send a Message</h2>
+        
+        <form id="messageForm" class="space-y-4">
+            <div>
+                <label for="messageType" class="block text-sm font-medium text-gray-700 mb-2">Message Type</label>
+                <select id="messageType" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="general">General Question</option>
+                    <option value="scheduling">Scheduling Request</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="billing">Billing Question</option>
+                    <option value="emergency">Emergency Service</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="messageText" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                <textarea id="messageText" rows="5" 
+                         class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                         placeholder="Type your message here..."></textarea>
+            </div>
+            
+            <div class="flex space-x-4">
+                <button type="submit" class="btn-primary">Send Message</button>
+                <button type="button" class="btn-secondary" onclick="clearForm()">Clear</button>
+            </div>
+        </form>
+        
+        <div id="messageStatus" class="mt-4 hidden"></div>
+    </div>
+    
+    <!-- Recent Messages -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">💬 Recent Messages</h2>
+        
+        {% if communication_data.recent_messages %}
+        <div class="space-y-4">
+            {% for message in communication_data.recent_messages %}
+            <div class="border border-gray-200 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-gray-800">{{ message.subject }}</h3>
+                    <div class="text-right">
+                        <span class="px-2 py-1 bg-{{ 'green' if message.status == 'responded' else 'blue' }}-100 text-{{ 'green' if message.status == 'responded' else 'blue' }}-800 text-sm rounded">
+                            {{ message.status | title }}
+                        </span>
+                        <p class="text-xs text-gray-500 mt-1">{{ message.date }}</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-3">{{ message.preview }}</p>
+                {% if message.response %}
+                <div class="bg-green-50 border border-green-200 rounded p-3 mt-3">
+                    <p class="text-sm text-green-800"><strong>Response:</strong> {{ message.response }}</p>
+                    <p class="text-xs text-green-600 mt-1">{{ message.response_date }}</p>
+                </div>
+                {% endif %}
+                <button class="btn-secondary btn-sm mt-2">View Full Thread</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-gray-500">
+            <div class="text-4xl mb-4">💬</div>
+            <p>No messages yet. Send your first message above!</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Project Updates -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">📢 Project Updates</h2>
+        
+        {% if communication_data.project_updates %}
+        <div class="space-y-4">
+            {% for update in communication_data.project_updates %}
+            <div class="border-l-4 border-blue-500 bg-blue-50 p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-blue-800">{{ update.title }}</h3>
+                    <span class="text-xs text-blue-600">{{ update.date }}</span>
+                </div>
+                <p class="text-sm text-blue-700">{{ update.message }}</p>
+                {% if update.photos_added %}
+                <p class="text-xs text-blue-600 mt-2">📷 New photos added to your project gallery</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-gray-500">
+            <div class="text-4xl mb-4">📢</div>
+            <p>Project updates will appear here as work progresses</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Notifications -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">🔔 Notifications</h2>
+        
+        {% if communication_data.notifications %}
+        <div class="space-y-3">
+            {% for notification in communication_data.notifications %}
+            <div class="flex items-start p-3 bg-gray-50 rounded">
+                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div class="flex-1">
+                    <p class="text-sm text-gray-800">{{ notification.message }}</p>
+                    <p class="text-xs text-gray-500">{{ notification.timestamp }}</p>
+                </div>
+                {% if not notification.read %}
+                <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-gray-500">
+            <div class="text-4xl mb-4">🔔</div>
+            <p>No new notifications</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Navigation -->
+    <div class="mt-8 flex justify-between">
+        <a href="{{ url_for('portal.dashboard') }}" class="btn-secondary">← Back to Dashboard</a>
+        <a href="{{ url_for('portal.feedback') }}" class="btn-secondary">Leave Feedback →</a>
+    </div>
+</div>
+
+<script>
+document.getElementById('messageForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    sendMessage();
+});
+
+function sendMessage() {
+    const messageType = document.getElementById('messageType').value;
+    const messageText = document.getElementById('messageText').value.trim();
+    const statusDiv = document.getElementById('messageStatus');
+    
+    if (!messageText) {
+        showStatus('Please enter a message.', 'error');
+        return;
+    }
+    
+    // Show loading
+    showStatus('Sending message...', 'loading');
+    
+    fetch('/portal/api/send-message', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            type: messageType,
+            message: messageText
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showStatus(data.message, 'success');
+            clearForm();
+            // Optionally reload messages
+            setTimeout(() => location.reload(), 2000);
+        } else {
+            showStatus('Error: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        showStatus('Error sending message. Please try again.', 'error');
+    });
+}
+
+function showStatus(message, type) {
+    const statusDiv = document.getElementById('messageStatus');
+    statusDiv.className = `mt-4 p-3 rounded ${
+        type === 'success' ? 'bg-green-100 text-green-800 border border-green-200' :
+        type === 'error' ? 'bg-red-100 text-red-800 border border-red-200' :
+        'bg-blue-100 text-blue-800 border border-blue-200'
+    }`;
+    statusDiv.textContent = message;
+    statusDiv.classList.remove('hidden');
+    
+    if (type === 'success') {
+        setTimeout(() => {
+            statusDiv.classList.add('hidden');
+        }, 5000);
+    }
+}
+
+function clearForm() {
+    document.getElementById('messageType').value = 'general';
+    document.getElementById('messageText').value = '';
+    document.getElementById('messageStatus').classList.add('hidden');
+}
+</script>
+
+<style>
+.btn-primary {
+    @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors;
+}
+.btn-sm {
+    @apply px-3 py-1.5 text-sm;
+}
+</style>
+{% endblock %}

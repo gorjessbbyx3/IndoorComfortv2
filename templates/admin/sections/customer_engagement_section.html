@@ -1,0 +1,151 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Customer Engagement & Analytics{% endblock %}
+
+{% block section_content %}
+<div class="customer-engagement-dashboard">
+    <!-- Engagement Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Total Customers</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ engagement_data.total_customers | default(0) }}</p>
+            <p class="text-sm text-gray-500">Active customer base</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Engagement Score</h3>
+            <p class="text-3xl font-bold text-green-600">{{ engagement_data.engagement_score | default(0) | round(1) }}/10</p>
+            <p class="text-sm text-gray-500">Average customer engagement</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Follow-ups Needed</h3>
+            <p class="text-3xl font-bold text-orange-600">{{ engagement_data.follow_up_needed | length }}</p>
+            <p class="text-sm text-gray-500">Require attention</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Retention Rate</h3>
+            <p class="text-3xl font-bold text-purple-600">0%</p>
+            <p class="text-sm text-gray-500">Customer retention</p>
+        </div>
+    </div>
+    
+    <!-- Customer Interaction Management -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Interactions -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Customer Interactions</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for interaction in engagement_data.recent_interactions %}
+                <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800">{{ interaction.customer_name }}</h4>
+                        <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded">{{ interaction.type }}</span>
+                    </div>
+                    <p class="text-sm text-gray-600">{{ interaction.summary }}</p>
+                    <p class="text-xs text-gray-500 mt-2">{{ interaction.date }}</p>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No recent interactions recorded</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Follow-up Required -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Follow-up Required</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for followup in engagement_data.follow_up_needed %}
+                <div class="p-4 border border-orange-200 bg-orange-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-orange-800">{{ followup.customer_name }}</h4>
+                        <span class="px-2 py-1 bg-orange-600 text-white text-xs rounded">{{ followup.priority }}</span>
+                    </div>
+                    <p class="text-sm text-orange-700">{{ followup.reason }}</p>
+                    <p class="text-xs text-orange-600 mt-2">Due: {{ followup.due_date }}</p>
+                    <div class="mt-2">
+                        <button class="btn btn-xs btn-primary">Contact Now</button>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No follow-ups needed</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Customer Analytics -->
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Engagement Trends -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Engagement Trends</h3>
+            <div class="h-64 flex items-center justify-center bg-gray-50 rounded">
+                <p class="text-gray-500">Engagement trend chart will be displayed here</p>
+            </div>
+        </div>
+        
+        <!-- Customer Satisfaction -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Customer Satisfaction Metrics</h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-gray-700">Service Quality</span>
+                        <span class="text-sm text-gray-500">4.8/5</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 96%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-gray-700">Communication</span>
+                        <span class="text-sm text-gray-500">4.6/5</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-gray-700">Timeliness</span>
+                        <span class="text-sm text-gray-500">4.7/5</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-600 h-2 rounded-full" style="width: 94%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Customer Engagement Tools -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Customer Engagement Tools</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <button class="btn btn-primary">Send Survey</button>
+            <button class="btn btn-secondary">Create Campaign</button>
+            <button class="btn btn-secondary">Schedule Follow-ups</button>
+            <button class="btn btn-secondary">Export Customer Data</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+.btn-xs {
+    @apply px-2 py-1 text-xs;
+}
+</style>
+{% endblock %}

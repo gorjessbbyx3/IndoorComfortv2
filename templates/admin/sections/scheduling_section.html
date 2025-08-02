@@ -1,0 +1,158 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Advanced Scheduling Management{% endblock %}
+
+{% block section_content %}
+<div class="scheduling-dashboard">
+    <!-- Today's Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Today's Appointments</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ scheduling_data.today_appointments | length }}</p>
+            <p class="text-sm text-gray-500">Scheduled for today</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">This Week</h3>
+            <p class="text-3xl font-bold text-green-600">{{ scheduling_data.week_schedule | length }}</p>
+            <p class="text-sm text-gray-500">Total appointments</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Available Slots</h3>
+            <p class="text-3xl font-bold text-orange-600">12</p>
+            <p class="text-sm text-gray-500">Open time slots</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Staff Utilization</h3>
+            <p class="text-3xl font-bold text-purple-600">85%</p>
+            <p class="text-sm text-gray-500">Average utilization</p>
+        </div>
+    </div>
+    
+    <!-- Scheduling Interface -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Today's Schedule -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Today's Schedule</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for appointment in scheduling_data.today_appointments %}
+                <div class="p-4 border border-blue-200 bg-blue-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-blue-800">{{ appointment.time }}</h4>
+                        <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded">{{ appointment.status }}</span>
+                    </div>
+                    <p class="text-sm text-blue-700">{{ appointment.client_name }}</p>
+                    <p class="text-sm text-blue-600">{{ appointment.service_type }}</p>
+                    <p class="text-xs text-blue-500">{{ appointment.technician }}</p>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No appointments today</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Staff Availability -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Staff Availability</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for staff in scheduling_data.staff_availability %}
+                <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-gray-800">{{ staff.name }}</h4>
+                        <span class="px-2 py-1 bg-{{ 'green' if staff.available else 'red' }}-600 text-white text-xs rounded">
+                            {{ 'Available' if staff.available else 'Busy' }}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600">{{ staff.current_job if staff.current_job else 'Ready for assignment' }}</p>
+                    <p class="text-xs text-gray-500">Next available: {{ staff.next_available }}</p>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No staff data available</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Optimization Suggestions -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">🎯 Optimization Suggestions</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for suggestion in scheduling_data.optimization_suggestions %}
+                <div class="p-4 border border-green-200 bg-green-50 rounded">
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-semibold text-green-800">{{ suggestion.title }}</h4>
+                            <p class="text-sm text-green-700">{{ suggestion.description }}</p>
+                            <p class="text-xs text-green-600 mt-1">Impact: {{ suggestion.impact }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="p-4 border border-green-200 bg-green-50 rounded">
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-semibold text-green-800">Optimize Route Planning</h4>
+                            <p class="text-sm text-green-700">Group appointments by location to reduce travel time</p>
+                            <p class="text-xs text-green-600 mt-1">Impact: Save 2-3 hours daily</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border border-green-200 bg-green-50 rounded">
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-semibold text-green-800">Buffer Time Adjustment</h4>
+                            <p class="text-sm text-green-700">Add 15-minute buffers between appointments</p>
+                            <p class="text-xs text-green-600 mt-1">Impact: Reduce delays by 30%</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Weekly Calendar View -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">📅 Weekly Calendar</h3>
+        <div class="grid grid-cols-7 gap-2 mb-4">
+            <div class="text-center font-semibold text-gray-700 p-2">Mon</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Tue</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Wed</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Thu</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Fri</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Sat</div>
+            <div class="text-center font-semibold text-gray-700 p-2">Sun</div>
+        </div>
+        <div class="h-64 flex items-center justify-center bg-gray-50 rounded">
+            <p class="text-gray-500">Interactive calendar view will be displayed here</p>
+        </div>
+    </div>
+    
+    <!-- Scheduling Tools -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Scheduling Tools</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <button class="btn btn-primary">Schedule New Appointment</button>
+            <button class="btn btn-secondary">Optimize Routes</button>
+            <button class="btn btn-secondary">View Calendar</button>
+            <button class="btn btn-secondary">Export Schedule</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Job Tracking & Management{% endblock %}
+
+{% block section_content %}
+<div class="job-tracking-dashboard">
+    <!-- Job Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Active Jobs</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ job_data.job_statistics.total_active | default(0) }}</p>
+            <p class="text-sm text-gray-500">Currently in progress</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Completed This Month</h3>
+            <p class="text-3xl font-bold text-green-600">{{ job_data.job_statistics.completed_this_month | default(0) }}</p>
+            <p class="text-sm text-gray-500">Successfully finished</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Revenue This Month</h3>
+            <p class="text-3xl font-bold text-purple-600">${{ job_data.job_statistics.revenue_this_month | default(0) | round(2) }}</p>
+            <p class="text-sm text-gray-500">From completed jobs</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Upcoming Jobs</h3>
+            <p class="text-3xl font-bold text-orange-600">{{ job_data.upcoming_jobs | length }}</p>
+            <p class="text-sm text-gray-500">Scheduled ahead</p>
+        </div>
+    </div>
+    
+    <!-- Job Management Sections -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <!-- Active Jobs -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Active Jobs</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for job in job_data.active_jobs %}
+                <div class="p-4 border border-blue-200 bg-blue-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-blue-800">{{ job.title }}</h4>
+                        <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded">{{ job.status }}</span>
+                    </div>
+                    <p class="text-sm text-blue-700">{{ job.client_name }}</p>
+                    <p class="text-sm text-blue-600">Due: {{ job.due_date }}</p>
+                    <div class="mt-2 flex space-x-2">
+                        <button class="btn btn-xs btn-primary">View</button>
+                        <button class="btn btn-xs btn-secondary">Update</button>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No active jobs</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Upcoming Jobs -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Upcoming Jobs</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for job in job_data.upcoming_jobs %}
+                <div class="p-4 border border-orange-200 bg-orange-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-orange-800">{{ job.title }}</h4>
+                        <span class="px-2 py-1 bg-orange-600 text-white text-xs rounded">{{ job.status }}</span>
+                    </div>
+                    <p class="text-sm text-orange-700">{{ job.client_name }}</p>
+                    <p class="text-sm text-orange-600">Scheduled: {{ job.scheduled_date }}</p>
+                    <div class="mt-2 flex space-x-2">
+                        <button class="btn btn-xs btn-primary">View</button>
+                        <button class="btn btn-xs btn-secondary">Reschedule</button>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No upcoming jobs</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Recently Completed -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Recently Completed</h3>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+                {% for job in job_data.completed_jobs %}
+                <div class="p-4 border border-green-200 bg-green-50 rounded">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-green-800">{{ job.title }}</h4>
+                        <span class="px-2 py-1 bg-green-600 text-white text-xs rounded">Completed</span>
+                    </div>
+                    <p class="text-sm text-green-700">{{ job.client_name }}</p>
+                    <p class="text-sm text-green-600">Completed: {{ job.completion_date }}</p>
+                    <div class="mt-2 flex space-x-2">
+                        <button class="btn btn-xs btn-primary">View</button>
+                        <button class="btn btn-xs btn-secondary">Invoice</button>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No completed jobs</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Job Management Tools -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Job Management Tools</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <button class="btn btn-primary">Create New Job</button>
+            <button class="btn btn-secondary">Job Calendar View</button>
+            <button class="btn btn-secondary">Generate Job Report</button>
+            <button class="btn btn-secondary">Export Job Data</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+.btn-xs {
+    @apply px-2 py-1 text-xs;
+}
+</style>
+{% endblock %}

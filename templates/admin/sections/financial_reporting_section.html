@@ -1,0 +1,82 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Financial Reporting & Analytics{% endblock %}
+
+{% block section_content %}
+<div class="financial-reporting-dashboard">
+    <!-- Financial Overview Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Total Revenue</h3>
+            <p class="text-3xl font-bold text-green-600">${{ financial_data.revenue.total | default(0) | round(2) }}</p>
+            <p class="text-sm text-gray-500">{{ financial_data.period | default('Last 30 days') }}</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Total Expenses</h3>
+            <p class="text-3xl font-bold text-red-600">${{ financial_data.expenses.total | default(0) | round(2) }}</p>
+            <p class="text-sm text-gray-500">Operating costs</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Profit Margin</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ financial_data.profit_margin | default(0) | round(1) }}%</p>
+            <p class="text-sm text-gray-500">Net profit percentage</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Pending Payments</h3>
+            <p class="text-3xl font-bold text-orange-600">{{ financial_data.pending_payments | length }}</p>
+            <p class="text-sm text-gray-500">Awaiting collection</p>
+        </div>
+    </div>
+    
+    <!-- Financial Reports Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Monthly Revenue Chart -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Monthly Revenue Trend</h3>
+            <div class="h-64 flex items-center justify-center bg-gray-50 rounded">
+                <p class="text-gray-500">Revenue chart will be displayed here</p>
+            </div>
+        </div>
+        
+        <!-- Expense Categories -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Expense Categories</h3>
+            <div class="space-y-3">
+                {% for category in financial_data.expenses.categories %}
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                    <span class="font-medium">{{ category.name }}</span>
+                    <span class="text-lg font-semibold">${{ category.amount | round(2) }}</span>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No expense categories recorded</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Generation -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Generate Reports</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button class="btn btn-primary">Profit & Loss Statement</button>
+            <button class="btn btn-secondary">Cash Flow Report</button>
+            <button class="btn btn-secondary">Tax Report (Hawaii GET)</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+</style>
+{% endblock %}

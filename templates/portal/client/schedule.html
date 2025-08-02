@@ -1,0 +1,197 @@
+{% extends "portal/core/base.html" %}
+
+{% block title %}Project Schedule - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Project Schedule</h1>
+        <p class="text-gray-600">Track your HVAC installation progress and upcoming appointments</p>
+    </div>
+    
+    <!-- Schedule Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-green-600">{{ schedule_data.completed_appointments | length }}</div>
+            <div class="text-sm text-gray-600">Completed Visits</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-blue-600">{{ schedule_data.upcoming_appointments | length }}</div>
+            <div class="text-sm text-gray-600">Upcoming Visits</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-purple-600">
+                {% if schedule_data.next_appointment %}
+                {{ schedule_data.next_appointment.days_until }}
+                {% else %}
+                TBD
+                {% endif %}
+            </div>
+            <div class="text-sm text-gray-600">Days Until Next Visit</div>
+        </div>
+    </div>
+    
+    <!-- Next Appointment -->
+    {% if schedule_data.next_appointment %}
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-blue-800 mb-4">🗓️ Next Appointment</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-blue-700">Date & Time</h3>
+                <p class="text-blue-600">{{ schedule_data.next_appointment.date }} at {{ schedule_data.next_appointment.time }}</p>
+                
+                <h3 class="font-semibold text-blue-700 mt-4">Service</h3>
+                <p class="text-blue-600">{{ schedule_data.next_appointment.service_type }}</p>
+                
+                <h3 class="font-semibold text-blue-700 mt-4">Technician</h3>
+                <p class="text-blue-600">{{ schedule_data.next_appointment.technician }}</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-blue-700">Estimated Duration</h3>
+                <p class="text-blue-600">{{ schedule_data.next_appointment.duration }}</p>
+                
+                <h3 class="font-semibold text-blue-700 mt-4">Preparation Notes</h3>
+                <p class="text-blue-600">{{ schedule_data.next_appointment.notes | default('Please ensure clear access to work area') }}</p>
+            </div>
+        </div>
+        
+        <div class="mt-4 flex flex-wrap gap-4">
+            <button class="btn-primary">Confirm Appointment</button>
+            <button class="btn-secondary">Request Reschedule</button>
+            <button class="btn-secondary">Contact Technician</button>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Project Timeline -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">📋 Project Timeline</h2>
+        
+        <div class="space-y-6">
+            {% for milestone in schedule_data.project_timeline %}
+            <div class="flex items-start">
+                <div class="flex-shrink-0 w-4 h-4 rounded-full mt-1 
+                    {% if milestone.status == 'completed' %}bg-green-500
+                    {% elif milestone.status == 'in_progress' %}bg-blue-500
+                    {% else %}bg-gray-300{% endif %}"></div>
+                <div class="ml-4 flex-1">
+                    <h3 class="font-semibold 
+                        {% if milestone.status == 'completed' %}text-green-800
+                        {% elif milestone.status == 'in_progress' %}text-blue-800
+                        {% else %}text-gray-600{% endif %}">{{ milestone.title }}</h3>
+                    <p class="text-sm 
+                        {% if milestone.status == 'completed' %}text-green-600
+                        {% elif milestone.status == 'in_progress' %}text-blue-600
+                        {% else %}text-gray-500{% endif %}">{{ milestone.description }}</p>
+                    <p class="text-xs text-gray-400 mt-1">
+                        {% if milestone.status == 'completed' %}
+                            Completed on {{ milestone.date }}
+                        {% elif milestone.status == 'in_progress' %}
+                            In progress - Expected completion: {{ milestone.estimated_completion }}
+                        {% else %}
+                            Scheduled for {{ milestone.scheduled_date }}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500">
+                <div class="text-4xl mb-4">📅</div>
+                <p>Project timeline will be available soon</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Upcoming Appointments -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">🔜 Upcoming Appointments</h2>
+        
+        {% if schedule_data.upcoming_appointments %}
+        <div class="space-y-4">
+            {% for appointment in schedule_data.upcoming_appointments %}
+            <div class="border border-gray-200 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-gray-800">{{ appointment.service_type }}</h3>
+                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-sm rounded">{{ appointment.status }}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+                    <div>
+                        <strong>Date:</strong> {{ appointment.date }}
+                    </div>
+                    <div>
+                        <strong>Time:</strong> {{ appointment.time }}
+                    </div>
+                    <div>
+                        <strong>Duration:</strong> {{ appointment.duration }}
+                    </div>
+                </div>
+                {% if appointment.notes %}
+                <p class="text-sm text-gray-600 mt-2">
+                    <strong>Notes:</strong> {{ appointment.notes }}
+                </p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8 text-gray-500">
+            <div class="text-4xl mb-4">📅</div>
+            <p>No upcoming appointments scheduled</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Completed Appointments -->
+    {% if schedule_data.completed_appointments %}
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">✅ Completed Visits</h2>
+        
+        <div class="space-y-4">
+            {% for appointment in schedule_data.completed_appointments %}
+            <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-green-800">{{ appointment.service_type }}</h3>
+                    <span class="px-2 py-1 bg-green-600 text-white text-sm rounded">Completed</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-green-700">
+                    <div>
+                        <strong>Date:</strong> {{ appointment.date }}
+                    </div>
+                    <div>
+                        <strong>Technician:</strong> {{ appointment.technician }}
+                    </div>
+                    <div>
+                        <strong>Duration:</strong> {{ appointment.actual_duration }}
+                    </div>
+                </div>
+                {% if appointment.completion_notes %}
+                <p class="text-sm text-green-700 mt-2">
+                    <strong>Work Completed:</strong> {{ appointment.completion_notes }}
+                </p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Navigation -->
+    <div class="mt-8 flex justify-between">
+        <a href="{{ url_for('portal.dashboard') }}" class="btn-secondary">← Back to Dashboard</a>
+        <a href="{{ url_for('portal.view_documents') }}" class="btn-secondary">View Documents →</a>
+    </div>
+</div>
+
+<style>
+.btn-primary {
+    @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors;
+}
+</style>
+{% endblock %}

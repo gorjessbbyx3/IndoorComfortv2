@@ -1,0 +1,148 @@
+{% extends "portal/core/base.html" %}
+
+{% block title %}Project Photos - Indoor Comfort Systems{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Project Photos</h1>
+        <p class="text-gray-600">View photos from your HVAC installation project</p>
+    </div>
+    
+    <!-- Photo Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-blue-600">{{ photo_data.before_photos | length }}</div>
+            <div class="text-sm text-gray-600">Before Photos</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-orange-600">{{ photo_data.progress_photos | length }}</div>
+            <div class="text-sm text-gray-600">Progress Photos</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-green-600">{{ photo_data.after_photos | length }}</div>
+            <div class="text-sm text-gray-600">Completion Photos</div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 text-center">
+            <div class="text-2xl font-bold text-purple-600">{{ photo_data.total_photos }}</div>
+            <div class="text-sm text-gray-600">Total Photos</div>
+        </div>
+    </div>
+    
+    <!-- Photo Galleries -->
+    <div class="space-y-8">
+        <!-- Before Photos -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="w-3 h-3 bg-blue-600 rounded-full mr-3"></span>
+                Before Work Photos
+            </h2>
+            
+            {% if photo_data.before_photos %}
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {% for photo in photo_data.before_photos %}
+                <div class="relative group cursor-pointer">
+                    <img src="{{ photo.thumbnail_url }}" alt="{{ photo.description }}" 
+                         class="w-full h-32 object-cover rounded-lg shadow">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-lg flex items-center justify-center">
+                        <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity">View Full Size</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500">
+                <div class="text-4xl mb-4">📷</div>
+                <p>Before photos will be added soon</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Progress Photos -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="w-3 h-3 bg-orange-600 rounded-full mr-3"></span>
+                Work in Progress Photos
+            </h2>
+            
+            {% if photo_data.progress_photos %}
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {% for photo in photo_data.progress_photos %}
+                <div class="relative group cursor-pointer">
+                    <img src="{{ photo.thumbnail_url }}" alt="{{ photo.description }}" 
+                         class="w-full h-32 object-cover rounded-lg shadow">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-lg flex items-center justify-center">
+                        <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity">View Full Size</span>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
+                        {{ photo.date }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500">
+                <div class="text-4xl mb-4">⚙️</div>
+                <p>Progress photos will be updated as work continues</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- After Photos -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="w-3 h-3 bg-green-600 rounded-full mr-3"></span>
+                Completed Work Photos
+            </h2>
+            
+            {% if photo_data.after_photos %}
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {% for photo in photo_data.after_photos %}
+                <div class="relative group cursor-pointer">
+                    <img src="{{ photo.thumbnail_url }}" alt="{{ photo.description }}" 
+                         class="w-full h-32 object-cover rounded-lg shadow">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-lg flex items-center justify-center">
+                        <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity">View Full Size</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500">
+                <div class="text-4xl mb-4">✅</div>
+                <p>Completion photos will be added once work is finished</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Photo Actions -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Photo Actions</h3>
+        <div class="flex flex-wrap gap-4">
+            <button class="btn-primary">Download All Photos</button>
+            <button class="btn-secondary">Create Photo Album</button>
+            <button class="btn-secondary">Share with Family</button>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="mt-8 flex justify-between">
+        <a href="{{ url_for('portal.dashboard') }}" class="btn-secondary">← Back to Dashboard</a>
+        <a href="{{ url_for('portal.view_schedule') }}" class="btn-secondary">View Schedule →</a>
+    </div>
+</div>
+
+<style>
+.btn-primary {
+    @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors;
+}
+</style>
+{% endblock %}

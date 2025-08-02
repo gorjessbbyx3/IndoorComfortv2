@@ -1,0 +1,111 @@
+{% extends "admin/sections/base.html" %}
+
+{% block section_title %}Inventory Management{% endblock %}
+
+{% block section_content %}
+<div class="inventory-management-dashboard">
+    <!-- Inventory Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Total Items</h3>
+            <p class="text-3xl font-bold text-blue-600">{{ inventory_data.total_items | default(0) }}</p>
+            <p class="text-sm text-gray-500">In inventory</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Low Stock</h3>
+            <p class="text-3xl font-bold text-red-600">{{ inventory_data.low_stock_items | length }}</p>
+            <p class="text-sm text-gray-500">Need reorder</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Categories</h3>
+            <p class="text-3xl font-bold text-green-600">{{ inventory_data.categories | length }}</p>
+            <p class="text-sm text-gray-500">Item categories</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Value</h3>
+            <p class="text-3xl font-bold text-purple-600">$0</p>
+            <p class="text-sm text-gray-500">Total inventory value</p>
+        </div>
+    </div>
+    
+    <!-- Inventory Management Tools -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Low Stock Alerts -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Low Stock Alerts</h3>
+            <div class="space-y-3 max-h-64 overflow-y-auto">
+                {% for item in inventory_data.low_stock_items %}
+                <div class="flex justify-between items-center p-3 bg-red-50 border border-red-200 rounded">
+                    <div>
+                        <span class="font-medium text-red-800">{{ item.name }}</span>
+                        <p class="text-sm text-red-600">{{ item.current_stock }} remaining</p>
+                    </div>
+                    <button class="btn btn-sm btn-primary">Reorder</button>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">All items are well stocked</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Recent Usage -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Usage</h3>
+            <div class="space-y-3 max-h-64 overflow-y-auto">
+                {% for usage in inventory_data.recent_usage %}
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                    <div>
+                        <span class="font-medium">{{ usage.item_name }}</span>
+                        <p class="text-sm text-gray-600">{{ usage.job_id }} - {{ usage.date }}</p>
+                    </div>
+                    <span class="text-lg font-semibold">-{{ usage.quantity }}</span>
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-center py-8">No recent usage recorded</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Categories Overview -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Inventory Categories</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {% for category in inventory_data.categories %}
+            <div class="p-4 bg-blue-50 border border-blue-200 rounded text-center">
+                <h4 class="font-semibold text-blue-800">{{ category }}</h4>
+                <p class="text-sm text-blue-600">0 items</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Actions -->
+    <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Inventory Actions</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button class="btn btn-primary">Add New Item</button>
+            <button class="btn btn-secondary">Generate Inventory Report</button>
+            <button class="btn btn-secondary">Import/Export Data</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    @apply px-4 py-2 rounded font-medium transition-colors;
+}
+.btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+.btn-sm {
+    @apply px-2 py-1 text-sm;
+}
+</style>
+{% endblock %}

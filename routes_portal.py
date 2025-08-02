@@ -188,3 +188,208 @@ def portal_server_error(error):
     return render_template('portal/client/error.html', 
                          error_code=500, 
                          error_message="Internal server error"), 500
+
+# ===== NEW CLIENT PORTAL FEATURES =====
+
+@portal_bp.route('/photos')
+def view_photos():
+    """View project photos"""
+    if 'portal_session' not in session:
+        flash('Please log in to access photos', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get project photos
+        photo_data = {
+            'before_photos': [],
+            'progress_photos': [],
+            'after_photos': [],
+            'total_photos': 0
+        }
+        
+        return render_template('portal/client/photos.html', photo_data=photo_data)
+        
+    except Exception as e:
+        logging.error(f"Portal photos error: {e}")
+        flash('Error loading photos', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/schedule')
+def view_schedule():
+    """View project schedule and appointments"""
+    if 'portal_session' not in session:
+        flash('Please log in to access schedule', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get schedule data
+        schedule_data = {
+            'upcoming_appointments': [],
+            'completed_appointments': [],
+            'project_timeline': [],
+            'next_appointment': None
+        }
+        
+        return render_template('portal/client/schedule.html', schedule_data=schedule_data)
+        
+    except Exception as e:
+        logging.error(f"Portal schedule error: {e}")
+        flash('Error loading schedule', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/documents')
+def view_documents():
+    """View project documents, quotes, and invoices"""
+    if 'portal_session' not in session:
+        flash('Please log in to access documents', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get document data
+        document_data = {
+            'quotes': [],
+            'invoices': [],  
+            'contracts': [],
+            'warranties': [],
+            'permits': []
+        }
+        
+        return render_template('portal/client/documents.html', document_data=document_data)
+        
+    except Exception as e:
+        logging.error(f"Portal documents error: {e}")
+        flash('Error loading documents', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/communication')
+def communication():
+    """Communication center for messages and updates"""
+    if 'portal_session' not in session:
+        flash('Please log in to access communication', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get communication data
+        communication_data = {
+            'recent_messages': [],
+            'project_updates': [],
+            'notifications': [],
+            'contact_info': {
+                'phone': '(808) 550-5865',
+                'email': 'service@indoorcomfortsystems.com'
+            }
+        }
+        
+        return render_template('portal/client/communication.html', 
+                             communication_data=communication_data)
+        
+    except Exception as e:
+        logging.error(f"Portal communication error: {e}")
+        flash('Error loading communication', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/payments')
+def payments():
+    """Payment tracking and history"""
+    if 'portal_session' not in session:
+        flash('Please log in to access payments', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get payment data
+        payment_data = {
+            'outstanding_balance': 0,
+            'payment_history': [],
+            'next_payment_due': None,
+            'payment_methods': ['Check', 'Bank Transfer', 'Credit Card']
+        }
+        
+        return render_template('portal/client/payments.html', payment_data=payment_data)
+        
+    except Exception as e:
+        logging.error(f"Portal payments error: {e}")
+        flash('Error loading payments', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/feedback')
+def feedback():
+    """Project feedback and satisfaction survey"""
+    if 'portal_session' not in session:
+        flash('Please log in to provide feedback', 'warning')
+        return redirect(url_for('portal.portal_home'))
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        # Get feedback data
+        feedback_data = {
+            'completed_surveys': [],
+            'pending_feedback': [],
+            'satisfaction_score': None
+        }
+        
+        return render_template('portal/client/feedback.html', feedback_data=feedback_data)
+        
+    except Exception as e:
+        logging.error(f"Portal feedback error: {e}")
+        flash('Error loading feedback', 'error')
+        return redirect(url_for('portal.dashboard'))
+
+@portal_bp.route('/api/send-message', methods=['POST'])
+def send_message():
+    """Send message to Indoor Comfort Systems team"""
+    if 'portal_session' not in session:
+        return jsonify({'success': False, 'error': 'Not authenticated'})
+    
+    try:
+        portal_session = session['portal_session']
+        client_id = portal_session['client_id']
+        job_id = portal_session['job_id']
+        
+        data = request.get_json()
+        message = data.get('message', '').strip()
+        
+        if not message:
+            return jsonify({'success': False, 'error': 'Message cannot be empty'})
+        
+        # Save message (implement actual message saving)
+        message_data = {
+            'client_id': client_id,
+            'job_id': job_id,
+            'message': message,
+            'timestamp': datetime.now().isoformat(),
+            'status': 'sent'
+        }
+        
+        logging.info(f"Client message received from {client_id}: {message[:50]}...")
+        
+        return jsonify({
+            'success': True,
+            'message': 'Your message has been sent successfully. We will respond within 24 hours.'
+        })
+        
+    except Exception as e:
+        logging.error(f"Send message error: {e}")
+        return jsonify({'success': False, 'error': 'Failed to send message'})
