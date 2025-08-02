@@ -63,8 +63,9 @@
 .brand-name {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #1a365d;
+    color: white;
     font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .brand-tagline {
@@ -73,12 +74,13 @@
     color: #ff6600;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 /* Modern Navigation Links */
 .modern-nav-link {
     position: relative;
-    color: #1a365d !important;
+    color: white !important;
     font-weight: 500;
     font-size: 1rem;
     padding: 1rem 1.25rem !important;
@@ -86,6 +88,7 @@
     border-radius: 12px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .modern-nav-link::before {
@@ -105,14 +108,16 @@
 
 .modern-nav-link:hover {
     color: #ff6600 !important;
-    background: rgba(255, 102, 0, 0.05);
+    background: rgba(255, 255, 255, 0.1);
     transform: translateY(-2px);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .modern-nav-link.active {
     color: #ff6600 !important;
-    background: rgba(255, 102, 0, 0.1);
+    background: rgba(255, 255, 255, 0.15);
     box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* Modern Dropdown Menus */
